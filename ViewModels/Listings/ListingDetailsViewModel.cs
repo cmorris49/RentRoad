@@ -15,6 +15,7 @@ public sealed record ListingDetailsViewModel(int ListingId, string? Title, strin
     IReadOnlyList<ListingAvailabilityViewModel> AvailabilityBlocks)
 {
     public bool IsOwnedByViewer { get; init; }
+    public IReadOnlyList<ListingAvailabilityViewModel> ReservedPeriods { get; init; } = [];
 
     public ReviewSummary? AiReviewSummary { get; init; }
 
@@ -46,6 +47,7 @@ public sealed record ListingDetailsViewModel(int ListingId, string? Title, strin
         listing.AvailabilityWindows.Select(ListingAvailabilityViewModel.FromResult).ToArray(),
         listing.AvailabilityBlocks.Select(ListingAvailabilityViewModel.FromResult).ToArray())
     {
+        ReservedPeriods = listing.ReservedPeriods.Select(ListingAvailabilityViewModel.FromResult).ToArray(),
         Reviews = listing.Reviews.Select(ListingReviewViewModel.FromResult).ToArray()
     };
 }

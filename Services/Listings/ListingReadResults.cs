@@ -97,7 +97,10 @@ public sealed record ListingDetails(
     IReadOnlyList<ListingImageInfo> Images,
     IReadOnlyList<ListingAvailabilityPeriod> AvailabilityWindows,
     IReadOnlyList<ListingAvailabilityPeriod> AvailabilityBlocks,
-    IReadOnlyList<ListingReview> Reviews);
+    IReadOnlyList<ListingReview> Reviews)
+{
+    public IReadOnlyList<ListingAvailabilityPeriod> ReservedPeriods { get; init; } = [];
+}
 
 /// <summary>
 /// Contains the public information shown for a completed rental review.

@@ -11,8 +11,8 @@
     <h2>@Model.State.Fields.Title</h2><p>@Model.State.Fields.Description</p>
     <dl><dt>@Text["ListingEditor.CategoryCondition"]</dt><dd>@Model.State.Fields.CategoryLabel / @Model.State.Fields.ConditionLabel</dd><dt>@Text["Browse.DailyPrice"]</dt><dd>@Model.State.Fields.DailyPriceCad</dd><dt>@Text["Browse.PickupArea"]</dt><dd>@Model.State.Fields.PickupArea</dd><dt>@Text["ListingDetails.Owner"]</dt><dd>@Model.State.OwnerDisplayName</dd></dl>
     <partial name="_ListingGallery" model="@(new ListingGalleryViewModel(Model.State.Fields.Title ?? Text["ListingEditor.ListingFallback"].Value, Model.State.Images.OrderByDescending(photo => photo.IsPrimary).ThenBy(photo => photo.DisplayOrder).ThenBy(photo => photo.Id).Select(photo => new ListingGalleryPhotoViewModel(photo.Url, photo.AltText, photo.IsPrimary)).ToArray()))" />
-    <h3 class="h5">@Text["Availability.Heading"]</h3><ul>@foreach (var window in Model.State.Windows) { <li>@window.DisplayRange</li> }</ul>
-    <h3 class="h5">@Text["Availability.BlockedDates"]</h3><ul>@foreach (var block in Model.State.Blocks) { <li>@block.DisplayRange</li> }</ul>
+    <h3 class="h5">@Text["Availability.AvailableDates"]</h3>
+    <ul>@foreach (var period in Model.State.AvailableDates) { <li>@period.DisplayRange</li> }</ul>
     @if (Model.Nonce is not null)
     {
         <form asp-controller="ListingEditor" asp-action="Confirm" asp-route-token="@Model.State.Token" method="post"><input type="hidden" name="nonce" value="@Model.Nonce" /><button class="btn btn-primary" type="submit">@Text["ListingEditor.ConfirmPublish"]</button></form>

@@ -7,6 +7,7 @@
     ViewData["ClientResources"] = "rental";
     var listing = Model.Listing;
     var title = string.IsNullOrWhiteSpace(listing.Title) ? Text["MyListings.Untitled"].Value : listing.Title;
+    var available = Model.AvailableDates;
     var minimum = Model.MinimumFirstDay.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     var lastMinimum = Model.FirstDay.HasValue && Model.FirstDay.Value >= Model.MinimumFirstDay
         ? Model.FirstDay.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : minimum;
@@ -15,30 +16,49 @@
     <nav class="rental-request-back" aria-label="@Text["Common.Breadcrumb"]">
         <a asp-controller="Listings" asp-action="Details" asp-route-id="@listing.ListingId"><span aria-hidden="true">←</span> @Text["RentalRequestUi.BackToItem"]</a>
     </nav>
-    <header class="rental-request-header">
-        <p class="eyebrow">@Text["RentalRequest.CreateHeading"]</p>
-        <h1>@title</h1>
-        <p>@Text["RentalRequestUi.Introduction"]</p>
-    </header>
     <div class="rental-request-layout">
-        <section aria-labelledby="rental-dates-heading">
-            <h2 id="rental-dates-heading" class="h4">@Text["RentalRequestUi.DateHeading"]</h2>
-            <p id="rental-date-help" class="text-muted">@Text["RentalRequestUi.UtcHelp"]</p>
+        <section aria-labelledby="rental-request-heading">
+            <header class="rental-request-header">
+                <h1 id="rental-request-heading">@Text["RentalRequest.CreateHeading"]</h1>
+                <p class="rental-request-item">@title</p>
+                <p>@Text["RentalRequestUi.Introduction"]</p>
+            </header>
+            <section class="booking-availability" aria-labelledby="rental-available-heading">
+                <h2 id="rental-available-heading" class="h5">@Text["Availability.AvailableDates"]</h2>
+                @if (available.Count == 0)
+                {
+                    <p>@Text["RentalRequestUi.NoFutureDates"]</p>
+                }
+                else
+                {
+                    <ul class="availability-ranges-compact">
+                        @foreach (var period in available)
+                        {
+                            <li>@period.DisplayRange</li>
+                        }
+                    </ul>
+                }
+            </section>
             <form asp-controller="RentalRequests" asp-action="Create" asp-route-listingId="@listing.ListingId" method="post"
                   data-rental-request data-daily-cents="@listing.DailyPrice.Cents.ToString(CultureInfo.InvariantCulture)" data-minimum-first-day="@minimum">
                 <input asp-for="ClientRequestId" type="hidden" />
+                <script type="application/json" data-rental-dates>@Json.Serialize(available.Select(period => new { first = period.StartDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), end = period.EndDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) }))</script>
                 <div asp-validation-summary="All" class="alert alert-danger" role="alert" tabindex="-1" data-request-errors></div>
                 <div class="rental-date-fields">
                     <div>
                         <label asp-for="FirstDay" class="form-label"></label>
+                        <div class="rental-date-control">
                         <input asp-for="FirstDay" asp-format="{0:yyyy-MM-dd}" class="form-control" type="date" required min="@minimum" max="9999-12-30"
-                               aria-describedby="rental-date-help first-day-error" aria-invalid="@(ViewData.ModelState["FirstDay"]?.Errors.Count > 0 ? "true" : null)" />
+                               aria-describedby="first-day-error" aria-invalid="@(ViewData.ModelState["FirstDay"]?.Errors.Count > 0 ? "true" : null)" />
+                        </div>
                         <span asp-validation-for="FirstDay" id="first-day-error"></span>
                     </div>
                     <div>
                         <label asp-for="LastDay" class="form-label"></label>
+                        <div class="rental-date-control">
                         <input asp-for="LastDay" asp-format="{0:yyyy-MM-dd}" class="form-control" type="date" required min="@lastMinimum" max="9999-12-30"
-                               aria-describedby="rental-date-help last-day-error" aria-invalid="@(ViewData.ModelState["LastDay"]?.Errors.Count > 0 ? "true" : null)" />
+                               aria-describedby="last-day-error" aria-invalid="@(ViewData.ModelState["LastDay"]?.Errors.Count > 0 ? "true" : null)" />
+                        </div>
                         <span asp-validation-for="LastDay" id="last-day-error"></span>
                     </div>
                 </div>
@@ -51,9 +71,20 @@
                     </div>
                 </details>
                 <p class="rental-pending-note">@Text["RentalRequestUi.PendingHelp"]</p>
-                <button type="submit" class="btn btn-primary" data-request-submit>@Text["RentalRequestUi.Submit"]</button>
+                <button type="submit" class="btn btn-primary" data-request-submit disabled="@(available.Count == 0)">@Text["RentalRequestUi.Submit"]</button>
                 <noscript><p class="form-text">@Text["RentalRequestUi.JavaScriptHelp"]</p></noscript>
             </form>
+            <dialog id="rental-calendar" class="rental-calendar" data-rental-calendar aria-labelledby="rental-calendar-heading">
+                <header class="rental-calendar-header"><h2 class="h5" id="rental-calendar-heading" data-calendar-heading></h2><button type="button" class="btn btn-outline-primary" data-calendar-close>@Text["Common.Close"]</button></header>
+                <div class="rental-calendar-navigation">
+                    <button type="button" class="btn btn-outline-primary" data-calendar-previous aria-label="@Text["RentalRequestUi.PreviousMonth"]">‹</button>
+                    <label class="visually-hidden" for="rental-calendar-month">@Text["RentalRequestUi.Month"]</label><select id="rental-calendar-month" class="form-select" data-calendar-month></select>
+                    <label class="visually-hidden" for="rental-calendar-year">@Text["RentalRequestUi.Year"]</label><input id="rental-calendar-year" type="number" class="form-control" data-calendar-year />
+                    <button type="button" class="btn btn-outline-primary" data-calendar-next aria-label="@Text["RentalRequestUi.NextMonth"]">›</button>
+                </div>
+                <p class="visually-hidden" role="status" aria-live="polite" data-calendar-status></p>
+                <div class="rental-calendar-grid" role="grid" aria-labelledby="rental-calendar-heading" data-calendar-grid></div>
+            </dialog>
         </section>
         <aside class="card rental-request-summary" aria-labelledby="rental-estimate-heading">
             <div class="rental-request-photo">
@@ -79,13 +110,10 @@
                     <div class="rental-estimate-total"><dt>@Text["RentalRequest.EstimatedTotal"]</dt><dd data-estimate-total>@(Model.EstimatedTotal?.FormattedAmount ?? "—")</dd></div>
                 </dl>
                 <p class="rental-estimate-status" role="status" aria-live="polite" aria-atomic="true" data-estimate-status>@(Model.EstimateError ?? (Model.EstimatedTotal is null ? Text["RentalRequestUi.ChooseDates"].Value : Text["RentalRequestUi.EstimateAnnouncement", Model.DurationText!, Model.EstimatedTotal.FormattedAmount].Value))</p>
-                <p class="form-text">@Text["RentalRequestUi.EstimateHelp"]</p>
             </div>
         </aside>
     </div>
-    <div class="rental-request-availability">
-        <partial name="_PublicListingAvailability" model="@(new PublicListingAvailabilityViewModel(listing.AvailabilityWindows, listing.AvailabilityBlocks))" />
-    </div>
+
 </div>
 @section Styles {
     <link rel="stylesheet" href="~/css/public-listing-availability.css" asp-append-version="true" />
@@ -94,5 +122,6 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/listing-images.js" asp-append-version="true" defer></script>
+    <script src="~/js/rental-date-picker.js" asp-append-version="true" defer></script>
     <script src="~/js/rental-request.js" asp-append-version="true" defer></script>
 }

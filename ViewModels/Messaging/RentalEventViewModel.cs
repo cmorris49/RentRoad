@@ -31,12 +31,7 @@ public sealed class RentalEventViewModel
         ListingTitle = string.IsNullOrWhiteSpace(message.ListingTitle)
             ? SharedResource.Get("MyListings.Untitled") : message.ListingTitle;
         var approved = message.EventType == RentalMessageEventType.RequestApproved;
-        var summaryKey = approved
-            ? message.IsOwner ? "RentalEvent.OwnerApproved" : "RentalEvent.RenterApproved"
-            : message.IsOwner ? "RentalEvent.OwnerSummary"
-                : message.Status == RentalStatus.Pending ? "RentalEvent.RenterPending" : "RentalEvent.RenterReceived";
-
-        Summary = SharedResource.Get(summaryKey, ListingTitle);
+        Summary = RentalEventText.Summary(message);
         StatusText = SharedResource.Get($"RentalStatus.{message.Status}");
         var rentalDays = message.EndDate.DayNumber - message.StartDate.DayNumber;
         Details = new RentalEventDetail[]
@@ -47,7 +42,7 @@ public sealed class RentalEventViewModel
             new(SharedResource.Get(approved ? "RentalEvent.ApprovedTotal" : "RentalEvent.RequestedTotal"), new ListingPriceViewModel(message.TotalPriceCents).FormattedAmount)
         };
         ActionLabel = SharedResource.Get(message.IsOwner ? "RentalEvent.ReviewRequest" : "RentalEvent.ViewMyRental");
-        ActionPath = $"rentals/{(message.IsOwner ? "incoming" : "mine")}?requestId={message.RentalRequestId}#rental-{message.RentalRequestId}";
+        ActionPath = RentalEventText.ActionPath(message.RentalRequestId, message.IsOwner).TrimStart('/');
     }
 }
 

@@ -85,3 +85,5 @@
 @media (max-width: 575.98px) {
     .public-availability .availability-columns { grid-template-columns: 1fr; }
 }
+
+.availability-ranges-compact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }

@@ -33,11 +33,11 @@
     {
         <div class="alert alert-info">@Text["Availability.ArchivedHelp"]</div>
     }
-    <p class="text-muted">@Text["Availability.ManagementHelp"]</p>
+    <p class="text-muted">@Text["RentalRequestUi.OwnerDatesHelp"]</p>
     <div class="availability-sections">
         <section aria-labelledby="windows-heading">
             <div class="owner-section-heading">
-                <h2 id="windows-heading" class="h3">@Text["Availability.AvailableToRent"] <span class="owner-listing-count">@Text["Common.CountInParentheses", Model.AvailabilityWindows.Count]</span></h2>
+                <h2 id="windows-heading" class="h3">@Text["Availability.AvailableDates"] <span class="owner-listing-count">@Text["Common.CountInParentheses", Model.AvailabilityWindows.Count]</span></h2>
             </div>
             @if (Model.CanEdit)
             {
@@ -76,52 +76,34 @@
                 }
             </div>
         </section>
-        <section aria-labelledby="blocks-heading">
-            <div class="owner-section-heading">
-                <h2 id="blocks-heading" class="h3">@Text["Availability.UnavailableDates"] <span class="owner-listing-count">@Text["Common.CountInParentheses", Model.AvailabilityBlocks.Count]</span></h2>
-            </div>
-            <p class="text-muted">@Text["Availability.BlockHelp"]</p>
-            @if (Model.CanEdit)
-            {
-                <div class="card availability-add-card">
-                    <div class="card-body">
-                        <h3 class="h5">@Text["Availability.AddBlock"]</h3>
-                        <partial name="_AvailabilityForm" model="Model.BlockForm()" />
-                    </div>
+        @if (Model.AvailabilityBlocks.Count > 0)
+        {
+            <section aria-labelledby="blocks-heading">
+                <div class="owner-section-heading">
+                    <h2 id="blocks-heading" class="h3">@Text["ListingEditor.SavedRestrictions"] <span class="owner-listing-count">@Text["Common.CountInParentheses", Model.AvailabilityBlocks.Count]</span></h2>
                 </div>
-            }
-            @if (Model.AvailabilityBlocks.Count == 0)
-            {
-                <div class="empty-state">
-                    <h3 class="h5">@Text["Availability.NoBlocks"]</h3>
-                    <p>@Text["Availability.NoBlocksHelp"]</p>
+                <p class="text-muted">@Text["ListingEditor.SavedRestrictionsHelp"]</p>
+                <div class="availability-periods">
+                    @foreach (var block in Model.AvailabilityBlocks)
+                    {
+                        var form = Model.BlockForm(block);
+                        <article class="card availability-period" id="availability-block-@block.BlockId" aria-labelledby="block-heading-@block.BlockId">
+                            <div class="card-body">
+                                <h3 id="block-heading-@block.BlockId" class="h5">@block.Period.DisplayRange</h3>
+                                @if (!string.IsNullOrWhiteSpace(block.Reason))
+                                {
+                                    <p class="availability-reason"><span class="text-muted">@Text["Availability.PrivateReason"]</span> @block.Reason</p>
+                                }
+                                @if (Model.CanEdit)
+                                {
+                                    @await Html.PartialAsync("_RemoveAvailability", form)
+                                }
+                            </div>
+                        </article>
+                    }
                 </div>
-            }
-            <div class="availability-periods">
-                @foreach (var block in Model.AvailabilityBlocks)
-                {
-                    var form = Model.BlockForm(block);
-                    <article class="card availability-period" id="availability-block-@block.BlockId" aria-labelledby="block-heading-@block.BlockId">
-                        <div class="card-body">
-                            <p class="eyebrow">@Text["Availability.BlockedDates"]</p>
-                            <h3 id="block-heading-@block.BlockId" class="h5">@block.Period.DisplayRange</h3>
-                            @if (!string.IsNullOrWhiteSpace(block.Reason))
-                            {
-                                <p class="availability-reason"><span class="text-muted">@Text["Availability.PrivateReason"]</span> @block.Reason</p>
-                            }
-                            @if (Model.CanEdit)
-                            {
-                                <details class="availability-edit" open="@form.IsSubmitted">
-                                    <summary>@Text["Availability.EditBlock"]<span class="visually-hidden"> @block.BlockId</span></summary>
-                                    @await Html.PartialAsync("_AvailabilityForm", form)
-                                </details>
-                                @await Html.PartialAsync("_RemoveAvailability", form)
-                            }
-                        </div>
-                    </article>
-                }
-            </div>
-        </section>
+            </section>
+        }
     </div>
 </div>
 @section Styles {

@@ -59,6 +59,11 @@ public sealed partial class MyListingsController : Controller
         [FromForm(Name = "")] ListingCreateViewModel input,
         CancellationToken cancellationToken = default)
     {
+        foreach (var error in ListingEditorService.ValidateEditorDates(input.ToServiceUpdate()))
+        {
+            ModelState.AddModelError(error.Field, error.Message);
+        }
+
         if (!ModelState.IsValid)
         {
             return FormView("Create", input, StatusCodes.Status400BadRequest);
@@ -116,6 +121,11 @@ public sealed partial class MyListingsController : Controller
         [FromForm(Name = "")] ListingFormViewModel input,
         CancellationToken cancellationToken = default)
     {
+        foreach (var error in ListingEditorService.ValidateEditorDates(input.ToServiceUpdate()))
+        {
+            ModelState.AddModelError(error.Field, error.Message);
+        }
+
         if (!ModelState.IsValid)
         {
             return await EditFailureAsync(id, input, StatusCodes.Status400BadRequest, null, cancellationToken);

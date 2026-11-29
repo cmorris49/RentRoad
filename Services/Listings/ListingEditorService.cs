@@ -103,6 +103,13 @@ public sealed class ListingEditorService(
             return Expired<ListingEditorState>();
         }
 
+        var dateErrors = ValidateEditorDates(input);
+
+        if (dateErrors.Length > 0)
+        {
+            return ListingServiceResult<ListingEditorState>.Failure(ListingServiceStatus.ValidationFailed, dateErrors);
+        }
+
         await session.Gate.WaitAsync(cancellationToken);
 
         try
@@ -143,6 +150,13 @@ public sealed class ListingEditorService(
         if (session is null)
         {
             return Expired<ListingEditorReview>();
+        }
+
+        var dateErrors = ValidateEditorDates(input);
+
+        if (dateErrors.Length > 0)
+        {
+            return ListingServiceResult<ListingEditorReview>.Failure(ListingServiceStatus.ValidationFailed, dateErrors);
         }
 
         await session.Gate.WaitAsync(cancellationToken);
@@ -292,6 +306,36 @@ public sealed class ListingEditorService(
     }
 
     /// <summary>
+    /// Requires complete, non-overlapping editor availability before a draft save or publication review.
+    /// </summary>
+    /// <param name="input">The submitted editable details and inclusive-normalized date ranges.</param>
+    /// <returns>Editor-specific date errors without changing the underlying availability service policy.</returns>
+    internal static ListingValidationError[] ValidateEditorDates(ListingUpdate input)
+    {
+        var periods = input.AvailabilityWindows?.OrderBy(period => period.StartDate).ToArray();
+
+        if (periods is null || periods.Length == 0)
+        {
+            return [new("DateRanges", SharedResource.Get("ListingEditor.RangeRequired"))];
+        }
+
+        if (periods.Any(period => period.StartDate == default || period.EndDate <= period.StartDate))
+        {
+            return [new("DateRanges", SharedResource.Get("ListingEditor.RangeInvalid"))];
+        }
+
+        for (var index = 1; index < periods.Length; index++)
+        {
+            if (periods[index].StartDate < periods[index - 1].EndDate)
+            {
+                return [new("DateRanges", SharedResource.Get("ListingEditor.RangesOverlap"))];
+            }
+        }
+
+        return [];
+    }
+
+    /// <summary>
     /// Creates only after an explicit mutation; ambiguous first saves block automatic creation retries.
     /// </summary>
     /// <param name="session">The owner-bound editor session receipt.</param>
@@ -320,6 +364,11 @@ public sealed class ListingEditorService(
         }
 
         var creating = !session.ListingId.HasValue;
+
+        if (creating && input.AvailabilityWindowIds?.Any(id => id.HasValue) == true)
+        {
+            return Failure<bool>(ListingServiceStatus.ValidationFailed, SharedResource.Get("ListingEditor.RangeChanged"));
+        }
 
         try
         {

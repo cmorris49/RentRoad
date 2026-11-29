@@ -18,9 +18,8 @@
 .editor-photo-caption { margin-block: .5rem; font-size: .875rem; }
 .editor-photo-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .editor-photo-remove { margin-top: .5rem; }
-.editor-photo-remove summary, .editor-period summary { color: var(--rr-primary); font-weight: 600; cursor: pointer; width: fit-content; }
+.editor-period summary { color: var(--rr-primary); font-weight: 600; cursor: pointer; width: fit-content; }
 .listing-editor summary:focus-visible { outline: 3px solid var(--rr-focus); outline-offset: 3px; }
-.editor-photo-remove summary { font-size: .875rem; color: var(--rr-danger); }
 .editor-date-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 .editor-date-columns > *, .editor-date-inputs > * { min-width: 0; }
 .editor-date-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -89,3 +88,23 @@
     .editor-queued-photo { flex-wrap: wrap; }
     .editor-queued-photo > div { flex-basis: calc(100% - 100px); }
 }
+
+/* Local and saved photos share one collection with stable slot heights. */
+.editor-photo-grid { grid-auto-rows: 1fr; }
+.editor-photo-grid > .editor-photo { min-height: 19rem; }
+.editor-photo-empty { border: 1px solid var(--rr-border); border-radius: var(--rr-radius-sm); display: grid; place-items: center; background: transparent; }
+.editor-photo-add { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: var(--rr-radius-sm); color: var(--rr-primary); background: transparent; font-size: 2rem; line-height: 1; }
+.editor-photo-add:hover { background: var(--rr-surface-muted); }
+.editor-photo-add:focus-visible { outline: 3px solid var(--rr-focus); outline-offset: 3px; }
+.editor-photo[aria-busy="true"] img { opacity: .65; }
+[data-photo-uncertain] { margin-block: 1rem; color: var(--rr-danger); }
+
+/* Photo removal is a single action; occupied and empty positions share the same outline. */
+.editor-photo-grid > .editor-photo { border: 1px solid var(--rr-border); border-radius: var(--rr-radius-sm); }
+.editor-photo-remove { display: block; border: 0; background: transparent; color: var(--rr-danger); padding: .25rem 0; font-size: .875rem; font-weight: 600; text-align: start; }
+.editor-photo-remove:focus-visible { outline: 3px solid var(--rr-focus); outline-offset: 3px; }
+.editor-photo-grid > .editor-photo.drop-before { border-left-color: var(--rr-primary); }
+.editor-photo-grid > .editor-photo.drop-after { border-right-color: var(--rr-primary); }
+.editor-period[aria-current="true"] { border-top-color: var(--rr-primary); }
+.editor-period > summary { padding-block: .5rem; }
+.editor-range-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }

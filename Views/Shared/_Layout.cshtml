@@ -6,6 +6,7 @@
     var action = ViewContext.RouteData.Values["action"]?.ToString();
     var isHome = controller == "Home" && action == "Index";
     var isBrowsing = controller == "Listings";
+    var isTransactions = controller == "Rentals";
     var isCreating = controller == "MyListings" && action == "Create";
     var isManaging = (controller == "MyListings" && !isCreating)
         || controller is "ListingImages" or "ListingAvailability";
@@ -56,6 +57,9 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link @(isCreating ? "active" : null)" aria-current="@(isCreating ? "page" : null)" asp-area="" asp-controller="MyListings" asp-action="Create">@Text["Navigation.CreateListing"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(isTransactions ? "active" : null)" aria-current="@(isTransactions ? "page" : null)" asp-area="" asp-controller="Rentals" asp-action="Transactions" asp-route-tab="renting">@Text["RentalTransactions.Title"]</a>
                             </li>
                         }
                     </ul>

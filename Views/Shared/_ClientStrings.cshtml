@@ -1,7 +1,7 @@
 @{
     var client = ViewData["ClientResources"] as string;
     var shared = client == "rental" ? new[] { "Currency.CadAmount", "RentalRequest.DurationOne", "RentalRequest.DurationMany", "RentalRequest.InvalidPrice", "RentalRequest.PriceOverflow", "RentalRequest.FutureStartRequired", "Availability.LastDayBeforeFirst" }
-        : client == "editor" ? new[] { "MyListings.Untitled", "MyListings.NoPickupArea", "MyListings.NoPrice", "ListingDetails.OwnerFallback", "Common.SaveChanges", "Common.Remove", "Currency.CadAmount" }
+        : client == "editor" ? new[] { "MyListings.Untitled", "MyListings.NoPickupArea", "MyListings.NoPrice", "ListingDetails.OwnerFallback", "Common.SaveChanges", "Common.Remove", "Currency.CadAmount", "ListingImages.PhotoLimit", "Availability.EditDates", "Availability.RemovePeriod" }
         : client == "images" ? new[] { "ListingImages.LocalPreviewOnlyChooseUploadImageToSaveIt", "ListingImages.PreviewUnavailable",
             "ListingImages.Uploading", "ListingImages.UploadingYourImagePleaseWait", "ListingImages.UploadImage" } : Array.Empty<string>();
     var strings = Text.GetAllStrings(includeParentCultures: true)

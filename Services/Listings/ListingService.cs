@@ -255,11 +255,25 @@ public sealed partial class ListingService : IListingService
             }
         }
 
+        if (windows is not null && details.AvailabilityWindowIds is { } ids)
+        {
+            var storedIds = await context.AvailabilityWindows.Where(window => window.ListingId == listingId)
+                .Select(window => window.AvailabilityWindowId).ToArrayAsync(cancellationToken);
+            var submittedIds = ids.Where(id => id.HasValue).Select(id => id!.Value).ToArray();
+
+            if (ids.Count != windows.Length || submittedIds.Distinct().Count() != submittedIds.Length
+                || submittedIds.Any(id => !storedIds.Contains(id)))
+            {
+                return ListingServiceResult<Listing>.Failure(ListingServiceStatus.ValidationFailed,
+                    new ListingValidationError("DateRanges", SharedResource.Get("ListingEditor.RangeChanged")));
+            }
+        }
+
         ApplyEditableDetails(details, listing);
 
         if (windows is not null)
         {
-            await ReplaceStoredWindowsAsync(listingId, windows, cancellationToken);
+            await ReplaceStoredWindowsAsync(listingId, windows, cancellationToken, details.AvailabilityWindowIds);
         }
 
         listing.UpdatedAtUtc = timeProvider.GetUtcNow().UtcDateTime;
@@ -691,7 +705,13 @@ public sealed partial class ListingService : IListingService
                         request.Review.Rating,
                         request.Review.Comment,
                         request.Review.CreatedAtUtc))
-                    .ToList()));
+                    .ToList())
+            {
+                ReservedPeriods = listing.RentalRequests
+                    .Where(request => request.Status == RentalStatus.Approved || request.Status == RentalStatus.Active)
+                    .OrderBy(request => request.StartDate).ThenBy(request => request.EndDate)
+                    .Select(request => new ListingAvailabilityPeriod(request.StartDate, request.EndDate)).ToList()
+            });
 
     /// <summary>
     /// Validates enum filters, monetary bounds, text limits, and safe bounded pagination before querying.

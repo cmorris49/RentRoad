@@ -55,7 +55,7 @@
     transform: scale(1.2);
     text-shadow: 0 0 0.35rem color-mix(in srgb, var(--rr-accent) 45%, transparent);
 }
-.rental-history-page { max-width: 1200px; margin-inline: auto; overflow-wrap: anywhere; }
+.rental-history-page { overflow-wrap: anywhere; }
 .rental-history-page .page-header { margin-bottom: 1.5rem; }
 .rental-history-navigation { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid var(--rr-border); margin-bottom: 1.5rem; padding-bottom: .75rem; }
 .rental-history-navigation a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: var(--rr-radius-sm); text-decoration: none; font-weight: 650; }
@@ -107,3 +107,39 @@
 }
 
 .rental-record:target { outline: 3px solid var(--rr-primary); outline-offset: 3px; scroll-margin-top: 6rem; }
+
+.rental-history-subheading {
+    margin-bottom: 1.5rem;
+    color: var(--rr-secondary);
+}
+
+.rental-history-navigation a:focus-visible {
+    outline: 3px solid var(--rr-focus);
+    outline-offset: 3px;
+}
+
+.rental-record-focused {
+    outline: 3px solid var(--rr-primary);
+    outline-offset: 3px;
+    scroll-margin-top: 6rem;
+}
+
+.rental-record-heading h3 {
+    margin-bottom: .35rem;
+}
+
+.rental-record-heading h3 a {
+    color: var(--rr-text);
+    text-decoration: none;
+}
+
+.rental-record-heading h3 a:hover {
+    text-decoration: underline;
+}
+
+.rental-history-page .empty-state {
+    padding: 1.25rem 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}

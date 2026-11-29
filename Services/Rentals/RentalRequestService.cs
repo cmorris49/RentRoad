@@ -9,6 +9,8 @@ using RentRoad.Models;
 using RentRoad.Models.Enums;
 using RentRoad.Services.Listings;
 using RentRoad.Services.Messaging;
+using RentRoad.Services.Email;
+using Microsoft.Extensions.Options;
 
 namespace RentRoad.Services.Rentals;
 
@@ -18,6 +20,7 @@ namespace RentRoad.Services.Rentals;
 public sealed partial class RentalRequestService : IRentalRequestService
 {
     private readonly IMessageRealtimeNotifier? notifier;
+    private readonly bool queueRentalEmail;
     private readonly ApplicationDbContext context;
     private readonly TimeProvider timeProvider;
     private readonly ILogger<RentalRequestService> logger;
@@ -29,13 +32,16 @@ public sealed partial class RentalRequestService : IRentalRequestService
     /// <param name="timeProvider">The clock used to obtain UTC timestamps and calendar dates.</param>
     /// <param name="notifier">The optional post-commit messaging notifier.</param>
     /// <param name="logger">The logger used to record operational failures.</param>
+    /// <param name="emailOptions">The optional deployment flag, enabled only after the outbox migration is applied.</param>
     public RentalRequestService(
         ApplicationDbContext context,
         TimeProvider timeProvider,
         ILogger<RentalRequestService> logger,
-        IMessageRealtimeNotifier? notifier = null)
+        IMessageRealtimeNotifier? notifier = null,
+        IOptions<OutboundEmailOptions>? emailOptions = null)
     {
         this.notifier = notifier;
+        queueRentalEmail = emailOptions?.Value.RentalNotificationsEnabled == true;
         this.context = context;
         this.timeProvider = timeProvider;
         this.logger = logger;

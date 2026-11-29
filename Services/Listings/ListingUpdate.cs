@@ -60,6 +60,8 @@ public sealed record ListingUpdate
         init;
     }
 
+    public IReadOnlyList<int?>? AvailabilityWindowIds { get; init; }
+
     public IReadOnlyList<ListingAvailabilityPeriod>? AvailabilityWindows
     {
         get;

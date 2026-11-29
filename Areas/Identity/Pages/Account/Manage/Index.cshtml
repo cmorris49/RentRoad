@@ -1,0 +1,12 @@
+@page
+@model RentRoad.Areas.Identity.Pages.Account.Manage.IndexModel
+@{ ViewData["Title"] = Text["Settings.Profile"]; }
+@if (Model.StatusMessage is not null) { <p role="status" class="alert alert-success">@Model.StatusMessage</p> }
+<form method="post" class="account-settings-form" data-account-form>
+    <label asp-for="Input.Username" class="form-label">@Text["Account.Username"]</label>
+    <input asp-for="Input.Username" class="form-control" autocomplete="username" maxlength="30" aria-describedby="username-help username-error" />
+    <p id="username-help" class="form-text">@Text["Account.UsernameRules"]</p>
+    <span asp-validation-for="Input.Username" id="username-error"></span>
+    <button class="btn btn-primary mt-3" type="submit">@Text["Account.ChangeUsername"]</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/account-forms.js" asp-append-version="true" defer></script> }

@@ -11,7 +11,7 @@ public sealed class ReviewFormViewModel
     public int? ListingId { get; init; }
     public int? Rating { get; init; }
     public string? Comment { get; init; }
-    public string ReturnUrl { get; init; } = "/rentals/mine";
+    public string ReturnUrl { get; init; } = "/rentals/transactions?tab=renting";
     public bool IsEditing { get; init; }
     public bool Open { get; init; }
     public string PanelId { get; init; } = "review-form";

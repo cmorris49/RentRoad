@@ -65,6 +65,9 @@ public sealed class RentalManagementItemViewModel
 public sealed class RentalManagementViewModel
 {
     public bool IsIncoming { get; }
+    public int? FocusedRequestId { get; init; }
+    public string Tab => IsIncoming ? "incoming" : "renting";
+    public string PageTitle => SharedResource.Get("RentalTransactions.Title");
     public bool HasLoadedHistory { get; }
     public IReadOnlyList<string> Errors { get; }
     public IReadOnlyList<RentalManagementItemViewModel> Rentals { get; }
@@ -92,4 +95,7 @@ public sealed class RentalManagementViewModel
 }
 
 /// <summary>Supplies one server-selected confirmation action with navigation context, excluding participant and financial inputs.</summary>
-public sealed record RentalManagementActionViewModel(int RentalRequestId, string Action, int PageNumber, int PageSize);
+public sealed record RentalManagementActionViewModel(int RentalRequestId, string Action, int PageNumber, int PageSize)
+{
+    public bool FocusRental { get; init; }
+}

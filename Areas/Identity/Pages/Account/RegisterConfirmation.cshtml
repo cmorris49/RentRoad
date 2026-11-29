@@ -1,0 +1,6 @@
+@page
+@model RentRoad.Areas.Identity.Pages.Account.RegisterConfirmationModel
+@{ ViewData["Title"] = Text["Account.ConfirmEmail"]; }
+<h1>@ViewData["Title"]</h1>
+<p role="status">@Model.Message</p>
+<a asp-page="./ResendEmailConfirmation">@Text["Identity.ResendConfirmation"]</a>

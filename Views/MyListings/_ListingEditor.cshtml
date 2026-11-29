@@ -1,10 +1,11 @@
+@using RentRoad.Services.Listings
 @model ListingFormViewModel
 @{
     var listingId = (int)(ViewData["EditorListingId"] ?? 0);
     var status = (ListingStatus)(ViewData["EditorStatus"] ?? ListingStatus.Draft);
     var archived = status == ListingStatus.Archived;
 }
-<div class="listing-editor" data-listing-editor data-listing-id="@listingId" data-listing-status="@status">
+<div class="listing-editor" data-listing-editor data-listing-id="@listingId" data-listing-status="@status" data-max-photos="@ListingImageService.MAX_IMAGES">
     <a class="owner-back-link" asp-controller="MyListings" asp-action="Index">@Text["Navigation.BackToMyListingsArrow"]</a>
     <header class="editor-heading">
         <div><p class="eyebrow">@Text["ListingEditor.Eyebrow"]</p><h1>@(listingId == 0 ? Text["ListingEditor.CreateHeading"].Value : Text["ListingEditor.EditHeading"].Value)</h1></div>
@@ -22,47 +23,36 @@
         </form>
     </section>
     <section class="editor-section" id="editor-photos" aria-labelledby="editor-photos-heading">
-        <div class="editor-section-heading"><h2 id="editor-photos-heading">@Text["ListingEditor.PhotosStep"]</h2><span class="text-muted">@Text["ListingImages.DragHelp"]</span></div>
+        <div class="editor-section-heading"><h2 id="editor-photos-heading">@Text["ListingEditor.PhotosStep"]</h2></div>
         <form data-editor-upload class="editor-upload" enctype="multipart/form-data" method="post">
             @Html.AntiForgeryToken()
             <div class="editor-upload-drop" data-upload-drop><label for="editor-file" class="form-label">@Text["ListingImages.DropPrompt"]</label><input id="editor-file" name="File" class="form-control" type="file" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="editor-file-help" /><p id="editor-file-help" class="form-text" data-editor-file-help>@Text["ListingImages.LoadingSizeLimit"]</p></div>
-            <div><label for="editor-alt" class="form-label">@Text["ListingImages.SelectedDescription"] <span class="text-muted">@Text["Common.Optional"]</span></label><input id="editor-alt" class="form-control" name="AltText" maxlength="250" placeholder="@Text["ListingImages.DescriptionPlaceholder"]" /></div>
-            <button type="submit" class="btn btn-outline-primary" data-editor-write disabled>@Text["ListingImages.UploadSelected"]</button>
             <p class="form-text editor-upload-summary" data-upload-summary role="status" aria-live="polite"></p>
-            <ul class="editor-upload-queue" data-upload-queue aria-label="@Text["ListingImages.SelectedStatuses"]"></ul>
         </form>
         <p class="text-muted" data-editor-no-images>@Text["ListingImages.PublicationHelp"]</p>
-        <div class="editor-photo-grid" data-editor-photos></div>
+        <p class="form-text" data-photo-reorder-help hidden>@Text["ListingImages.DragHelp"]</p>
+        <div data-photo-uncertain role="alert" hidden></div>
+        <div class="editor-photo-grid" data-editor-photos hidden></div>
     </section>
     <section class="editor-section" id="editor-availability" aria-labelledby="editor-availability-heading">
         <div class="editor-section-heading"><h2 id="editor-availability-heading">@Text["ListingEditor.AvailabilityStep"]</h2></div>
-        <p class="text-muted">@Text["Availability.InclusiveDaysHelp"]</p>
-        <div class="editor-date-columns">
-            @foreach (var group in new[] { "windows", "blocks" })
-            {
-                var block = group == "blocks";
-                <section aria-labelledby="editor-@group-heading">
-                    <h3 id="editor-@group-heading" class="h5">@(block ? Text["Availability.BlockedDates"].Value : Text["Availability.AvailableToRent"].Value)</h3>
-                    <form data-editor-period data-group="@group" data-record-id="" class="editor-date-form" method="post">
-                        @Html.AntiForgeryToken()
-                        <div class="editor-date-inputs">
-                            <div><label for="editor-@group-start" class="form-label">@Text["Availability.FirstDay"]</label><input id="editor-@group-start" name="StartDate" type="date" class="form-control" required /></div>
-                            <div><label for="editor-@group-end" class="form-label">@Text["Availability.LastDay"]</label><input id="editor-@group-end" name="LastDay" max="9999-12-30" type="date" class="form-control" required /></div>
-                        </div>
-
-                        @if (block)
-                        {
-                            <div class="mt-2">
-                                <label for="editor-block-reason" class="form-label">@Text["Availability.Reason"] <span class="text-muted">@Text["Availability.OptionalPrivate"]</span></label>
-                                <input id="editor-block-reason" name="Reason" maxlength="250" class="form-control" />
-                            </div>
-                        }
-                        <button type="submit" class="btn btn-outline-primary mt-3" data-editor-write disabled>@(block ? Text["Availability.AddBlock"].Value : Text["Availability.AddWindow"].Value)</button>
-                    </form>
-                    <div data-editor-periods="@group"></div>
-                </section>
-            }
-        </div>
+        <p class="text-muted">@Text["RentalRequestUi.OwnerDatesHelp"]</p>
+        <section aria-labelledby="editor-windows-heading">
+            <h3 id="editor-windows-heading" class="h5">@Text["Availability.AvailableDates"]</h3>
+            <div data-date-range-editor class="editor-date-form">
+                <div class="editor-date-inputs">
+                    <div><label for="editor-windows-start" class="form-label">@Text["Availability.FirstDay"]</label><input id="editor-windows-start" data-range-first type="date" class="form-control" aria-describedby="editor-range-first-error" /><span class="field-validation-error" id="editor-range-first-error" data-range-first-error></span></div>
+                    <div><label for="editor-windows-end" class="form-label">@Text["Availability.LastDay"]</label><input id="editor-windows-end" data-range-last max="9999-12-30" type="date" class="form-control" aria-describedby="editor-range-last-error" /><span class="field-validation-error" id="editor-range-last-error" data-range-last-error></span></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary mt-3" data-range-add>@Text["ListingEditor.AddAnotherRange"]</button>
+            </div>
+            <div data-editor-periods="windows"></div>
+        </section>
+        <section data-legacy-restrictions hidden aria-labelledby="editor-blocks-heading">
+            <h3 id="editor-blocks-heading" class="h5">@Text["ListingEditor.SavedRestrictions"]</h3>
+            <p class="form-text">@Text["ListingEditor.SavedRestrictionsHelp"]</p>
+            <div data-editor-periods="blocks"></div>
+        </section>
     </section>
     <section class="editor-section editor-final-section" aria-labelledby="editor-preview-heading">
         <div><h2 id="editor-preview-heading">@Text["ListingEditor.PreviewAndFinish"]</h2></div>
@@ -90,11 +80,7 @@
                 <button type="button" class="btn btn-sm btn-outline-primary" data-photo-action="up" aria-label="@Text["ListingImages.MovePhotoUp"]">↑</button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-photo-action="down" aria-label="@Text["ListingImages.MovePhotoDown"]">↓</button>
             </div>
-            <details class="editor-photo-remove">
-                <summary>@Text["ListingImages.RemovePhoto"]</summary>
-                <p class="form-text">@Text["ListingImages.RemovePhotoPrompt"]</p>
-                <button type="button" class="btn btn-sm btn-outline-danger" data-photo-action="delete">@Text["Common.ConfirmRemoval"]</button>
-            </details>
+            <button type="button" class="editor-photo-remove" data-photo-action="delete">@Text["ListingImages.RemovePhoto"]</button>
         </article>
     </template>
     <template data-period-template>

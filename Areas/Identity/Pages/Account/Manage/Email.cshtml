@@ -1,0 +1,12 @@
+@page
+@model RentRoad.Areas.Identity.Pages.Account.Manage.EmailModel
+@{ ViewData["Title"] = Text["Account.ChangeEmail"]; }
+@if (Model.StatusMessage is not null) { <p role="status" class="alert alert-success">@Model.StatusMessage</p> }
+<p><strong>@Text["Identity.Email"]:</strong> @Model.CurrentEmail</p>
+@if (!Model.Confirmed) { <p class="form-text"><a asp-page="../ResendEmailConfirmation">@Text["Identity.ResendConfirmation"]</a></p> }
+<form method="post" class="account-settings-form" data-account-form>
+    <div class="mb-3"><label asp-for="Input.NewEmail" class="form-label">@Text["Account.NewEmail"]</label><input asp-for="Input.NewEmail" class="form-control" autocomplete="email" /><span asp-validation-for="Input.NewEmail"></span></div>
+    <div class="mb-3"><label asp-for="Input.CurrentPassword" class="form-label">@Text["Account.CurrentPassword"]</label><input asp-for="Input.CurrentPassword" class="form-control" autocomplete="current-password" /><span asp-validation-for="Input.CurrentPassword"></span></div>
+    <button class="btn btn-primary" type="submit">@Text["Account.SendVerification"]</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/account-forms.js" asp-append-version="true" defer></script> }

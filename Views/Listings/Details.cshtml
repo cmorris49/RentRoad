@@ -96,7 +96,7 @@
         <p class="listing-description">@(string.IsNullOrWhiteSpace(Model.Description) ? Text["ListingDetails.NoDescription"].Value : Model.Description)</p>
     </section>
 
-    <partial name="_PublicListingAvailability" model="@(new PublicListingAvailabilityViewModel(Model.AvailabilityWindows, Model.AvailabilityBlocks))" />
+    <partial name="_PublicListingAvailability" model="@(new PublicListingAvailabilityViewModel(Model.AvailabilityWindows, Model.AvailabilityBlocks) { ReservedPeriods = Model.ReservedPeriods })" />
     <partial name="_ListingScroller" model='@(new ListingScrollerViewModel("similar-listings", Text["Listing.SimilarListings"].Value, Model.SimilarListings))' />
 
     <section class="details-section listing-reviews" aria-labelledby="reviews-heading">

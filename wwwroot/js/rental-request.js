@@ -85,6 +85,7 @@
                 : firstDay !== null && lastDay !== null && lastDay < firstDay
                     ? text("Availability.LastDayBeforeFirst")
                     : "");
+            const availability = window.RentRoadRentalDates?.validate(form);
             page.querySelector("[data-estimate-first]").textContent = firstDay === null ? "—" : first.value;
             page.querySelector("[data-estimate-last]").textContent = lastDay === null ? "—" : last.value;
             daysOutput.textContent = "—";
@@ -104,6 +105,12 @@
 
             if (lastDay < firstDay) {
                 status.textContent = text("Availability.LastDayBeforeFirst");
+
+                return;
+            }
+
+            if (availability && !availability.valid) {
+                status.textContent = availability.message;
 
                 return;
             }
@@ -141,6 +148,15 @@
         function submitRequest(event) {
             updateEstimate();
 
+            const availability = window.RentRoadRentalDates?.validate(form, true);
+
+            if (availability && !availability.valid) {
+                event.preventDefault();
+                (first.value && first.getAttribute("aria-invalid") !== "true" ? last : first).focus();
+
+                return;
+            }
+
             if (submitting) {
                 event.preventDefault();
 
@@ -167,7 +183,7 @@
          */
         function restoreForm() {
             submitting = false;
-            submit.disabled = false;
+            submit.disabled = form.dataset.noAvailableDates === "true";
             submit.textContent = text("RentalRequestUi.Submit");
             form.removeAttribute("aria-busy");
         }

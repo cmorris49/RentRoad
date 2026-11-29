@@ -584,6 +584,53 @@ namespace RentRoad.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RentRoad.Models.RentalEmailNotification", b =>
+                {
+                    b.Property<int>("MessageId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LeaseExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("LeaseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("NextAttemptAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RecipientId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("SentAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("State")
+                        .HasColumnType("int");
+
+                    b.HasKey("MessageId");
+
+                    b.HasIndex("RecipientId");
+
+                    b.HasIndex("State", "NextAttemptAtUtc", "LeaseExpiresAtUtc");
+
+                    b.ToTable("RentalEmailNotifications", t =>
+                        {
+                            t.HasCheckConstraint("CK_RentalEmailNotifications_Attempts", "[Attempts] >= 0 AND [Attempts] <= 5");
+
+                            t.HasCheckConstraint("CK_RentalEmailNotifications_Lease", "([LeaseId] IS NULL AND [LeaseExpiresAtUtc] IS NULL) OR ([LeaseId] IS NOT NULL AND [LeaseExpiresAtUtc] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_RentalEmailNotifications_State", "[State] IN (0, 1, 2, 3)");
+                        });
+                });
+
             modelBuilder.Entity("RentRoad.Models.RentalRequest", b =>
                 {
                     b.Property<int>("RentalRequestId")
@@ -872,6 +919,25 @@ namespace RentRoad.Data.Migrations
                     b.Navigation("RentalRequest");
 
                     b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("RentRoad.Models.RentalEmailNotification", b =>
+                {
+                    b.HasOne("RentRoad.Models.Message", "Message")
+                        .WithOne()
+                        .HasForeignKey("RentRoad.Models.RentalEmailNotification", "MessageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RentRoad.Models.ApplicationUser", "Recipient")
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Message");
+
+                    b.Navigation("Recipient");
                 });
 
             modelBuilder.Entity("RentRoad.Models.RentalRequest", b =>

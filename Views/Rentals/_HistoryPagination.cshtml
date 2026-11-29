@@ -1,12 +1,9 @@
 @using RentRoad.ViewModels.Rentals
 @model RentalManagementViewModel
-@{
-    var action = Model.IsIncoming ? "Incoming" : "Mine";
-}
 <nav class="rental-history-pagination" aria-label="@Text["RentalManagement.PaginationLabel"]">
     @if (Model.HasPreviousPage)
     {
-        <a class="btn btn-outline-primary" rel="prev" asp-action="@action" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-pageSize="@Model.PageSize">@Text["Browse.PreviousPage"]</a>
+        <a class="btn btn-outline-primary" rel="prev" asp-action="Transactions" asp-route-tab="@Model.Tab" asp-route-requestId="@Model.FocusedRequestId" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-pageSize="@Model.PageSize">@Text["Browse.PreviousPage"]</a>
     }
     else
     {
@@ -19,7 +16,7 @@
     </span>
     @if (Model.HasNextPage)
     {
-        <a class="btn btn-outline-primary" rel="next" asp-action="@action" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-pageSize="@Model.PageSize">@Text["Browse.NextPage"]</a>
+        <a class="btn btn-outline-primary" rel="next" asp-action="Transactions" asp-route-tab="@Model.Tab" asp-route-requestId="@Model.FocusedRequestId" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-pageSize="@Model.PageSize">@Text["Browse.NextPage"]</a>
     }
     else
     {
