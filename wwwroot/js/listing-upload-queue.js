@@ -1,5 +1,5 @@
 /**
- * Provides a bounded sequential selection queue; each selected entry can be submitted only once.
+ * Manages bounded local selections and serialized uploads with explicit retry and reconciliation.
  *
  * @returns {void} Does not return a value.
  */
@@ -22,6 +22,7 @@
         const items = [];
         let running = false;
         let serial = 0;
+        let selectionMessage = "";
 
         /**
          * Releases only this selection's local preview URL.
@@ -43,6 +44,14 @@
          * @returns {void} Does not return a value.
          */
         function render() {
+            if (options.render) {
+                input.disabled = false;
+                summary.textContent = selectionMessage;
+                options.render();
+
+                return;
+            }
+
             list.replaceChildren();
 
             for (const item of items) {
@@ -124,11 +133,13 @@
          *   feedback.
          *
          * @param {FileList|File[]|undefined} files - Selected or dropped files to add to the local queue.
+         * @param {number|null} position - The intended insertion boundary in the shared collection.
          * @returns {void} Does not return a value.
          */
-        function add(files) {
-            if (running) return;
+        function add(files, position = null) {
+            if (running && !options.render) return;
 
+            selectionMessage = "";
             let duplicates = 0;
 
             for (const file of Array.from(files || [])) {
@@ -141,8 +152,25 @@
 
                 const supported = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
                 const valid = supported && file.size > 0 && file.size <= options.maxSizeBytes;
+                if (options.maximum && valid && items.some(item => item.status === "Check saved photos")) {
+                    selectionMessage = text("ListingEditor.PhotoUncertain");
+                    continue;
+                }
+
+                if (options.maximum && valid
+                    && options.savedCount() + entries().filter(item => item.status !== "Check saved photos").length >= options.maximum) {
+                    selectionMessage = text("ListingImages.PhotoLimit", options.maximum);
+                    continue;
+                }
+
+                if (!valid && options.render) {
+                    selectionMessage = text("UploadQueue.InvalidFile", options.maxSizeBytes / 1048576);
+                    continue;
+                }
+
                 const item = {
                     id: ++serial,
+                    position: position === null ? null : position++,
                     file,
                     status: valid ? "Ready" : "Invalid",
                     attempted: false,
@@ -159,13 +187,16 @@
                 }
 
                 items.push(item);
+                options.added?.(item);
             }
 
             input.value = "";
             render();
 
             if (duplicates) {
-                summary.textContent = text("UploadQueue.Duplicates", summary.textContent, duplicates);
+                selectionMessage = text("ListingEditor.PhotoDuplicate");
+                summary.textContent = options.render ? selectionMessage
+                    : text("UploadQueue.Duplicates", summary.textContent, duplicates);
             }
 
             options.changed?.();
@@ -175,8 +206,8 @@
          * Uploads a captured batch once, continuing after definite rejections and stopping on uncertain
          *   outcomes.
          *
-         * @param {function(File, Function): Promise<object>} send - Uploads one file and reports transfer
-         *   progress.
+         * @param {function(File, Function, object): Promise<object>} send - Uploads one file and reports transfer
+         *   progress for its local selection.
          * @returns {Promise<{uploaded: number, rejected: number, uncertain: boolean}>} Confirmed upload
          *   totals and whether an uncertain outcome stopped the batch.
          */
@@ -199,19 +230,40 @@
             render();
 
             try {
-                for (const item of batch) {
+                let item;
+
+                while ((item = options.render
+                    ? items.find(entry => entry.status === "Ready" && !entry.attempted)
+                    : batch.shift())) {
+                    if (options.maximum && options.savedCount() >= options.maximum) {
+                        item.status = "Rejected";
+                        item.error = true;
+                        item.message = text("ListingImages.PhotoLimit", options.maximum);
+                        render();
+                        continue;
+                    }
+
                     item.attempted = true;
                     item.status = "Uploading";
                     item.message = "";
                     render();
 
                     try {
-                        await send(item.file, progress => {
+                        const result = await send(item.file, progress => {
                             item.progress = progress;
-                            render();
-                        });
+
+                            if (!options.render) {
+                                render();
+                            }
+                        }, item);
                         item.status = "Uploaded";
+                        await options.accepted?.(item, result);
                         item.message = text("UploadQueue.SavedToThisListing");
+
+                        if (options.render) {
+                            release(item);
+                        }
+
                         uploaded++;
                     } catch (error) {
                         const definite = [
@@ -223,6 +275,7 @@
                         ].includes(error.feedback?.status);
 
                         item.error = true;
+                        item.feedbackStatus = error.feedback?.status;
                         item.status = definite ? "Rejected" : "Check saved photos";
                         item.message = error.feedback?.errors?.map(entry => entry.message).join(" ") || error.message;
 
@@ -257,13 +310,70 @@
             };
         }
 
-        input.addEventListener("change", () => add(input.files));
+        /**
+         * Returns only unsaved selections for the shared photo grid.
+         *
+         * @returns {object[]} Pending and failed local selections.
+         */
+        function entries() {
+            return items.filter(item => item.status !== "Uploaded" && item.status !== "Invalid");
+        }
+
+        /**
+         * Removes a local selection or defers cleanup until an in-flight save is confirmed.
+         *
+         * @param {number} id - The local selection identifier.
+         * @returns {void} Does not return a value.
+         */
+        function remove(id) {
+            const item = items.find(entry => entry.id === id);
+
+            if (!item) return;
+
+            if (item.status === "Uploading") {
+                item.removeAfterUpload = true;
+            } else {
+                release(item);
+                items.splice(items.indexOf(item), 1);
+            }
+
+            render();
+            options.changed?.();
+        }
+
+        /**
+         * Retries only a definite rejection, preserving ambiguous outcomes for explicit reconciliation.
+         *
+         * @param {number} id - The rejected local selection identifier.
+         * @returns {void} Does not return a value.
+         */
+        function retry(id) {
+            const item = items.find(entry => entry.id === id && entry.status === "Rejected");
+
+            if (!item) return;
+
+            item.status = "Ready";
+            item.error = false;
+            item.attempted = false;
+            item.message = "";
+            render();
+            options.changed?.();
+        }
+
+        input.addEventListener("change", () => {
+            const position = input.dataset?.insertionPosition;
+            add(input.files, position === undefined ? null : Number(position));
+
+            if (input.dataset) {
+                delete input.dataset.insertionPosition;
+            }
+        });
         drop.addEventListener(
             "dragover",
             event => {
                 event.preventDefault();
 
-                if (!running) {
+                if (!running || options.render) {
                     drop.classList.add("is-drag-over");
                 }
             });
@@ -280,7 +390,7 @@
             "pageshow",
             () => {
                 for (const item of items) {
-                    if (!item.url && !item.error) {
+                    if (!item.url && ["Ready", "Uploading", "Rejected"].includes(item.status)) {
                         item.url = URL.createObjectURL(item.file);
                     }
                 }
@@ -292,6 +402,50 @@
         return {
             add,
             run,
+            entries,
+            remove,
+            retry,
+
+            /**
+             * Reports unsaved or uncertain photos before navigation or publication.
+             *
+             * @returns {boolean} Whether any local photo still needs attention.
+             */
+            needsAttention() {
+                return running || entries().length > 0;
+            },
+
+            /**
+             * Identifies a lost acknowledgement or cleanup outcome that must not be retried automatically.
+             *
+             * @returns {boolean} Whether an upload needs explicit reconciliation.
+             */
+            hasUncertain() {
+                return items.some(item => item.status === "Check saved photos");
+            },
+
+            /**
+             * Discards only uncertain local selections after the owner has inspected refreshed saved photos.
+             *
+             * @returns {void} Does not return a value.
+             */
+            discardUncertain() {
+                for (const item of [...items].filter(entry => entry.status === "Check saved photos")) {
+                    remove(item.id);
+                }
+            },
+
+            /**
+             * Allows intentional re-selection of a file after its confirmed saved photo was deleted.
+             *
+             * @param {number} id - The deleted saved image identifier.
+             * @returns {void} Does not return a value.
+             */
+            forgetSaved(id) {
+                for (const item of [...items].filter(entry => entry.imageId === id && entry.status === "Uploaded")) {
+                    items.splice(items.indexOf(item), 1);
+                }
+            },
 
             /**
              * Supplies unsaved local images for shared private previews.

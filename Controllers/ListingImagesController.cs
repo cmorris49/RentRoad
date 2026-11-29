@@ -107,7 +107,13 @@ public sealed class ListingImagesController : Controller
         {
             if (IsEditorRequest())
             {
-                return Json(new { status = "Success" });
+                var photo = result.Value!;
+                return Json(new
+                {
+                    status = "Success",
+                    image = new ListingEditorImageViewModel(photo.ListingImageId,
+                        $"/listings/{listingId}/images/{photo.ListingImageId}", photo.AltText, photo.IsPrimary, photo.DisplayOrder)
+                });
             }
 
             TempData["ListingImageSuccess"] =

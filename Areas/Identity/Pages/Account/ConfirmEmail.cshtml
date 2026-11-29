@@ -1,0 +1,6 @@
+@page
+@model RentRoad.Areas.Identity.Pages.Account.ConfirmEmailModel
+@{ ViewData["Title"] = Text["Account.ConfirmEmail"]; }
+<h1>@ViewData["Title"]</h1>
+<p role="status">@Text[Model.Succeeded ? "Account.EmailConfirmed" : "Account.TokenInvalid"]</p>
+<a asp-page="./Login">@Text["Identity.LoginButton"]</a>

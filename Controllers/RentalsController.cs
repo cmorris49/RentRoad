@@ -28,12 +28,34 @@ public sealed class RentalsController : Controller
     }
 
     /// <summary>
-    /// Displays My Rentals using only the current renter's paginated history.
+    /// Displays one participant-scoped rental tab using bookmarkable MVC navigation.
     /// </summary>
-    /// <param name="requestId">The optional rental to focus after participant authorization.</param>
+    /// <param name="tab">The requested tab; unknown values select My Rentals.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
+    /// <param name="requestId">The optional rental to focus after participant authorization.</param>
+    /// <returns>The unified page containing only the selected tab's authorized history.</returns>
+    [HttpGet("transactions")]
+    public Task<IActionResult> TransactionsAsync(
+        [FromQuery] string? tab = null,
+        [FromQuery] int pageNumber = 1,
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        CancellationToken cancellationToken = default,
+        [FromQuery] int? requestId = null)
+    {
+        return string.Equals(tab, "incoming", StringComparison.OrdinalIgnoreCase)
+            ? IncomingAsync(pageNumber, pageSize, cancellationToken, requestId)
+            : MineAsync(pageNumber, pageSize, cancellationToken, requestId);
+    }
+
+    /// <summary>
+    /// Preserves the legacy My Rentals route using the unified page and current renter's history.
+    /// </summary>
+    /// <param name="pageNumber">The requested one-based page number.</param>
+    /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="cancellationToken">The token used to cancel the operation.</param>
+    /// <param name="requestId">The optional rental to focus after participant authorization.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpGet("mine")]
     public async Task<IActionResult> MineAsync(
@@ -43,15 +65,15 @@ public sealed class RentalsController : Controller
         [FromQuery] int? requestId = null) =>
         !ModelState.IsValid
             ? InvalidPagination()
-            : HistoryView(await history.GetMineAsync(User, new(pageNumber, pageSize) { RequestId = requestId }, cancellationToken), false);
+            : HistoryView(await history.GetMineAsync(User, new(pageNumber, pageSize) { RequestId = requestId }, cancellationToken), false, requestId);
 
     /// <summary>
-    /// Displays Incoming Requests using only requests for the current owner's listings.
+    /// Preserves the legacy Incoming Requests route using the unified page and current owner's history.
     /// </summary>
-    /// <param name="requestId">The optional rental to focus after participant authorization.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
+    /// <param name="requestId">The optional rental to focus after participant authorization.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpGet("incoming")]
     public async Task<IActionResult> IncomingAsync(
@@ -61,7 +83,7 @@ public sealed class RentalsController : Controller
         [FromQuery] int? requestId = null) =>
         !ModelState.IsValid
             ? InvalidPagination()
-            : HistoryView(await history.GetIncomingAsync(User, new(pageNumber, pageSize) { RequestId = requestId }, cancellationToken), true);
+            : HistoryView(await history.GetIncomingAsync(User, new(pageNumber, pageSize) { RequestId = requestId }, cancellationToken), true, requestId);
 
     /// <summary>
     /// Delegates owner approval, including transactional availability revalidation, to the existing service.
@@ -70,6 +92,7 @@ public sealed class RentalsController : Controller
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain a single authorized rental as the navigation context.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpPost("{id:int}/approve")]
     [ValidateAntiForgeryToken]
@@ -77,8 +100,9 @@ public sealed class RentalsController : Controller
         [FromRoute] int id,
         CancellationToken cancellationToken = default,
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE) =>
-        TransitionAsync(id, rentals.ApproveAsync, "Approve", true, pageNumber, pageSize, cancellationToken);
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        [FromQuery] bool focus = false) =>
+        TransitionAsync(id, rentals.ApproveAsync, "Approve", true, pageNumber, pageSize, focus, cancellationToken);
 
     /// <summary>
     /// Delegates owner decline without changing other pending requests.
@@ -87,6 +111,7 @@ public sealed class RentalsController : Controller
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain a single authorized rental as the navigation context.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpPost("{id:int}/decline")]
     [ValidateAntiForgeryToken]
@@ -94,8 +119,9 @@ public sealed class RentalsController : Controller
         [FromRoute] int id,
         CancellationToken cancellationToken = default,
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE) =>
-        TransitionAsync(id, rentals.DeclineAsync, "Decline", true, pageNumber, pageSize, cancellationToken);
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        [FromQuery] bool focus = false) =>
+        TransitionAsync(id, rentals.DeclineAsync, "Decline", true, pageNumber, pageSize, focus, cancellationToken);
 
     /// <summary>
     /// Delegates renter cancellation and its UTC-date cutoff to the existing service.
@@ -104,6 +130,7 @@ public sealed class RentalsController : Controller
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain a single authorized rental as the navigation context.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpPost("{id:int}/cancel")]
     [ValidateAntiForgeryToken]
@@ -111,8 +138,9 @@ public sealed class RentalsController : Controller
         [FromRoute] int id,
         CancellationToken cancellationToken = default,
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE) =>
-        TransitionAsync(id, rentals.CancelAsync, "Cancel", false, pageNumber, pageSize, cancellationToken);
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        [FromQuery] bool focus = false) =>
+        TransitionAsync(id, rentals.CancelAsync, "Cancel", false, pageNumber, pageSize, focus, cancellationToken);
 
     /// <summary>
     /// Delegates owner activation, preserving overdue handling and the existing listing lock.
@@ -121,6 +149,7 @@ public sealed class RentalsController : Controller
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain a single authorized rental as the navigation context.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpPost("{id:int}/activate")]
     [ValidateAntiForgeryToken]
@@ -128,8 +157,9 @@ public sealed class RentalsController : Controller
         [FromRoute] int id,
         CancellationToken cancellationToken = default,
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE) =>
-        TransitionAsync(id, rentals.ActivateAsync, "Activate", true, pageNumber, pageSize, cancellationToken);
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        [FromQuery] bool focus = false) =>
+        TransitionAsync(id, rentals.ActivateAsync, "Activate", true, pageNumber, pageSize, focus, cancellationToken);
 
     /// <summary>
     /// Delegates owner completion without altering stored rental terms.
@@ -138,6 +168,7 @@ public sealed class RentalsController : Controller
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain a single authorized rental as the navigation context.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     [HttpPost("{id:int}/complete")]
     [ValidateAntiForgeryToken]
@@ -145,8 +176,9 @@ public sealed class RentalsController : Controller
         [FromRoute] int id,
         CancellationToken cancellationToken = default,
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE) =>
-        TransitionAsync(id, rentals.CompleteAsync, "Complete", true, pageNumber, pageSize, cancellationToken);
+        [FromQuery] int pageSize = RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+        [FromQuery] bool focus = false) =>
+        TransitionAsync(id, rentals.CompleteAsync, "Complete", true, pageNumber, pageSize, focus, cancellationToken);
 
     /// <summary>
     /// Delegates route identifiers and the principal, then redirects with one-time feedback and bounded page context.
@@ -157,6 +189,7 @@ public sealed class RentalsController : Controller
     /// <param name="incoming">Whether the response belongs to owner incoming requests rather than renter history.</param>
     /// <param name="pageNumber">The requested one-based page number.</param>
     /// <param name="pageSize">The requested number of records per page.</param>
+    /// <param name="focus">Whether to retain the authorized route rental in the resulting tab.</param>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
     private async Task<IActionResult> TransitionAsync(
@@ -166,6 +199,7 @@ public sealed class RentalsController : Controller
         bool incoming,
         int pageNumber,
         int pageSize,
+        bool focus,
         CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid || id <= 0)
@@ -201,12 +235,16 @@ public sealed class RentalsController : Controller
             && ((long)pageNumber - 1) * pageSize <= int.MaxValue;
 
         return RedirectToAction(
-            incoming ? "Incoming" : "Mine",
+            "Transactions",
+            null,
             new
             {
+                tab = incoming ? "incoming" : "renting",
                 pageNumber = validContext ? pageNumber : 1,
-                pageSize = validContext ? pageSize : RentalHistoryParameters.DEFAULT_PAGE_SIZE
-            });
+                pageSize = validContext ? pageSize : RentalHistoryParameters.DEFAULT_PAGE_SIZE,
+                requestId = focus ? (int?)id : null
+            },
+            $"rental-{id}");
     }
 
     /// <summary>
@@ -214,8 +252,9 @@ public sealed class RentalsController : Controller
     /// </summary>
     /// <param name="result">The service result to translate into a response.</param>
     /// <param name="incoming">Whether the response belongs to owner incoming requests rather than renter history.</param>
+    /// <param name="requestId">The optional participant-authorized rental to highlight.</param>
     /// <returns>The MVC response for the operation's outcome.</returns>
-    private IActionResult HistoryView(RentalHistoryResult result, bool incoming)
+    private IActionResult HistoryView(RentalHistoryResult result, bool incoming, int? requestId)
     {
         if (result.Status is RentalRequestServiceStatus.Unauthenticated
             or RentalRequestServiceStatus.Forbidden or RentalRequestServiceStatus.NotFound)
@@ -226,10 +265,13 @@ public sealed class RentalsController : Controller
         var model = new RentalManagementViewModel(
             result.Value,
             incoming,
-            result.Errors.Select(error => error.Message).ToArray());
+            result.Errors.Select(error => error.Message).ToArray())
+        {
+            FocusedRequestId = requestId
+        };
 
-        ViewData["Title"] = model.Heading;
-        var view = View(incoming ? "Incoming" : "Mine", model);
+        ViewData["Title"] = model.PageTitle;
+        var view = View("Transactions", model);
 
         if (!result.IsSuccess)
         {

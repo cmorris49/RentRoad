@@ -46,6 +46,16 @@ public sealed partial class ListingService
             .ThenBy(block => block.EndDate)
             .ThenBy(block => block.AvailabilityBlockId)
             .ToListAsync(cancellationToken);
+        owned.Value.RentalRequests = await database.RentalRequests.AsNoTracking()
+            .Where(request => request.ListingId == listingId
+                && (request.Status == RentalStatus.Approved || request.Status == RentalStatus.Active))
+            .Select(request => new RentalRequest
+            {
+                StartDate = request.StartDate,
+                EndDate = request.EndDate,
+                Status = request.Status
+            })
+            .ToListAsync(cancellationToken);
         return owned;
     }
 
@@ -117,22 +127,40 @@ public sealed partial class ListingService
     /// <param name="listingId">The identifier of the listing being processed.</param>
     /// <param name="windows">The half-open availability windows to validate or apply.</param>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
+    /// <param name="windowIds">The optional owner-validated identities to preserve while editing ranges.</param>
     /// <returns>A task representing replacement of tracked windows, without saving or committing them.</returns>
     private async Task ReplaceStoredWindowsAsync(
         int listingId,
         IReadOnlyList<ListingAvailabilityPeriod> windows,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        IReadOnlyList<int?>? windowIds = null)
     {
         var stored = await context.AvailabilityWindows.Where(window => window.ListingId == listingId)
             .ToListAsync(cancellationToken);
 
-        context.AvailabilityWindows.RemoveRange(stored);
-        context.AvailabilityWindows.AddRange(windows.Select(window => new AvailabilityWindow
-                {
-                    ListingId = listingId,
-                    StartDate = window.StartDate,
-                    EndDate = window.EndDate
-                }));
+        if (windowIds is null)
+        {
+            context.AvailabilityWindows.RemoveRange(stored);
+            context.AvailabilityWindows.AddRange(windows.Select(window => new AvailabilityWindow
+            {
+                ListingId = listingId, StartDate = window.StartDate, EndDate = window.EndDate
+            }));
+            return;
+        }
+
+        context.AvailabilityWindows.RemoveRange(stored.Where(window => !windowIds.Contains(window.AvailabilityWindowId)));
+
+        for (var index = 0; index < windows.Count; index++)
+        {
+            var window = windowIds[index] is { } id ? stored.Single(item => item.AvailabilityWindowId == id) : new AvailabilityWindow { ListingId = listingId };
+            window.StartDate = windows[index].StartDate;
+            window.EndDate = windows[index].EndDate;
+
+            if (windowIds[index] is null)
+            {
+                context.AvailabilityWindows.Add(window);
+            }
+        }
     }
 
     /// <summary>

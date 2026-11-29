@@ -159,7 +159,7 @@ public sealed class ListingEditorController(
         var result = await editor.ReviewAsync(
             opened.Value!.Token,
             User,
-            ListingFormViewModel.FromListing(owned.Value!).ToServiceUpdate(),
+            ListingFormViewModel.FromListing(opened.Value.Listing!).ToServiceUpdate(),
             cancellationToken);
 
         return result.IsSuccess

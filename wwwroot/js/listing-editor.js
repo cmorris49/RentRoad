@@ -24,6 +24,16 @@
         let busy = false;
         let ready = false;
         let uploadQueue = null;
+        let dateRanges = null;
+        let reviewedDates = null;
+        let photoOrder = [];
+        let orderDirty = false;
+        let photoAutoPaused = false;
+        let photoScheduled = false;
+        const removeAfterUpload = new Set();
+        const removingImages = new Map();
+        let selectingSlot = false;
+        const maximumPhotos = Number(root.dataset.maxPhotos) || 8;
         let nonce = null;
         let wroteDetails = false;
         let focusAfterAction = null;
@@ -119,11 +129,6 @@
         function updateControls() {
             for (const button of root.querySelectorAll("[data-editor-write]")) {
                 button.disabled = !ready || busy;
-            }
-
-            if (upload) {
-                upload.querySelector('button[type="submit"]').disabled = !ready || busy
-                    || !uploadQueue?.hasPending();
             }
 
             root.querySelector("[data-editor-confirm]").disabled = busy || !nonce;
@@ -293,12 +298,32 @@
          */
         async function saveFields() {
             const captured = signature();
-            const result = await request("/my/listings/editor/" + state.token + "/save", new FormData(fields));
+            const submitted = editorData();
+            const result = await request("/my/listings/editor/" + state.token + "/save", submitted.data);
 
             remember(result.state);
+            dateRanges.accept(state.windows, submitted.dates);
             savedSignature = captured;
             wroteDetails = true;
             nonce = null;
+        }
+
+        /**
+         * Includes every local inclusive date range in one owner-authorized form submission.
+         * @returns {object} The request form data and captured range version.
+         */
+        function editorData() {
+            if (!dateRanges.validate(true)) {
+                throw new Error(text("ListingEditor.RangeInvalid"));
+            }
+            const data = new FormData(fields);
+            const dates = dateRanges.snapshot();
+            dates.ranges.forEach((range,index) => {
+                data.set("DateRanges[" + index + "].StartDate", range.first);
+                data.set("DateRanges[" + index + "].LastDay", range.last);
+                if (range.id) data.set("DateRanges[" + index + "].WindowId", String(range.id));
+            });
+            return {data,dates};
         }
 
         /**
@@ -361,6 +386,10 @@
             try {
                 await work();
             } catch (error) {
+                if (work === uploadPhotos) {
+                    photoAutoPaused = true;
+                }
+
                 if (state) {
                     try {
                         await refresh();
@@ -379,7 +408,7 @@
                 }
             } finally {
                 busy = false;
-                updateControls();
+                renderPhotos();
 
                 if (focusAfterAction !== null) {
                     root.querySelector('[data-order-id="' + focusAfterAction + '"] [data-order-surface]')
@@ -387,6 +416,7 @@
                 }
 
                 focusAfterAction = null;
+                schedulePhotos();
             }
         }
 
@@ -426,17 +456,79 @@
          * @returns {void} Does not return a value.
          */
         function renderPhotos() {
+            if (!state) return;
+
             const collection = root.querySelector("[data-editor-photos]");
+            const selections = (uploadQueue?.entries() || []).filter(item => item.status !== "Check saved photos" && !item.removeAfterUpload);
+            const availableSlots = Math.max(0, maximumPhotos - state.images.length);
+            const pending = selections.slice(0, availableSlots);
+            const overflow = selections.slice(availableSlots);
+            const photos = new Map(state.images.filter(photo => !removingImages.has(photo.id)).map(photo => [photo.id, photo]));
+
+            for (const item of pending) {
+                photos.set(-item.id, { id: -item.id, url: item.url, altText: item.file.name, pending: item });
+            }
+
+            photoOrder = photoOrder.filter(id => photos.has(id));
+
+            for (const id of photos.keys()) {
+                if (!photoOrder.includes(id)) {
+                    photoOrder.push(id);
+                }
+            }
 
             collection.replaceChildren();
-            root.querySelector("[data-editor-no-images]").hidden = state.images.length > 0;
-            state.images.forEach((photo, index) => {
+            collection.hidden = photoOrder.length === 0;
+            root.querySelector("[data-editor-no-images]").hidden = photoOrder.length > 0;
+            root.querySelector("[data-photo-reorder-help]").hidden = photoOrder.length === 0;
+            const uncertainty = root.querySelector("[data-photo-uncertain]");
+
+            uncertainty.replaceChildren();
+            uncertainty.hidden = !uploadQueue?.hasUncertain() && overflow.length === 0;
+
+            if (uploadQueue?.hasUncertain()) {
+                const message = document.createElement("p");
+                message.textContent = text(uploadQueue.entries().some(item => item.feedbackStatus === "CleanupPending")
+                    ? "ListingEditor.PhotoCleanupPending" : "ListingEditor.PhotoUncertain");
+                uncertainty.append(message);
+
+                for (const [action, key] of [["check", "ListingEditor.CheckPhotos"], ["discard", "ListingEditor.UseSavedPhotos"]]) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "btn btn-sm btn-outline-primary me-2 mb-2";
+                    button.dataset.photoRecovery = action;
+                    button.textContent = text(key);
+                    button.disabled = busy;
+                    uncertainty.append(button);
+                }
+            }
+
+            if (overflow.length) {
+                const message = document.createElement("p");
+                message.textContent = text("ListingImages.PhotoLimit", maximumPhotos);
+                uncertainty.append(message);
+
+                for (const item of overflow) {
+                    const row = document.createElement("p");
+                    row.append(document.createTextNode(item.file.name + " "));
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "btn btn-sm btn-outline-primary";
+                    remove.dataset.photoAction = "delete";
+                    remove.dataset.imageId = String(-item.id);
+                    remove.textContent = text("Common.Remove");
+                    row.append(remove);
+                    uncertainty.append(row);
+                }
+            }
+
+            photoOrder.forEach((id, index) => {
+                const photo = photos.get(id);
                 const card = root.querySelector("[data-photo-template]").content.firstElementChild.cloneNode(true);
+                const item = photo.pending;
 
-                card.dataset.orderId = String(photo.id);
-
+                card.dataset.orderId = String(id);
                 card.dataset.orderEditable = "";
-
                 const image = card.querySelector("img");
                 const fallback = document.createElement("span");
 
@@ -453,33 +545,104 @@
                 card.querySelector("[data-primary-badge]").hidden = !photo.isPrimary;
 
                 for (const button of card.querySelectorAll("[data-photo-action]")) {
-                    button.dataset.imageId = String(photo.id);
-                    button.dataset.editorWrite = "";
+                    const action = button.dataset.photoAction;
+                    button.dataset.imageId = String(id);
 
-                    if (button.dataset.photoAction === "up") {
-                        button.setAttribute("aria-label", text("ListingEditor.MoveEarlier", index + 1));
+                    if (action === "primary" || action === "delete" && !item) {
+                        button.dataset.editorWrite = "";
                     }
 
-                    if (button.dataset.photoAction === "down") {
-                        button.setAttribute("aria-label", text("ListingEditor.MoveLater", index + 1));
+                    if (action === "primary") {
+                        button.hidden = !!item || photo.isPrimary;
                     }
 
-                    if (button.dataset.photoAction === "primary") {
-                        button.hidden = photo.isPrimary;
+                    if (action === "up" || action === "down") {
+                        button.setAttribute("aria-label", text(action === "up"
+                            ? "ListingEditor.MoveEarlier" : "ListingEditor.MoveLater", index + 1));
+                        button.hidden = action === "up" ? index === 0 : index === photoOrder.length - 1;
                     }
+                }
 
-                    if (button.dataset.photoAction === "up") {
-                        button.hidden = index === 0;
-                    }
+                if (item) {
+                    const status = document.createElement("p");
+                    status.className = item.error ? "field-validation-error" : "form-text";
+                    status.setAttribute("role", "status");
+                    status.textContent = text(item.removeAfterUpload ? "ListingEditor.PhotoRemoving"
+                        : item.status === "Uploading" ? "ListingEditor.PhotoProcessing"
+                            : item.error ? "ListingEditor.PhotoFailed" : "ListingEditor.PhotoStaged");
+                    card.append(status);
+                    card.setAttribute("aria-busy", String(item.status === "Uploading"));
 
-                    if (button.dataset.photoAction === "down") {
-                        button.hidden = index === state.images.length - 1;
+                    if (item.status === "Rejected") {
+                        const retry = document.createElement("button");
+                        retry.type = "button";
+                        retry.className = "btn btn-sm btn-outline-primary";
+                        retry.dataset.photoRetry = String(item.id);
+                        retry.textContent = text("ListingEditor.RetryPhoto");
+                        card.append(retry);
                     }
                 }
 
                 collection.append(card);
             });
+
+            for (let position = photoOrder.length; photoOrder.length > 0 && position < maximumPhotos; position++) {
+                const slot = document.createElement("div");
+                slot.className = "editor-photo editor-photo-empty";
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "editor-photo-add";
+                button.dataset.photoSlot = String(position);
+                button.disabled = removingImages.size > 0;
+                button.setAttribute("aria-label", text("ListingEditor.AddPhotoSlot", position + 1));
+                button.textContent = "+";
+                slot.append(button);
+                collection.append(slot);
+            }
+
             updateControls();
+        }
+
+        /**
+         * Schedules one serialized upload pass only for an already persisted listing.
+         *
+         * @returns {void} Does not return a value.
+         */
+        function schedulePhotos() {
+            if (!ready || busy || photoScheduled || photoAutoPaused || !state?.listingId
+                || uploadQueue?.hasUncertain() || !uploadQueue?.hasPending() && !orderDirty) return;
+
+            photoScheduled = true;
+            Promise.resolve().then(async () => {
+                photoScheduled = false;
+
+                if (!busy && !photoAutoPaused) {
+                    await perform(uploadPhotos, upload);
+                }
+            });
+        }
+
+        /**
+         * Saves only real image identifiers in contiguous order while retaining local insertion intent.
+         *
+         * @returns {Promise<void>} Completion of the existing full-order endpoint operation.
+         */
+        async function persistPhotoOrder() {
+            const ids = photoOrder.filter(id => id > 0);
+            const captured = ids.join(",");
+
+            if (captured !== state.images.map(photo => photo.id).join(",")) {
+                const data = mutationData();
+
+                for (const id of ids) {
+                    data.append("ImageIds", String(id));
+                }
+
+                await request("/my/listings/" + state.listingId + "/images/order", data);
+                await refresh("photos");
+            }
+
+            orderDirty = captured !== photoOrder.filter(id => id > 0).join(",");
         }
 
         /**
@@ -521,10 +684,13 @@
          * @returns {void} Does not return a value.
          */
         function renderPeriods(retained, changedKey) {
-            for (const group of ["windows", "blocks"]) {
+            for (const group of ["blocks"]) {
                 const list = root.querySelector('[data-editor-periods="' + group + '"]');
 
                 list.replaceChildren();
+                const legacy = root.querySelector("[data-legacy-restrictions]");
+
+                if (legacy) legacy.hidden = state.blocks.length === 0;
 
                 for (const period of state[group]) {
                     const row = root.querySelector("[data-period-template]").content.firstElementChild.cloneNode(true);
@@ -548,6 +714,7 @@
                     }
 
                     row.querySelector("[data-reason-label]").hidden = group !== "blocks";
+                    row.querySelector("[data-period-edit]").hidden = group === "blocks";
                     row.querySelector("[data-period-delete]").dataset.group = group;
                     row.querySelector("[data-period-delete]").dataset.recordId = String(period.id);
 
@@ -582,7 +749,6 @@
          * @returns {Promise<void>} Resolves when this operation completes.
          */
         async function changePhoto(id, action) {
-            await saveFields();
             const data = mutationData();
             let suffix = "/" + id + "/" + (action === "primary" ? "primary" : "delete");
 
@@ -603,9 +769,38 @@
             }
 
             await request("/my/listings/" + state.listingId + "/images" + suffix, data);
+
+            if (action === "delete") {
+                uploadQueue?.forgetSaved(id);
+            }
+
             await refresh("photos");
             focusAfterAction = action === "delete" ? state.images[0]?.id ?? null : id;
             announce(text(state.status === "Draft" ? "ListingEditor.PhotoSavedDraft" : "ListingEditor.PhotoChangesSaved"));
+        }
+
+        /**
+         * Hides a saved image immediately and restores it only when its authorized deletion cannot complete.
+         * @param {number} id - The acknowledged saved image identity.
+         * @returns {Promise<void>} Completion of deletion and current-state reconciliation.
+         */
+        async function removePhoto(id) {
+            const position = removingImages.get(id) ?? photoOrder.indexOf(id);
+            removingImages.set(id, position);
+            renderPhotos();
+            try {
+                await request("/my/listings/" + state.listingId + "/images/" + id + "/delete", mutationData());
+                uploadQueue?.forgetSaved(id);
+                await refresh("photos");
+                focusAfterAction = state.images[0]?.id ?? null;
+            } finally {
+                removingImages.delete(id);
+                if (state.images.some(photo => photo.id === id) && !photoOrder.includes(id)) {
+                    photoOrder.splice(Math.max(0,position),0,id);
+                }
+                renderPhotos();
+                if (!photoOrder.length) fileInput.focus();
+            }
         }
 
         /**
@@ -627,7 +822,6 @@
             const captured = form ? JSON.stringify(Array.from(new FormData(form).entries())) : null;
 
             data.set("__RequestVerificationToken", token());
-            await saveFields();
             const suffix = recordId ? "/" + recordId + (remove ? "/remove" : "/edit") : "";
 
             await request("/my/listings/" + state.listingId + "/availability/" + group + suffix, data);
@@ -653,50 +847,53 @@
          * @returns {Promise<void>} Resolves when this operation completes.
          */
         async function savePhotoOrder(ids, moving) {
-            await saveFields();
-            const data = mutationData();
-
-            for (const id of ids) {
-                data.append("ImageIds", String(id));
-            }
-
-            await request("/my/listings/" + state.listingId + "/images/order", data);
-            await refresh("photos");
-            focusAfterAction = moving;
-            announce(text("ListingEditor.PhotoOrderSavedPrimaryPhotoUnchanged"));
+            photoOrder = ids;
+            orderDirty = true;
+            photoAutoPaused = false;
+            nonce = null;
+            renderPhotos();
+            root.querySelector('[data-order-id="' + moving + '"] [data-order-surface]')?.focus({ preventScroll: true });
+            schedulePhotos();
         }
 
         /**
-         * Uploads the captured selection in sequence and reports confirmed, rejected and uncertain outcomes
-         *   separately.
+         * Adds queued photos to an existing listing without saving unrelated scalar edits or retrying uncertain writes.
          *
-         * @returns {Promise<void>} Resolves when this operation completes.
+         * @returns {Promise<void>} Completion of uploads, requested removals and contiguous order persistence.
          */
         async function uploadPhotos() {
-            if (!uploadQueue?.hasPending()) {
-                throw new Error(text("ListingEditor.ChooseAtLeastOneValidPhotoToUpload"));
+            renderPhotos();
+
+            if (uploadQueue?.hasUncertain()) {
+                throw new Error(text("ListingEditor.PhotoUncertain"));
             }
 
-            const alt = upload.elements.namedItem("AltText").value;
+            if (uploadQueue?.hasPending()) {
+                const result = await uploadQueue.run((file, progress) => {
+                    const data = mutationData();
+                    data.set("File", file, file.name);
 
-            await saveFields();
-            const result = await uploadQueue.run(async (file, progress) => {
-                const data = mutationData();
+                    return window.RentRoadUploadQueue.send(
+                        "/my/listings/" + state.listingId + "/images/upload", data, progress);
+                });
 
-                data.set("File", file, file.name);
-                data.set("AltText", alt);
+                await refresh("photos");
 
-                return window.RentRoadUploadQueue.send("/my/listings/" + state.listingId + "/images/upload", data, progress);
-            });
+                if (result.uncertain) {
+                    throw new Error(text("ListingEditor.PhotoUncertain"));
+                }
+            }
 
-            await refresh("photos");
-            announce(
-                text(
-                    result.uncertain ? "ListingEditor.UploadSummaryUncertain" : "ListingEditor.UploadSummary",
-                    result.uploaded,
-                    result.rejected),
-                false,
-                result.rejected > 0 || result.uncertain);
+            for (const id of [...removeAfterUpload]) {
+                removeAfterUpload.delete(id);
+                await removePhoto(id);
+            }
+
+            await persistPhotoOrder();
+
+            if (uploadQueue?.needsAttention()) {
+                throw new Error(text("ListingEditor.PhotoFailed"));
+            }
         }
 
         /**
@@ -757,24 +954,26 @@
                 photos,
                 { title: values.title });
 
-            for (const group of ["windows", "blocks"]) {
-                const list = dialog.querySelector("[data-preview-" + group + "]");
+            const availableList = dialog.querySelector("[data-preview-windows]");
+            availableList.replaceChildren();
 
-                list.replaceChildren();
+            for (const period of source?.availableDates || []) {
+                const entry = document.createElement("li");
+                entry.textContent = period.displayRange;
+                availableList.append(entry);
+            }
 
-                for (const period of source?.[group] || []) {
-                    const entry = document.createElement("li");
+            if (!reviewed && dateRanges?.isDirty()) {
+                availableList.replaceChildren();
+                const hint = document.createElement("li");
+                hint.textContent = text("ListingEditor.ReviewDatesPreview");
+                availableList.append(hint);
+            }
 
-                    entry.textContent = period.displayRange;
-                    list.append(entry);
-                }
-
-                if (!list.children.length) {
-                    const entry = document.createElement("li");
-
-                    entry.textContent = text("ListingEditor.NoneAdded");
-                    list.append(entry);
-                }
+            if (!availableList.children.length) {
+                const entry = document.createElement("li");
+                entry.textContent = text("ListingEditor.NoneAdded");
+                availableList.append(entry);
             }
 
             dialog.querySelector("[data-card-preview]").hidden = mode !== "card";
@@ -804,20 +1003,32 @@
          * @returns {Promise<void>} Resolves when this operation completes.
          */
         async function reviewListing() {
+            if (uploadQueue?.needsAttention() || orderDirty) {
+                await saveFields();
+                await uploadPhotos();
+            }
+
             const captured = signature();
             const wasNew = !state.listingId;
-            const result = await request("/my/listings/editor/" + state.token + "/review", new FormData(fields));
+            const submitted = editorData();
+            const result = await request("/my/listings/editor/" + state.token + "/review", submitted.data);
 
             remember(result.review.state);
 
             if (wasNew) {
                 savedSignature = captured;
+                dateRanges.accept(state.windows, submitted.dates);
             }
 
-            if (signature() !== captured) {
+            if (signature() !== captured || dateRanges.snapshot().version !== submitted.dates.version) {
                 throw new Error(text("ListingEditor.YourEditsChangedWhilePreparingReviewChooseUploadListing"));
             }
 
+            if (uploadQueue?.needsAttention() || orderDirty) {
+                throw new Error(text("ListingEditor.ResolvePhotos"));
+            }
+
+            reviewedDates = submitted.dates;
             nonce = result.review.nonce;
             showPreview("review", result.review.state);
             const panel = dialog.querySelector("[data-review-errors]");
@@ -842,6 +1053,10 @@
          * @returns {Promise<void>} Resolves when this operation completes.
          */
         async function confirmListing() {
+            if (uploadQueue?.needsAttention() || orderDirty) {
+                throw new Error(text("ListingEditor.ResolvePhotos"));
+            }
+
             const data = mutationData();
 
             data.set("nonce", nonce);
@@ -849,6 +1064,7 @@
 
             remember(result.state);
             savedSignature = signature();
+            dateRanges.accept(state.windows, reviewedDates);
             nonce = null;
             announce(text("ListingEditor.YourListingIsPublished"), true);
             const success = dialog.querySelector("[data-review-success]");
@@ -882,12 +1098,13 @@
             if (form === fields) {
                 perform(async () => {
                     await saveFields();
+                    await uploadPhotos();
                     announce(state.status === "Published"
                         ? text("ListingEditor.ChangesSavedToYourPublishedListing")
                         : text("ListingEditor.DraftSavedOnlyYouCanSeeItUntilPublication"));
                 });
             } else if (form === upload) {
-                perform(uploadPhotos, form);
+                schedulePhotos();
             } else {
                 perform(() => changePeriod(form), form);
             }
@@ -925,8 +1142,50 @@
                 perform(confirmListing);
             }
 
+            if (button.hasAttribute("data-photo-slot")) {
+                fileInput.dataset.insertionPosition = button.dataset.photoSlot;
+                selectingSlot = true;
+                fileInput.click();
+                selectingSlot = false;
+            }
+
+            if (button.dataset.photoRetry) {
+                photoAutoPaused = false;
+                uploadQueue.retry(Number(button.dataset.photoRetry));
+            }
+
+            if (button.dataset.photoRecovery) {
+                perform(async () => {
+                    await refresh("photos");
+
+                    if (button.dataset.photoRecovery === "discard") {
+                        photoAutoPaused = false;
+                        uploadQueue.discardUncertain();
+                        renderPhotos();
+                    }
+                });
+            }
+
             if (button.dataset.photoAction) {
-                perform(() => changePhoto(Number(button.dataset.imageId), button.dataset.photoAction));
+                const id = Number(button.dataset.imageId);
+                const action = button.dataset.photoAction;
+
+                if (action === "up" || action === "down") {
+                    const ids = [...photoOrder];
+                    const index = ids.indexOf(id);
+                    const next = index + (action === "up" ? -1 : 1);
+
+                    if (index >= 0 && next >= 0 && next < ids.length) {
+                        [ids[index], ids[next]] = [ids[next], ids[index]];
+                        savePhotoOrder(ids, id);
+                    }
+                } else if (id < 0) {
+                    photoAutoPaused = false;
+                    uploadQueue.remove(-id);
+                    renderPhotos();
+                } else {
+                    perform(() => action === "delete" ? removePhoto(id) : changePhoto(id, action));
+                }
             }
 
             if (button.hasAttribute("data-period-delete")) {
@@ -955,7 +1214,7 @@
                 .some(input => input.type !== "hidden"
                     && input.value !== input.defaultValue);
 
-            if (busy || signature() !== savedSignature || uploadQueue?.hasPending() || pendingDates) {
+            if (busy || signature() !== savedSignature || dateRanges?.isDirty() || uploadQueue?.needsAttention() || orderDirty || pendingDates) {
                 event.preventDefault();
                 event.returnValue = "";
             }
@@ -1041,10 +1300,53 @@
             }
 
             if (upload) {
+                fileInput.addEventListener("click", () => {
+                    if (!selectingSlot) {
+                        delete fileInput.dataset.insertionPosition;
+                    }
+                });
                 uploadQueue = window.RentRoadUploadQueue.connect(
                     upload,
                     {
                         maxSizeBytes: opened.maxImageSizeBytes,
+                        maximum: maximumPhotos,
+                        savedCount: () => state.images.length,
+                        render: renderPhotos,
+
+                        /**
+                         * Places a local selection at a bounded insertion boundary without database order gaps.
+                         *
+                         * @param {object} item - The accepted local selection.
+                         * @returns {void} Does not return a value.
+                         */
+                        added: item => {
+                            const position = Math.min(item.position ?? photoOrder.length, photoOrder.length);
+                            photoOrder.splice(position, 0, -item.id);
+                            photoAutoPaused = false;
+                        },
+
+                        /**
+                         * Replaces one preview with the acknowledged saved image without duplicating its card.
+                         *
+                         * @param {object} item - The successfully uploaded local selection.
+                         * @param {object} result - The server-confirmed image envelope.
+                         * @returns {void} Does not return a value.
+                         */
+                        accepted: (item, result) => {
+                            if (!result.image?.id) {
+                                throw new Error(text("ListingEditor.PhotoUncertain"));
+                            }
+
+                            item.imageId = result.image.id;
+                            state.images = [...state.images.filter(photo => photo.id !== result.image.id), result.image];
+                            photoOrder = photoOrder.map(id => id === -item.id ? result.image.id : id);
+                            orderDirty = true;
+
+                            if (item.removeAfterUpload) {
+                                removingImages.set(result.image.id, photoOrder.indexOf(result.image.id));
+                                removeAfterUpload.add(result.image.id);
+                            }
+                        },
 
                         /**
                          * Invalidates the publication review and updates controls after local photo selection
@@ -1054,7 +1356,8 @@
                          */
                         changed: () => {
                             nonce = null;
-                            updateControls();
+                            renderPhotos();
+                            schedulePhotos();
                         }
                     });
 
@@ -1063,15 +1366,20 @@
                 }
             }
 
+            dateRanges = window.RentRoadListingDates.connect(root, {
+                changed: () => { nonce = null; updateControls(); }
+            });
+            dateRanges.hydrate(state.windows);
             window.RentRoadImageOrdering.connect(
                 root.querySelector("[data-editor-photos]"),
                 {
-                    canMove: () => ready && !busy,
-                    save: (ids, moving) => perform(() => savePhotoOrder(ids, moving))
+                    canMove: () => ready,
+                    save: savePhotoOrder
                 });
             ready = true;
             renderPhotos();
             renderPeriods();
+            schedulePhotos();
         } catch (error) {
             showFailure(error);
         }

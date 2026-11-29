@@ -22,6 +22,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     public DbSet<Message> Messages => Set<Message>();
 
+    public DbSet<RentalEmailNotification> RentalEmailNotifications => Set<RentalEmailNotification>();
+
     public DbSet<Review> Reviews => Set<Review>();
 
     public DbSet<ListingReviewSummary> ListingReviewSummaries => Set<ListingReviewSummary>();
@@ -44,6 +46,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         ConfigureRentalRequest(modelBuilder);
         ConfigureConversation(modelBuilder);
         ConfigureMessage(modelBuilder);
+        ConfigureRentalEmailNotification(modelBuilder);
         ConfigureReview(modelBuilder);
         ConfigureListingReviewSummary(modelBuilder);
         ConfigureUserActivity(modelBuilder);
@@ -354,6 +357,30 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany(listing => listing.Activities)
                 .HasForeignKey(activity => activity.ListingId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+    }
+
+    /// <summary>
+    /// Maps a single delivery intent per trusted message while preserving users and message history.
+    /// </summary>
+    /// <param name="modelBuilder">The model builder being configured.</param>
+    private static void ConfigureRentalEmailNotification(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<RentalEmailNotification>(entity =>
+        {
+            entity.HasKey(item => item.MessageId);
+            entity.Property(item => item.RecipientId).HasMaxLength(450).IsRequired();
+            entity.Property(item => item.CreatedAtUtc).IsRequired();
+            entity.Property(item => item.NextAttemptAtUtc).IsRequired();
+            entity.HasIndex(item => new {item.State,item.NextAttemptAtUtc,item.LeaseExpiresAtUtc});
+            entity.HasOne(item => item.Message).WithOne().HasForeignKey<RentalEmailNotification>(item => item.MessageId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(item => item.Recipient).WithMany().HasForeignKey(item => item.RecipientId).OnDelete(DeleteBehavior.Restrict);
+            entity.ToTable(table =>
+            {
+                table.HasCheckConstraint("CK_RentalEmailNotifications_State", "[State] IN (0, 1, 2, 3)");
+                table.HasCheckConstraint("CK_RentalEmailNotifications_Attempts", "[Attempts] >= 0 AND [Attempts] <= 5");
+                table.HasCheckConstraint("CK_RentalEmailNotifications_Lease", "([LeaseId] IS NULL AND [LeaseExpiresAtUtc] IS NULL) OR ([LeaseId] IS NOT NULL AND [LeaseExpiresAtUtc] IS NOT NULL)");
+            });
         });
     }
 

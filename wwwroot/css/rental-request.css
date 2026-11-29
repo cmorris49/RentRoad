@@ -1,7 +1,7 @@
 .rental-request-page { max-width: 1160px; margin-inline: auto; overflow-wrap: anywhere; }
 .rental-request-back { margin-bottom: 1.5rem; }
 .rental-request-back a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; }
-.rental-request-header { max-width: 48rem; margin-bottom: 2.5rem; }
+.rental-request-header { max-width: 48rem; margin-bottom: 1.5rem; }
 .rental-request-header h1 { font-size: clamp(2rem, 4vw, 3rem); }
 .rental-request-header > p:last-child { color: var(--rr-muted); font-size: 1.1rem; }
 .rental-request-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -25,8 +25,6 @@
 .rental-estimate-values .rental-estimate-total { border-top: 1px solid var(--rr-border); padding-top: 1rem; margin-top: 1rem; }
 .rental-estimate-total dd { color: var(--rr-primary); font-size: 1.25rem; }
 .rental-estimate-status { font-size: .875rem; color: var(--rr-muted); }
-.rental-request-availability { border-top: 1px solid var(--rr-border); margin-top: 3rem; padding-top: 2rem; }
-.rental-request-availability .availability-heading > p { max-width: 30rem; }
 @media (max-width: 767.98px) {
     .rental-request-layout { grid-template-columns: 1fr; }
     .rental-request-summary { max-width: 36rem; width: 100%; }
@@ -35,3 +33,23 @@
     .rental-date-fields { grid-template-columns: 1fr; }
     [data-request-submit] { width: 100%; }
 }
+
+.booking-availability { margin-block: 1.25rem; }
+.rental-date-control { min-width: 0; }
+.rental-date-control input { width: 100%; }
+.rental-date-control input[readonly]::-webkit-calendar-picker-indicator { display: none; }
+.rental-calendar { width: min(30rem, calc(100vw - 1.5rem)); border: 1px solid var(--rr-border); border-radius: var(--rr-radius); padding: 1rem; background: var(--rr-surface); color: var(--rr-text); }
+.rental-calendar::backdrop { background: rgb(0 0 0 / .45); }
+.rental-calendar-header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.rental-calendar-header h2 { margin: 0; }
+.rental-calendar-navigation { display: grid; grid-template-columns: auto minmax(0, 1fr) 5rem auto; gap: .35rem; margin-bottom: .75rem; }
+.rental-calendar-navigation .btn { padding-inline: .6rem; }
+.rental-calendar-navigation input, .rental-calendar-navigation select { min-width: 0; padding-inline: .35rem; }
+.rental-calendar-grid [role="row"] { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rental-calendar-grid [role="columnheader"] { text-align: center; color: var(--rr-secondary); padding-block: .5rem; }
+.rental-calendar-grid [role="gridcell"] { min-width: 0; min-height: 44px; }
+.rental-calendar-day { width: 100%; min-height: 44px; border: 1px solid transparent; background: transparent; color: var(--rr-text); border-radius: .35rem; }
+.rental-calendar-day:disabled { color: var(--rr-muted); opacity: .45; text-decoration: line-through; }
+.rental-calendar-day:not(:disabled):hover { background: var(--rr-surface-muted); }
+.rental-calendar-day[aria-pressed="true"] { background: var(--rr-primary); color: var(--rr-on-primary); }
+.rental-calendar-day:focus-visible { outline: 3px solid var(--rr-focus); outline-offset: -3px; }

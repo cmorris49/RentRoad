@@ -284,5 +284,5 @@ public sealed class ReviewsController : Controller
     /// <param name="returnUrl">The proposed return path.</param>
     /// <returns>A safe local path.</returns>
     private string LocalReturn(string? returnUrl) => !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
-        ? returnUrl : "/rentals/mine";
+        ? returnUrl : "/rentals/transactions?tab=renting";
 }

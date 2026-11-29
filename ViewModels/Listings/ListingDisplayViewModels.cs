@@ -45,4 +45,11 @@ public sealed record ListingAvailabilityViewModel(DateOnly StartDate, DateOnly E
 
 /// <summary>Shares public date periods between listing details and the request form, excluding private block reasons.</summary>
 public sealed record PublicListingAvailabilityViewModel(IReadOnlyList<ListingAvailabilityViewModel> Windows,
-    IReadOnlyList<ListingAvailabilityViewModel> Blocks);
+    IReadOnlyList<ListingAvailabilityViewModel> Blocks)
+{
+    public IReadOnlyList<ListingAvailabilityViewModel> ReservedPeriods { get; init; } = [];
+    public IReadOnlyList<ListingAvailabilityViewModel> AvailableDates => AvailabilityCoverage.AvailablePeriods(
+        Windows.Select(period => new ListingAvailabilityPeriod(period.StartDate, period.EndDate)),
+        Blocks.Concat(ReservedPeriods).Select(period => new ListingAvailabilityPeriod(period.StartDate, period.EndDate)),
+        DateOnly.MinValue).Select(ListingAvailabilityViewModel.FromResult).ToArray();
+}

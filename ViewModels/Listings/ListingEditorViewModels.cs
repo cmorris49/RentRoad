@@ -38,6 +38,8 @@ public sealed record ListingEditorStateViewModel(string Token, int? ListingId, s
     ListingEditorFieldsViewModel Fields, IReadOnlyList<ListingEditorImageViewModel> Images,
     IReadOnlyList<ListingEditorPeriodViewModel> Windows, IReadOnlyList<ListingEditorPeriodViewModel> Blocks)
 {
+    public IReadOnlyList<ListingEditorPeriodViewModel> AvailableDates { get; init; } = [];
+
     /// <summary>Maps only owner-safe values and same-application image endpoints from a server-only snapshot.</summary>
     public static ListingEditorStateViewModel FromState(ListingEditorState state) => new(state.Token, state.Listing?.ListingId,
         state.Listing?.Status.ToString() ?? "Draft", state.OwnerDisplayName,
@@ -47,7 +49,16 @@ public sealed record ListingEditorStateViewModel(string Token, int? ListingId, s
         state.Listing?.AvailabilityWindows.Select(window => new ListingEditorPeriodViewModel(window.AvailabilityWindowId,
             window.StartDate, window.EndDate, new ListingAvailabilityViewModel(window.StartDate, window.EndDate).DisplayRange)).ToArray() ?? [],
         state.Listing?.AvailabilityBlocks.Select(block => new ListingEditorPeriodViewModel(block.AvailabilityBlockId,
-            block.StartDate, block.EndDate, new ListingAvailabilityViewModel(block.StartDate, block.EndDate).DisplayRange, block.Reason)).ToArray() ?? []);
+            block.StartDate, block.EndDate, new ListingAvailabilityViewModel(block.StartDate, block.EndDate).DisplayRange, block.Reason)).ToArray() ?? [])
+    {
+        AvailableDates = AvailabilityCoverage.AvailablePeriods(
+            state.Listing?.AvailabilityWindows.Select(window => new ListingAvailabilityPeriod(window.StartDate, window.EndDate)) ?? [],
+            (state.Listing?.AvailabilityBlocks.Select(block => new ListingAvailabilityPeriod(block.StartDate, block.EndDate)) ?? [])
+                .Concat(state.Listing?.RentalRequests.Where(request => request.Status is RentalStatus.Approved or RentalStatus.Active)
+                    .Select(request => new ListingAvailabilityPeriod(request.StartDate, request.EndDate)) ?? []), DateOnly.MinValue)
+            .Select(period => new ListingEditorPeriodViewModel(0, period.StartDate, period.EndDate,
+                new ListingAvailabilityViewModel(period.StartDate, period.EndDate).DisplayRange)).ToArray()
+    };
 }
 
 /// <summary>Describes the exact reviewed fields, private images and outstanding publication requirements.</summary>
@@ -55,5 +66,35 @@ public sealed record ListingEditorReviewViewModel(ListingEditorStateViewModel St
 {
     /// <summary>Overlays reviewed inputs without persisting existing listing edits before confirmation.</summary>
     public static ListingEditorReviewViewModel FromReview(ListingEditorReview review) => new(
-        ListingEditorStateViewModel.FromState(review.State) with { Fields = ListingEditorFieldsViewModel.FromUpdate(review.Input) }, review.Nonce, review.Errors);
+        ReviewedState(review), review.Nonce, review.Errors);
+
+    /// <summary>
+    /// Shows proposed date ranges in review without describing unpersisted edits as already saved.
+    /// </summary>
+    /// <param name="review">The authorized publication review and proposed editable details.</param>
+    /// <returns>The proposed public preview using existing legacy and reservation restrictions.</returns>
+    private static ListingEditorStateViewModel ReviewedState(ListingEditorReview review)
+    {
+        var state = ListingEditorStateViewModel.FromState(review.State);
+        var windows = review.Input.AvailabilityWindows;
+
+        if (windows is null)
+        {
+            return state with { Fields = ListingEditorFieldsViewModel.FromUpdate(review.Input) };
+        }
+
+        var restrictions = state.Blocks.Select(block => new ListingAvailabilityPeriod(block.StartDate, block.EndDate))
+            .Concat(review.State.Listing?.RentalRequests.Where(request => request.Status is RentalStatus.Approved or RentalStatus.Active)
+                .Select(request => new ListingAvailabilityPeriod(request.StartDate, request.EndDate)) ?? []);
+        return state with
+        {
+            Fields = ListingEditorFieldsViewModel.FromUpdate(review.Input),
+            Windows = windows.Select((period,index) => new ListingEditorPeriodViewModel(
+                review.Input.AvailabilityWindowIds?[index] ?? 0, period.StartDate, period.EndDate,
+                new ListingAvailabilityViewModel(period.StartDate, period.EndDate).DisplayRange)).ToArray(),
+            AvailableDates = AvailabilityCoverage.AvailablePeriods(windows, restrictions, DateOnly.MinValue)
+                .Select(period => new ListingEditorPeriodViewModel(0,period.StartDate,period.EndDate,
+                    new ListingAvailabilityViewModel(period.StartDate,period.EndDate).DisplayRange)).ToArray()
+        };
+    }
 }

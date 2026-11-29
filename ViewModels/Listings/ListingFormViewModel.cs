@@ -9,6 +9,8 @@ namespace RentRoad.ViewModels.Listings;
 /// </summary>
 public class ListingFormViewModel
 {
+    public List<ListingEditorDateRangeInput>? DateRanges { get; set; }
+
     public string? Title { get; set; }
     public string? Description { get; set; }
     public ListingCategory? Category { get; set; }
@@ -61,6 +63,7 @@ public class ListingFormViewModel
     /// </summary>
     protected ListingFormViewModel(ListingFormViewModel input)
     {
+        DateRanges = input.DateRanges;
         Title = input.Title;
         Description = input.Description;
         Category = input.Category;
@@ -78,7 +81,8 @@ public class ListingFormViewModel
     {
         Title = Title, Description = Description, Category = Category, Condition = Condition,
         DailyPriceCents = DailyPriceCents, PickupArea = PickupArea, Latitude = Latitude, Longitude = Longitude,
-        AvailabilityWindows = null
+        AvailabilityWindows = DateRanges?.Select(range => range.ToServicePeriod()).ToArray(),
+        AvailabilityWindowIds = DateRanges?.Select(range => range.WindowId).ToArray()
     };
 
     /// <summary>
@@ -86,6 +90,8 @@ public class ListingFormViewModel
     /// </summary>
     public static ListingFormViewModel FromListing(Listing listing) => new()
     {
+        DateRanges = listing.AvailabilityWindows.Select(window => new ListingEditorDateRangeInput
+        { WindowId = window.AvailabilityWindowId, StartDate = window.StartDate, LastDay = window.EndDate.AddDays(-1) }).ToList(),
         Title = listing.Title, Description = listing.Description, Category = listing.Category, Condition = listing.Condition,
         DailyPriceCents = listing.DailyPriceCents, PickupArea = listing.PickupArea, Latitude = listing.Latitude, Longitude = listing.Longitude
     };
@@ -96,4 +102,14 @@ public class ListingFormViewModel
 /// </summary>
 public sealed class ListingCreateViewModel : ListingFormViewModel
 {
+}
+
+/// <summary>
+/// Binds an owner date range using inclusive fields and an optional existing window identity.
+/// </summary>
+public sealed class ListingEditorDateRangeInput : ListingAvailabilityWindowInputViewModel
+{
+    [System.ComponentModel.DataAnnotations.Range(1, int.MaxValue,
+        ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.EditorRangeChanged))]
+    public int? WindowId { get; set; }
 }

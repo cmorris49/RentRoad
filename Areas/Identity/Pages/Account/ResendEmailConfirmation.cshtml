@@ -1,0 +1,16 @@
+@page
+@model RentRoad.Areas.Identity.Pages.Account.ResendEmailConfirmationModel
+@{ ViewData["Title"] = Text["Identity.ResendConfirmation"]; }
+<h1>@ViewData["Title"]</h1>
+@if (Model.ConfigurationMissing) { <p class="alert alert-warning">@Text["Account.EmailNotConfigured"]</p> }
+@if (Model.Submitted) { <p role="status">@Text["Account.EmailRequestReceived"]</p> }
+else
+{
+<form method="post" class="account-settings-form" data-account-form>
+    <label asp-for="Email" class="form-label">@Text["Identity.Email"]</label>
+    <input asp-for="Email" class="form-control" autocomplete="email" />
+    <span asp-validation-for="Email"></span>
+    <button class="btn btn-primary mt-3" type="submit">@Text["Account.SendVerification"]</button>
+</form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/account-forms.js" asp-append-version="true" defer></script> }

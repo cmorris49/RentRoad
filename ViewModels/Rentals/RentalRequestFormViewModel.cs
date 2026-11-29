@@ -10,12 +10,17 @@ public sealed record RentalRequestListingViewModel(int ListingId, string? Title,
     string? PickupArea, ListingImageViewModel? PrimaryImage, IReadOnlyList<ListingAvailabilityViewModel> AvailabilityWindows,
     IReadOnlyList<ListingAvailabilityViewModel> AvailabilityBlocks)
 {
+    public IReadOnlyList<ListingAvailabilityViewModel> ReservedPeriods { get; init; } = [];
+
     /// <summary>Maps a public projection to safe presentation metadata without Identity or Blob Storage identifiers.</summary>
     public static RentalRequestListingViewModel FromResult(ListingDetails listing) => new(listing.ListingId, listing.Title,
         new(listing.DailyPriceCents), listing.PickupArea, listing.Images.OrderByDescending(image => image.IsPrimary)
             .ThenBy(image => image.DisplayOrder).ThenBy(image => image.ListingImageId).Select(ListingImageViewModel.FromResult).FirstOrDefault(),
         listing.AvailabilityWindows.Select(ListingAvailabilityViewModel.FromResult).ToArray(),
-        listing.AvailabilityBlocks.Select(ListingAvailabilityViewModel.FromResult).ToArray());
+        listing.AvailabilityBlocks.Select(ListingAvailabilityViewModel.FromResult).ToArray())
+    {
+        ReservedPeriods = listing.ReservedPeriods.Select(ListingAvailabilityViewModel.FromResult).ToArray()
+    };
 }
 
 /// <summary>Enriches submitted inputs with trusted listing data, safe estimates and an optional submission outcome; errors remain in ModelState.</summary>
@@ -24,6 +29,11 @@ public sealed class RentalRequestFormViewModel : RentalRequestInputViewModel
     public DateOnly MinimumFirstDay { get; internal set; } = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1);
     public RentalRequestListingViewModel Listing { get; }
     public RentalRequestServiceStatus? SubmissionStatus { get; }
+    public IReadOnlyList<ListingAvailabilityViewModel> AvailableDates => AvailabilityCoverage.AvailablePeriods(
+        Listing.AvailabilityWindows.Select(period => new ListingAvailabilityPeriod(period.StartDate, period.EndDate)),
+        Listing.AvailabilityBlocks.Concat(Listing.ReservedPeriods)
+            .Select(period => new ListingAvailabilityPeriod(period.StartDate, period.EndDate)), MinimumFirstDay)
+        .Select(ListingAvailabilityViewModel.FromResult).ToArray();
 
     [Display(Name = nameof(SharedResource.RentalEstimateLabel), ResourceType = typeof(SharedResource))]
     public ListingPriceViewModel? EstimatedTotal { get; }

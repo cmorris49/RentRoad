@@ -39,7 +39,7 @@ public sealed partial class RentalRequestService
     /// <param name="request">The newly added rental request and its verified terms.</param>
     /// <param name="cancellationToken">The token used to cancel persistence.</param>
     /// <returns>The saved message projection for post-commit dispatch.</returns>
-    private static Task<MessageItem> AddRequestMessageAsync(
+    private Task<MessageItem> AddRequestMessageAsync(
         ApplicationDbContext database,
         RentalRequest request,
         CancellationToken cancellationToken) =>
@@ -55,7 +55,7 @@ public sealed partial class RentalRequestService
     /// <param name="sentAtUtc">The persisted action timestamp in UTC.</param>
     /// <param name="cancellationToken">The token used to cancel persistence.</param>
     /// <returns>The saved message projection for its initiating participant.</returns>
-    private static async Task<MessageItem> AddRentalMessageAsync(
+    private async Task<MessageItem> AddRentalMessageAsync(
         ApplicationDbContext database,
         RentalRequest request,
         RentalMessageEventType eventType,
@@ -83,8 +83,8 @@ public sealed partial class RentalRequestService
                 database, conversation.ConversationId, request.RenterId, cancellationToken);
         }
 
-        var title = await database.Listings.Where(item => item.ListingId == request.ListingId)
-            .Select(item => item.Title).SingleAsync(cancellationToken);
+        var listing = await database.Listings.Where(item => item.ListingId == request.ListingId)
+            .Select(item => new {item.Title,item.OwnerId}).SingleAsync(cancellationToken);
 
         if (database.Entry(request).State == EntityState.Detached)
         {
@@ -96,11 +96,20 @@ public sealed partial class RentalRequestService
             Conversation = conversation,
             RentalRequest = request,
             RentalEventType = eventType,
-            Content = title ?? string.Empty,
+            Content = listing.Title ?? string.Empty,
             SentAtUtc = sentAtUtc
         };
 
         database.Messages.Add(message);
+        if (queueRentalEmail)
+        {
+            database.RentalEmailNotifications.Add(new RentalEmailNotification
+            {
+                Message = message,
+                RecipientId = eventType == RentalMessageEventType.RequestSubmitted ? listing.OwnerId : request.RenterId,
+                CreatedAtUtc = sentAtUtc, NextAttemptAtUtc = sentAtUtc
+            });
+        }
         await database.SaveChangesAsync(cancellationToken);
 
         return new(message.MessageId, conversation.ConversationId, message.Content, string.Empty, false,

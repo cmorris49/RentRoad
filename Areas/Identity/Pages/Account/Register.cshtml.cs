@@ -1,44 +1,40 @@
 using System.ComponentModel.DataAnnotations;
-using System.Text;
-using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.AspNetCore.RateLimiting;
 using RentRoad.Models;
+using RentRoad.Services.Accounts;
+using RentRoad.Services.Email;
 
 namespace RentRoad.Areas.Identity.Pages.Account;
 
 /// <summary>
-/// Registers an Identity account with the required RentRoad display name.
+/// Registers a distinct username/email account that requires verification before sign-in.
 /// </summary>
-[AllowAnonymous]
+[AllowAnonymous, EnableRateLimiting("account-email")]
 public class RegisterModel : PageModel
 {
-    private readonly UserManager<ApplicationUser> userManager;
     private readonly SignInManager<ApplicationUser> signInManager;
-    private readonly IEmailSender<ApplicationUser> emailSender;
-    private readonly ILogger<RegisterModel> logger;
+    private readonly AccountEmailService emailSender;
+    private readonly AccountRegistrationService registration;
 
     /// <summary>
     /// Initializes the registration page with the existing Identity services.
     /// </summary>
-    /// <param name="userManager">The Identity account manager.</param>
     /// <param name="signInManager">The Identity sign-in manager.</param>
-    /// <param name="emailSender">The Identity confirmation email sender.</param>
-    /// <param name="logger">The registration logger.</param>
+    /// <param name="emailSender">The trusted-origin Identity mail coordinator.</param>
+    /// <param name="registration">The atomic Identity registration workflow.</param>
     public RegisterModel(
-        UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        IEmailSender<ApplicationUser> emailSender,
-        ILogger<RegisterModel> logger)
+        AccountEmailService emailSender,
+        AccountRegistrationService registration)
     {
-        this.userManager = userManager;
         this.signInManager = signInManager;
         this.emailSender = emailSender;
-        this.logger = logger;
+        this.registration = registration;
     }
 
     [BindProperty]
@@ -54,7 +50,7 @@ public class RegisterModel : PageModel
     public class InputModel
     {
         [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
-        [StringLength(100, ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.MaximumLength))]
+        [RegularExpression(AccountRegistrationService.USERNAME_PATTERN, ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.UsernameRules))]
         [Display(Name = nameof(SharedResource.RegisterDisplayName), ResourceType = typeof(SharedResource))]
         public string DisplayName { get; set; } = string.Empty;
 
@@ -81,18 +77,18 @@ public class RegisterModel : PageModel
     /// <param name="returnUrl">The local destination after registration.</param>
     public async Task OnGetAsync(string? returnUrl = null)
     {
-        ReturnUrl = returnUrl;
+        ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : "/";
         ExternalLogins = (await signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
     }
 
     /// <summary>
-    /// Creates an account and preserves Identity email confirmation and sign-in behaviour.
+    /// Atomically creates a new account, sends confirmation and leaves sign-in pending verification.
     /// </summary>
     /// <param name="returnUrl">The local destination after registration.</param>
     /// <returns>The form with errors, confirmation page, or local destination.</returns>
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
-        ReturnUrl = returnUrl ?? Url.Content("~/");
+        ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : "/";
         ExternalLogins = (await signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
         if (!ModelState.IsValid)
@@ -100,14 +96,8 @@ public class RegisterModel : PageModel
             return Page();
         }
 
-        var user = new ApplicationUser
-        {
-            DisplayName = Input.DisplayName.Trim(),
-            UserName = Input.Email,
-            Email = Input.Email
-        };
-        var result = await userManager.CreateAsync(user, Input.Password);
-
+        var created = await registration.CreateAsync(Input.DisplayName,Input.Email,Input.Password,HttpContext.RequestAborted);
+        var result = created.Result;
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors)
@@ -118,34 +108,8 @@ public class RegisterModel : PageModel
             return Page();
         }
 
-        logger.LogInformation("A user created a new account with a password.");
-        await SendConfirmationEmailAsync(user);
-
-        if (userManager.Options.SignIn.RequireConfirmedAccount)
-        {
-            return RedirectToPage("./RegisterConfirmation", new { email = Input.Email, returnUrl = ReturnUrl });
-        }
-
-        await signInManager.SignInAsync(user, isPersistent: false);
-        return LocalRedirect(ReturnUrl);
-    }
-
-    /// <summary>
-    /// Sends the standard Identity email confirmation link for a new account.
-    /// </summary>
-    /// <param name="user">The newly registered account.</param>
-    private async Task SendConfirmationEmailAsync(ApplicationUser user)
-    {
-        var userId = await userManager.GetUserIdAsync(user);
-        var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
-        var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
-        var confirmationUrl = Url.Page(
-            "/Account/ConfirmEmail",
-            pageHandler: null,
-            values: new { area = "Identity", userId, code = encodedToken, returnUrl = ReturnUrl },
-            protocol: Request.Scheme)
-            ?? throw new InvalidOperationException("Unable to create the email confirmation link.");
-
-        await emailSender.SendConfirmationLinkAsync(user, Input.Email, HtmlEncoder.Default.Encode(confirmationUrl));
+        var sent = await emailSender.ConfirmAsync(created.User!,cancellationToken: HttpContext.RequestAborted);
+        TempData["AccountEmailResult"] = sent.ToString();
+        return RedirectToPage("./RegisterConfirmation");
     }
 }

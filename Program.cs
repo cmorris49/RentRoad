@@ -9,6 +9,7 @@ using RentRoad.Services.Storage;
 using RentRoad.Services.Rentals;
 using RentRoad.Services.Messaging;
 using RentRoad.Services.Reviews;
+using RentRoad.Services.Email;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +40,9 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<ListingEditorSessions>();
 builder.Services.AddScoped<ListingEditorService>();
 builder.Services.AddBlobImageStorage(builder.Configuration);
+builder.Services.AddRentRoadEmail(builder.Configuration);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics",LogLevel.Warning);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Mvc.RazorPages.Infrastructure",LogLevel.Warning);
 
 var app = builder.Build();
 

@@ -45,7 +45,9 @@ public sealed class SharedResource
     /// <summary>
     /// Provides standard resource-backed account validation metadata.
     /// </summary>
-    public static string RegisterDisplayName => Get("Identity.DisplayName");
+    public static string RegisterDisplayName => Get("Account.Username");
+
+    public static string UsernameRules => Get("Account.UsernameRules");
 
     /// <summary>
     /// Provides standard resource-backed account validation metadata.
@@ -119,4 +121,24 @@ public sealed class SharedResource
 
         return arguments.Length == 0 ? value : string.Format(CultureInfo.CurrentCulture, value, arguments);
     }
+
+    /// <summary>
+    /// Provides resource-backed replacement email metadata.
+    /// </summary>
+    public static string AccountNewEmail => Get("Account.NewEmail");
+
+    /// <summary>
+    /// Provides resource-backed current password metadata.
+    /// </summary>
+    public static string AccountCurrentPassword => Get("Account.CurrentPassword");
+
+    /// <summary>
+    /// Provides resource-backed replacement password metadata.
+    /// </summary>
+    public static string AccountNewPassword => Get("Account.NewPassword");
+
+    /// <summary>
+    /// Provides safe validation feedback for an invalid availability identity.
+    /// </summary>
+    public static string EditorRangeChanged => Get("ListingEditor.RangeChanged");
 }

@@ -16,6 +16,7 @@ namespace RentRoad.Services.Listings;
 /// </summary>
 public sealed class ListingImageService : IListingImageService
 {
+    public const int MAX_IMAGES = 8;
     private const int CLEANUP_ATTEMPTS = 2;
     private static readonly TimeSpan recoveryTimeout = TimeSpan.FromSeconds(15);
     private readonly ApplicationDbContext context;
@@ -165,6 +166,12 @@ public sealed class ListingImageService : IListingImageService
                             : Failure<ListingImage>(
                                 ListingServiceStatus.Conflict,
                                 SharedResource.Get("ImageFeedback.ThisStorageImageIsAlreadyAssociatedWithAListing"));
+                    }
+
+                    if (images.Count >= MAX_IMAGES)
+                    {
+                        return Failure<ListingImage>(ListingServiceStatus.ValidationFailed,
+                            SharedResource.Get("ListingImages.PhotoLimit", MAX_IMAGES));
                     }
 
                     NormalizeOrder(images);
@@ -655,7 +662,7 @@ public sealed class ListingImageService : IListingImageService
     }
 
     /// <summary>
-    /// Reads current ownership before spending resources on an upload, without relying on cached entities.
+    /// Checks current ownership and remaining photo capacity before storage access, without relying on cached entities.
     /// </summary>
     /// <param name="listingId">The identifier of the listing being processed.</param>
     /// <param name="user">The Identity principal supplied by the application boundary.</param>
@@ -670,7 +677,16 @@ public sealed class ListingImageService : IListingImageService
         {
             await using var database = ListingOperationScope.CreateContext(context);
 
-            return await ListingOperationScope.GetOwnedListingAsync(database, listingId, user, cancellationToken);
+            var owned = await ListingOperationScope.GetOwnedListingAsync(database, listingId, user, cancellationToken);
+
+            if (owned.IsSuccess && await database.ListingImages.CountAsync(
+                image => image.ListingId == listingId, cancellationToken) >= MAX_IMAGES)
+            {
+                return Failure<Listing>(ListingServiceStatus.ValidationFailed,
+                    SharedResource.Get("ListingImages.PhotoLimit", MAX_IMAGES));
+            }
+
+            return owned;
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
