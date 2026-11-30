@@ -14,9 +14,9 @@ namespace RentRoad.Data.Migrations
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
         /// <summary>
-        /// Describes the current SQL Server schema for subsequent migration comparisons.
+        /// Describes the current SQL Server model for future migration comparisons.
         /// </summary>
-        /// <param name="modelBuilder">The builder used to define the SQL Server model snapshot.</param>
+        /// <param name="modelBuilder">The SQL Server model builder.</param>
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
@@ -761,6 +761,8 @@ namespace RentRoad.Data.Migrations
 
                     b.HasKey("UserActivityId");
 
+                    b.HasIndex("CreatedAtUtc");
+
                     b.HasIndex("ListingId", "ActivityType");
 
                     b.HasIndex("UserId", "CreatedAtUtc");
@@ -980,7 +982,7 @@ namespace RentRoad.Data.Migrations
                     b.HasOne("RentRoad.Models.ApplicationUser", "User")
                         .WithMany("Activities")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Listing");

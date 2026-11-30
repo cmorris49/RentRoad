@@ -348,11 +348,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(activity => activity.ActivityType).IsRequired();
             entity.Property(activity => activity.CreatedAtUtc).IsRequired();
             entity.HasIndex(activity => new { activity.UserId, activity.CreatedAtUtc });
+            entity.HasIndex(activity => activity.CreatedAtUtc);
             entity.HasIndex(activity => new { activity.ListingId, activity.ActivityType });
             entity.HasOne(activity => activity.User)
                 .WithMany(user => user.Activities)
                 .HasForeignKey(activity => activity.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(activity => activity.Listing)
                 .WithMany(listing => listing.Activities)
                 .HasForeignKey(activity => activity.ListingId)

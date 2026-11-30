@@ -8,9 +8,10 @@ namespace RentRoad.Services.Storage;
 public sealed class BlobImageStorageOptions
 {
     public const string SECTION_NAME = "AzureBlobStorage";
+    public const string DEFAULT_CONTAINER_NAME = "listing-images";
     public const int MAX_ALLOWED_IMAGE_SIZE_BYTES = 20 * 1024 * 1024;
 
-    [Required(ErrorMessage = "Configure AzureBlobStorage:ConnectionString through User Secrets or environment variables.")]
+    [Required(ErrorMessage = "Configure AzureBlobStorage:ConnectionString or RentRoadBlobStorage through User Secrets or environment variables.")]
     public string ConnectionString
     {
         get;
@@ -24,7 +25,7 @@ public sealed class BlobImageStorageOptions
     {
         get;
         set;
-    } = "listing-images";
+    } = DEFAULT_CONTAINER_NAME;
 
     [Range(1, MAX_ALLOWED_IMAGE_SIZE_BYTES)]
     public int MaxImageSizeBytes

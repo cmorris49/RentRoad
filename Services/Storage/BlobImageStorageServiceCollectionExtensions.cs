@@ -9,8 +9,8 @@ namespace RentRoad.Services.Storage;
 public static class BlobImageStorageServiceCollectionExtensions
 {
     /// <summary>
-    /// Binds storage options and registers reusable SDK clients, validating configuration when storage is first
-    /// resolved.
+    /// Binds storage options with App Service connection string and container name fallbacks, preserving explicit
+    /// section settings and validating configuration when storage is first resolved.
     /// </summary>
     /// <param name="services">The application service collection to configure.</param>
     /// <param name="configuration">The application configuration containing image storage settings.</param>
@@ -21,6 +21,23 @@ public static class BlobImageStorageServiceCollectionExtensions
     {
         services.AddOptions<BlobImageStorageOptions>()
             .Bind(configuration.GetSection(BlobImageStorageOptions.SECTION_NAME))
+            .Configure(options =>
+            {
+                if (string.IsNullOrWhiteSpace(options.ConnectionString))
+                {
+                    options.ConnectionString = configuration["RentRoadBlobStorage"] ?? string.Empty;
+                }
+
+                var containerName = configuration[$"{BlobImageStorageOptions.SECTION_NAME}:ContainerName"];
+                if (string.IsNullOrWhiteSpace(containerName))
+                {
+                    containerName = configuration["RentRoadBlobContainerName"];
+                }
+
+                options.ContainerName = string.IsNullOrWhiteSpace(containerName)
+                    ? BlobImageStorageOptions.DEFAULT_CONTAINER_NAME
+                    : containerName;
+            })
             .ValidateDataAnnotations();
         services.AddSingleton(provider => CreateContainerClient(provider.GetRequiredService<IOptions<BlobImageStorageOptions>>().Value));
         services.AddSingleton<IBlobImageStorageService, AzureBlobImageStorageService>();
@@ -40,7 +57,7 @@ public static class BlobImageStorageServiceCollectionExtensions
         }
         catch (Exception exception) when (exception is ArgumentException or FormatException)
         {
-            throw new InvalidOperationException("AzureBlobStorage:ConnectionString is invalid. Configure it through User Secrets or environment variables.");
+            throw new InvalidOperationException("The Blob Storage connection string is invalid. Configure AzureBlobStorage:ConnectionString or RentRoadBlobStorage through User Secrets or environment variables.");
         }
     }
 }

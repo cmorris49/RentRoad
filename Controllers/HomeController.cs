@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RentRoad.Models;
 using RentRoad.Services.Listings;
+using RentRoad.Services.Recommendations;
 using RentRoad.ViewModels.Listings;
 
 namespace RentRoad.Controllers;
@@ -12,14 +13,17 @@ namespace RentRoad.Controllers;
 public class HomeController : Controller
 {
     private readonly IListingService listings;
+    private readonly IListingRecommendationService recommendations;
 
     /// <summary>
     /// Initializes Home with the existing public listing service.
     /// </summary>
     /// <param name="listings">The service used to retrieve and manage listing information.</param>
-    public HomeController(IListingService listings)
+    /// <param name="recommendations">The private recommendation selection service.</param>
+    public HomeController(IListingService listings, IListingRecommendationService recommendations)
     {
         this.listings = listings;
+        this.recommendations = recommendations;
     }
 
     /// <summary>
@@ -27,6 +31,7 @@ public class HomeController : Controller
     /// </summary>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
     /// <returns>A task containing the MVC response for the operation.</returns>
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> IndexAsync(CancellationToken cancellationToken = default)
     {
         var popular = await listings.GetPopularListingsAsync(cancellationToken);
@@ -35,7 +40,9 @@ public class HomeController : Controller
             "Index",
             new HomeViewModel
             {
-                PopularListings = popular.Select(ListingSummaryViewModel.FromResult).ToArray()
+                PopularListings = popular.Select(ListingSummaryViewModel.FromResult).ToArray(),
+                RecommendedListings = (await recommendations.GetAsync(User, cancellationToken))
+                    .Select(ListingSummaryViewModel.FromResult).ToArray()
             });
     }
 
