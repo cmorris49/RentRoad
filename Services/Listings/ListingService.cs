@@ -623,7 +623,7 @@ public sealed partial class ListingService : IListingService
     /// </summary>
     /// <param name="query">The query to scope or project without executing it here.</param>
     /// <returns>The query describing the selected scope or projection.</returns>
-    private static IQueryable<ListingSummary> ProjectSummaries(IQueryable<Listing> query) =>
+    internal static IQueryable<ListingSummary> ProjectSummaries(IQueryable<Listing> query) =>
         query.Select(listing => new ListingSummary(
                 listing.ListingId,
                 listing.Title,

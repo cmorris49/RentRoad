@@ -203,3 +203,10 @@
 
 .account-settings-form { max-width: 32rem; }
 .account-settings-form .field-validation-error { display: block; margin-top: .35rem; }
+
+@media (max-width: 1199.98px) {
+    .settings-overview .settings-content:has([data-recommendation-settings]) {
+        display: block;
+        margin-top: 2rem;
+    }
+}

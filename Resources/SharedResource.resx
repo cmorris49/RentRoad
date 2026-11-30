@@ -1787,4 +1787,13 @@
   <data name="Email.ViewRental" xml:space="preserve"><value>View the rental on RentRoad.</value></data>
   <data name="ListingEditor.ReviewDatesPreview" xml:space="preserve"><value>Review the listing to preview your updated date ranges.</value></data>
   <data name="Account.NewEmail" xml:space="preserve"><value>New email</value></data>
+  <data name="Home.RecommendedListings" xml:space="preserve"><value>Recommended Listings</value></data>
+  <data name="Recommendations.PrivacyHeading" xml:space="preserve"><value>Personalized recommendations</value></data>
+  <data name="Recommendations.PrivacyDisclosure" xml:space="preserve"><value>When personalization is enabled, signed-in category searches and views of other people’s published listings help order Recommended Listings. We store your account ID, category, search or view signal, and time, without raw search text, URLs or private content. Signals are limited to one per category and type each UTC day, at most 120 per account, and used for up to 60 days. Expired signals are removed in hourly batches and activity is removed with account deletion. Anonymous visitors are not tracked. You can reset your recommendation history in Settings.</value></data>
+  <data name="Recommendations.Heading" xml:space="preserve"><value>Recommendations</value></data>
+  <data name="Recommendations.Reset" xml:space="preserve"><value>Reset Recommendations</value></data>
+  <data name="Recommendations.ResetHelp" xml:space="preserve"><value>Clear your category activity and start with general recommendations. Future browsing can personalize them again.</value></data>
+  <data name="Recommendations.ResetDone" xml:space="preserve"><value>Your recommendation history has been cleared.</value></data>
+  <data name="Recommendations.ResetFailed" xml:space="preserve"><value>Your recommendation history could not be cleared. Please try again later.</value></data>
+  <data name="Recommendations.TryLater" xml:space="preserve"><value>Please wait a moment before resetting recommendations again.</value></data>
 </root>

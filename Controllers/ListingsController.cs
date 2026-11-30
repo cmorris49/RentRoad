@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RentRoad.Services.Listings;
 using RentRoad.Services.Reviews;
 using RentRoad.Services.Messaging;
+using RentRoad.Services.Recommendations;
 using RentRoad.ViewModels.Listings;
 
 namespace RentRoad.Controllers;
@@ -16,6 +17,7 @@ public sealed class ListingsController : Controller
     private readonly IListingService listings;
     private readonly IMessagingService messaging;
     private readonly IReviewService? reviews;
+    private readonly RecommendationHistory? recommendationHistory;
     private readonly IReviewSummaryService? reviewSummaries;
 
     /// <summary>
@@ -25,13 +27,16 @@ public sealed class ListingsController : Controller
     /// <param name="messaging">The service used to authorize and access conversations and messages.</param>
     /// <param name="reviews">The registered review eligibility service; optional for callers that do not request authenticated review eligibility.</param>
     /// <param name="reviewSummaries">The optional cache-only AI summary reader.</param>
+    /// <param name="recommendationHistory">The optional private category interaction recorder.</param>
     public ListingsController(
         IListingService listings,
         IMessagingService messaging,
         IReviewService? reviews = null,
-        IReviewSummaryService? reviewSummaries = null)
+        IReviewSummaryService? reviewSummaries = null,
+        RecommendationHistory? recommendationHistory = null)
     {
         this.listings = listings;
+        this.recommendationHistory = recommendationHistory;
         this.messaging = messaging;
         this.reviews = reviews;
         this.reviewSummaries = reviewSummaries;
@@ -73,6 +78,12 @@ public sealed class ListingsController : Controller
             return Problem(
                 statusCode: StatusCodes.Status500InternalServerError,
                 title: SharedResource.Get("Validation.ListingsUnavailable"));
+        }
+
+        if (recommendationHistory is not null && RecommendationHistory.IsNavigation(Request)
+            && input.PageNumber == 1 && RecommendationHistory.SearchCategory(input.Category, input.SearchText) is { } category)
+        {
+            await recommendationHistory.RecordSearchAsync(User, category, cancellationToken);
         }
 
         return View("Index", new ListingSearchResultsViewModel(input, result.Value!));
@@ -132,6 +143,11 @@ public sealed class ListingsController : Controller
             {
                 returnConversationId = conversation.Value.ConversationId;
             }
+        }
+
+        if (recommendationHistory is not null && RecommendationHistory.IsNavigation(Request))
+        {
+            await recommendationHistory.RecordViewAsync(User, id, cancellationToken);
         }
 
         var similar = await listings.GetSimilarListingsAsync(id, cancellationToken);

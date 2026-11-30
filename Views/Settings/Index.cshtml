@@ -31,3 +31,18 @@ else if (!overview)
     <p role="status" aria-live="polite" class="settings-theme-status" data-theme-status></p>
     <noscript><p class="alert alert-info">@Text["Settings.ThemeJavaScript"]</p></noscript>
 }
+
+@if (overview && ViewData["RecommendationsEnabled"] is true)
+{
+    <section data-recommendation-settings aria-labelledby="recommendation-settings-heading">
+        <h2 id="recommendation-settings-heading">@Text["Recommendations.Heading"]</h2>
+        <p>@Text["Recommendations.ResetHelp"]</p>
+        @if (TempData["RecommendationReset"] is string message)
+        {
+            <p role="status">@message</p>
+        }
+        <form method="post" asp-action="ResetRecommendations">
+            <button type="submit" class="btn btn-outline-primary">@Text["Recommendations.Reset"]</button>
+        </form>
+    </section>
+}
