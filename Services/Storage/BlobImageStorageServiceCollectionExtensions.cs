@@ -9,8 +9,8 @@ namespace RentRoad.Services.Storage;
 public static class BlobImageStorageServiceCollectionExtensions
 {
     /// <summary>
-    /// Binds storage options with App Service connection string and container name fallbacks, preserving explicit
-    /// section settings and validating configuration when storage is first resolved.
+    /// Prefers the App Service connection string with the section connection string as a fallback, resolves the
+    /// container name and validates configuration when storage is first resolved.
     /// </summary>
     /// <param name="services">The application service collection to configure.</param>
     /// <param name="configuration">The application configuration containing image storage settings.</param>
@@ -23,9 +23,10 @@ public static class BlobImageStorageServiceCollectionExtensions
             .Bind(configuration.GetSection(BlobImageStorageOptions.SECTION_NAME))
             .Configure(options =>
             {
-                if (string.IsNullOrWhiteSpace(options.ConnectionString))
+                var connectionString = configuration["RentRoadBlobStorage"];
+                if (!string.IsNullOrWhiteSpace(connectionString))
                 {
-                    options.ConnectionString = configuration["RentRoadBlobStorage"] ?? string.Empty;
+                    options.ConnectionString = connectionString;
                 }
 
                 var containerName = configuration[$"{BlobImageStorageOptions.SECTION_NAME}:ContainerName"];
