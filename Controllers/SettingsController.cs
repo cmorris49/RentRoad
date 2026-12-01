@@ -26,7 +26,6 @@ public sealed class SettingsController(RecommendationHistory? history = null) : 
             "account" => "/Account/Manage/Index",
             "email" => "/Account/Manage/Email",
             "password" => "/Account/Manage/ChangePassword",
-            "security" => "/Account/Manage/TwoFactorAuthentication",
             "personal-data" => "/Account/Manage/PersonalData",
             "external-logins" => "/Account/Manage/ExternalLogins",
             _ => null

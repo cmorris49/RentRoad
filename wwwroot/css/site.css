@@ -913,6 +913,26 @@ a:hover {
     min-width: 0;
 }
 
+.nav-language {
+    align-items: center;
+}
+
+.nav-language-form {
+    margin: 0;
+}
+
+.nav-language .form-select {
+    min-height: 44px;
+    padding-inline-end: 2.25rem;
+    color: var(--rr-primary);
+    border-color: var(--rr-control-border);
+    background-color: var(--rr-surface);
+}
+
+.account-login {
+    max-width: 32rem;
+}
+
 .not-found-page {
     max-width: 42rem;
     margin: clamp(2rem, 8vh, 6rem) auto;

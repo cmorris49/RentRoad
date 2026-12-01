@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -17,7 +16,6 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
     [BindProperty]
     public InputModel Input { get; set; } = new();
     public string ReturnUrl { get; private set; } = "/";
-    public IList<AuthenticationScheme> ExternalLogins { get; private set; } = [];
 
     /// <summary>
     /// Binds the existing email/password sign-in fields.
@@ -35,14 +33,12 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
     }
 
     /// <summary>
-    /// Loads sign-in options and restricts the post-login destination to a local URL.
+    /// Restricts the post-login destination to a local URL.
     /// </summary>
     /// <param name="returnUrl">The optional requested local destination.</param>
-    /// <returns>Completion of form preparation.</returns>
-    public async Task OnGetAsync(string? returnUrl = null)
+    public void OnGet(string? returnUrl = null)
     {
         ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl! : "/";
-        ExternalLogins = (await signIn.GetExternalAuthenticationSchemesAsync()).ToList();
     }
 
     /// <summary>
@@ -52,7 +48,7 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
     /// <returns>A safe sign-in result or field feedback.</returns>
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
-        await OnGetAsync(returnUrl);
+        OnGet(returnUrl);
         if (!ModelState.IsValid)
         {
             return Page();
@@ -69,11 +65,6 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
         if (result.Succeeded)
         {
             return LocalRedirect(ReturnUrl);
-        }
-
-        if (result.RequiresTwoFactor)
-        {
-            return RedirectToPage("./LoginWith2fa", new { returnUrl = ReturnUrl, rememberMe = Input.RememberMe });
         }
 
         ModelState.AddModelError(string.Empty, SharedResource.Get("Account.LoginFailed"));

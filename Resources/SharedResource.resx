@@ -1571,17 +1571,13 @@
   <data name="Settings.AccountManagement" xml:space="preserve"><value>Account Management</value></data>
   <data name="Settings.Profile" xml:space="preserve"><value>Profile</value></data>
   <data name="Settings.ExternalLogins" xml:space="preserve"><value>External logins</value></data>
-  <data name="Settings.TwoFactor" xml:space="preserve"><value>Two-factor authentication</value></data>
   <data name="Settings.PersonalData" xml:space="preserve"><value>Personal data</value></data>
   <data name="Settings.Accessibility" xml:space="preserve"><value>Accessibility</value></data>
   <data name="Settings.Language" xml:space="preserve"><value>Language</value></data>
   <data name="Settings.Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Settings.Theme" xml:space="preserve"><value>Theme</value></data>
   <data name="Settings.Back" xml:space="preserve"><value>Back to Settings</value></data>
-  <data name="Settings.LanguageIntroduction" xml:space="preserve"><value>The language used for RentRoad’s interface.</value></data>
-  <data name="Settings.CurrentLanguage" xml:space="preserve"><value>Current language</value></data>
   <data name="Settings.English" xml:space="preserve"><value>English</value></data>
-  <data name="Settings.MoreLanguages" xml:space="preserve"><value>Choose English or French using the language selector.</value></data>
   <data name="Settings.ThemeIntroduction" xml:space="preserve"><value>Choose a comfortable appearance, or follow your device’s theme.</value></data>
   <data name="Settings.System" xml:space="preserve"><value>System</value></data>
   <data name="Settings.Light" xml:space="preserve"><value>Light</value></data>
@@ -1629,14 +1625,12 @@
   <data name="Review.SignInRequired" xml:space="preserve"><value>Sign in to review your completed rental.</value></data>
   <data name="Review.PersistenceFailed" xml:space="preserve"><value>Your review could not be saved. Please try again.</value></data>
   <data name="ListingDetails.ReviewSummarySingle" xml:space="preserve"><value>{0:0.#} out of 5 from 1 review</value></data>
-  <data name="Identity.ExternalNotConfigured" xml:space="preserve"><value>External authentication services are not configured yet</value></data>
   <data name="Identity.LoginHeading" xml:space="preserve"><value>Log in</value></data>
   <data name="Identity.LocalLogin" xml:space="preserve"><value>Use your RentRoad account.</value></data>
   <data name="Identity.RememberMe" xml:space="preserve"><value>Remember me</value></data>
   <data name="Identity.ForgotPassword" xml:space="preserve"><value>Forgot your password?</value></data>
   <data name="Identity.RegisterLink" xml:space="preserve"><value>Register as a new user</value></data>
   <data name="Identity.ResendConfirmation" xml:space="preserve"><value>Resend email confirmation</value></data>
-  <data name="Identity.OtherLogin" xml:space="preserve"><value>Use another service to log in.</value></data>
   <data name="Identity.LoginButton" xml:space="preserve"><value>Log in</value></data>
   <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="MyListings.Publish" xml:space="preserve"><value>Publish</value></data>
@@ -1810,9 +1804,9 @@
   <data name="Language.Label" xml:space="preserve"><value>Interface language</value></data>
   <data name="Language.English" xml:space="preserve"><value>English</value></data>
   <data name="Language.French" xml:space="preserve"><value>Français</value></data>
-  <data name="Language.Apply" xml:space="preserve"><value>Apply language</value></data>
   <data name="Identity.ResetPassword" xml:space="preserve"><value>Reset your password</value></data>
   <data name="Account.ResetPassword" xml:space="preserve"><value>Reset password</value></data>
   <data name="Account.PasswordResetDone" xml:space="preserve"><value>Your password has been reset. You can now sign in.</value></data>
   <data name="Account.SendResetLink" xml:space="preserve"><value>Send reset link</value></data>
+  <data name="Settings.SelectLanguage" xml:space="preserve"><value>Select language</value></data>
 </root>

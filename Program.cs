@@ -11,6 +11,7 @@ using RentRoad.Services.Messaging;
 using RentRoad.Services.Reviews;
 using RentRoad.Services.Email;
 using RentRoad.Services.Recommendations;
+using RentRoad.Services.Accounts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,7 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddRentRoadAccountUi();
 builder.Services.AddControllersWithViews().AddRentRoadLocalization();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IListingService, ListingService>();

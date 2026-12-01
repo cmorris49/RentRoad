@@ -9,6 +9,10 @@
     const payload = document.getElementById("rentroad-ui-strings");
     const strings = payload ? JSON.parse(payload.textContent) : {};
 
+    document.querySelectorAll("[data-language-select]").forEach(select => {
+        select.addEventListener("change", () => select.form.requestSubmit());
+    });
+
     /**
      * Formats server-provided text as plain text, returning the key when configuration is missing.
      *

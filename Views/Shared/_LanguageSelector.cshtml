@@ -1,10 +1,9 @@
 @using System.Globalization
-<form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="d-flex align-items-center gap-2 mx-2">
+<form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="nav-language-form">
     <input type="hidden" name="returnUrl" value="@(Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString)" />
     <label for="site-language" class="visually-hidden">@Text["Language.Label"]</label>
-    <select id="site-language" name="culture" class="form-select form-select-sm w-auto">
+    <select id="site-language" name="culture" class="form-select form-select-sm w-auto" data-language-select>
         <option value="en" lang="en" selected="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")">@Text["Language.English"]</option>
         <option value="fr" lang="fr" selected="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr")">@Text["Language.French"]</option>
     </select>
-    <button type="submit" class="btn btn-outline-primary btn-sm">@Text["Language.Apply"]</button>
 </form>

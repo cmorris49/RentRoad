@@ -812,17 +812,13 @@
   <data name="Settings.AccountManagement" xml:space="preserve"><value>Gestion du compte</value></data>
   <data name="Settings.Profile" xml:space="preserve"><value>Profil</value></data>
   <data name="Settings.ExternalLogins" xml:space="preserve"><value>Connexions externes</value></data>
-  <data name="Settings.TwoFactor" xml:space="preserve"><value>Authentification à deux facteurs</value></data>
   <data name="Settings.PersonalData" xml:space="preserve"><value>Données personnelles</value></data>
   <data name="Settings.Accessibility" xml:space="preserve"><value>Accessibilité</value></data>
   <data name="Settings.Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings.Appearance" xml:space="preserve"><value>Apparence</value></data>
   <data name="Settings.Theme" xml:space="preserve"><value>Thème</value></data>
   <data name="Settings.Back" xml:space="preserve"><value>Retour aux paramètres</value></data>
-  <data name="Settings.LanguageIntroduction" xml:space="preserve"><value>La langue de l’interface RentRoad.</value></data>
-  <data name="Settings.CurrentLanguage" xml:space="preserve"><value>Langue actuelle</value></data>
   <data name="Settings.English" xml:space="preserve"><value>Anglais</value></data>
-  <data name="Settings.MoreLanguages" xml:space="preserve"><value>Choisissez l’anglais ou le français avec le sélecteur de langue.</value></data>
   <data name="Settings.ThemeIntroduction" xml:space="preserve"><value>Choisissez une apparence agréable ou suivez le thème de votre appareil.</value></data>
   <data name="Settings.System" xml:space="preserve"><value>Système</value></data>
   <data name="Settings.Light" xml:space="preserve"><value>Clair</value></data>
@@ -870,14 +866,12 @@
   <data name="Review.SignInRequired" xml:space="preserve"><value>Connectez-vous pour évaluer votre location terminée.</value></data>
   <data name="Review.PersistenceFailed" xml:space="preserve"><value>Impossible d’enregistrer votre avis. Réessayez.</value></data>
   <data name="ListingDetails.ReviewSummarySingle" xml:space="preserve"><value>{0:0.#} sur 5 selon 1 avis</value></data>
-  <data name="Identity.ExternalNotConfigured" xml:space="preserve"><value>Les services d’authentification externes ne sont pas encore configurés</value></data>
   <data name="Identity.LoginHeading" xml:space="preserve"><value>Se connecter</value></data>
   <data name="Identity.LocalLogin" xml:space="preserve"><value>Utilisez votre compte RentRoad.</value></data>
   <data name="Identity.RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
   <data name="Identity.ForgotPassword" xml:space="preserve"><value>Mot de passe oublié ?</value></data>
   <data name="Identity.RegisterLink" xml:space="preserve"><value>Créer un compte</value></data>
   <data name="Identity.ResendConfirmation" xml:space="preserve"><value>Renvoyer le courriel de confirmation</value></data>
-  <data name="Identity.OtherLogin" xml:space="preserve"><value>Utiliser un autre service pour se connecter.</value></data>
   <data name="Identity.LoginButton" xml:space="preserve"><value>Se connecter</value></data>
   <data name="Common.Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="MyListings.Publish" xml:space="preserve"><value>Publier</value></data>
@@ -1007,9 +1001,9 @@
   <data name="Language.Label" xml:space="preserve"><value>Langue de l’interface</value></data>
   <data name="Language.English" xml:space="preserve"><value>English</value></data>
   <data name="Language.French" xml:space="preserve"><value>Français</value></data>
-  <data name="Language.Apply" xml:space="preserve"><value>Appliquer la langue</value></data>
   <data name="Identity.ResetPassword" xml:space="preserve"><value>Réinitialisez votre mot de passe</value></data>
   <data name="Account.ResetPassword" xml:space="preserve"><value>Réinitialiser le mot de passe</value></data>
   <data name="Account.PasswordResetDone" xml:space="preserve"><value>Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.</value></data>
   <data name="Account.SendResetLink" xml:space="preserve"><value>Envoyer le lien de réinitialisation</value></data>
+  <data name="Settings.SelectLanguage" xml:space="preserve"><value>Sélectionner la langue</value></data>
 </root>

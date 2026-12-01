@@ -6,12 +6,15 @@
 }
 @if (!overview && language)
 {
-    <p class="text-muted">@Text["Settings.LanguageIntroduction"]</p>
-    <dl class="settings-language">
-        <dt>@Text["Settings.CurrentLanguage"]</dt>
-        <dd>@System.Globalization.CultureInfo.CurrentUICulture.NativeName</dd>
-    </dl>
-    <p class="form-text">@Text["Settings.MoreLanguages"]</p>
+    <p id="language-heading">@Text["Settings.SelectLanguage"]</p>
+    <form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="settings-language" aria-labelledby="language-heading">
+        <input type="hidden" name="returnUrl" value="@(Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString)" />
+        @foreach (var culture in new[] { "en", "fr" })
+        {
+            var selected = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == culture;
+            <button type="submit" name="culture" value="@culture" lang="@culture" class="btn @(selected ? "btn-primary" : "btn-outline-primary")" aria-pressed="@(selected ? "true" : "false")">@Text[culture == "fr" ? "Language.French" : "Language.English"]</button>
+        }
+    </form>
 }
 else if (!overview)
 {

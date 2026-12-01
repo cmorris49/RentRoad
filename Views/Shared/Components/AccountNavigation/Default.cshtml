@@ -1,6 +1,9 @@
 @model RentRoad.ViewModels.Account.AccountNavigationViewModel
 
 <ul class="navbar-nav account-navigation">
+    <li class="nav-item nav-language d-none d-xl-flex">
+        <partial name="_LanguageSelector" />
+    </li>
     @if (Model.IsSignedIn)
     {
         <li class="nav-item messages-navigation-item">
