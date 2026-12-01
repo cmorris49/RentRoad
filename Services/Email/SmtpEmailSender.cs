@@ -29,12 +29,18 @@ public sealed class SmtpEmailSender(
             out var sender)
             || string.IsNullOrEmpty(settings.Username) != string.IsNullOrEmpty(settings.Password))
         {
-            logger.LogWarning("Outbound email is not configured. Configure Email:Enabled, Host, Port, Security, SenderAddress, credentials and PublicOrigin.");
+            logger.LogWarning(
+                "SMTP email was not sent: Stage=Configuration; Enabled={Enabled}; HostConfigured={HostConfigured}; PortValid={PortValid}; TimeoutValid={TimeoutValid}; SecurityValid={SecurityValid}; PublicOriginValid={PublicOriginValid}; SenderValid={SenderValid}; CredentialsPaired={CredentialsPaired}.",
+                settings.Enabled, !string.IsNullOrWhiteSpace(settings.Host), settings.Port is >= 1 and <= 65535,
+                settings.TimeoutSeconds is >= 1 and <= 60, settings.Security is "StartTls" or "SslOnConnect",
+                links.Origin() is not null, MailboxAddress.TryParse(settings.SenderAddress, out _),
+                string.IsNullOrEmpty(settings.Username) == string.IsNullOrEmpty(settings.Password));
             return EmailSendResult.NotConfigured;
         }
 
         if (!MailboxAddress.TryParse(email.Recipient, out var recipient))
         {
+            logger.LogWarning("SMTP email was not sent: Stage=MessageValidation; Reason=InvalidRecipient.");
             return EmailSendResult.Unavailable;
         }
 
@@ -44,6 +50,7 @@ public sealed class SmtpEmailSender(
         var security = settings.Security == "StartTls"
             ? SecureSocketOptions.StartTls
             : SecureSocketOptions.SslOnConnect;
+        var stage = "MessagePreparation";
 
         try
         {
@@ -64,6 +71,7 @@ public sealed class SmtpEmailSender(
                 ? diagnostics = new DevelopmentSmtpClient(logger)
                 : new SmtpClient();
             client.Timeout = settings.TimeoutSeconds * 1000;
+            stage = "Connection";
             await client.ConnectAsync(
                 settings.Host,
                 settings.Port,
@@ -71,9 +79,11 @@ public sealed class SmtpEmailSender(
                 timeout.Token);
             if (!string.IsNullOrEmpty(settings.Username))
             {
+                stage = "Authentication";
                 await client.AuthenticateAsync(settings.Username, settings.Password, timeout.Token);
             }
 
+            stage = "Sending";
             await client.SendAsync(new SmtpSendRequest(message), timeout.Token);
             try
             {
@@ -91,7 +101,7 @@ public sealed class SmtpEmailSender(
         catch (Exception exception) when (exception is not OperationCanceledException
             || !cancellationToken.IsCancellationRequested)
         {
-            logger.LogWarning("Outbound email delivery was unavailable ({FailureType}).", exception.GetType().Name);
+            LogDeliveryFailure(exception, stage, timeout.IsCancellationRequested);
 
             if (exception is SslHandshakeException handshake)
             {
@@ -100,5 +110,21 @@ public sealed class SmtpEmailSender(
 
             return EmailSendResult.Unavailable;
         }
+    }
+
+    /// <summary>
+    /// Reports the failed delivery stage and structured error metadata without provider text or attached exceptions.
+    /// </summary>
+    /// <param name="exception">The failure whose message and SMTP response must remain private.</param>
+    /// <param name="stage">The delivery operation active when the failure occurred.</param>
+    /// <param name="timeoutElapsed">Whether the bounded delivery deadline was cancelled.</param>
+    private void LogDeliveryFailure(Exception exception, string stage, bool timeoutElapsed)
+    {
+        var command = exception as SmtpCommandException ?? exception.InnerException as SmtpCommandException;
+        logger.LogWarning(
+            "SMTP email delivery failed: Stage={Stage}; FailureType={FailureType}; InnerFailureType={InnerFailureType}; HResult=0x{HResult:X8}; TimeoutElapsed={TimeoutElapsed}; SmtpStatusCode={SmtpStatusCode}; SmtpErrorCode={SmtpErrorCode}.",
+            exception is SslHandshakeException ? "TlsHandshake" : stage,
+            exception.GetType().FullName, exception.InnerException?.GetType().FullName, exception.HResult,
+            timeoutElapsed, command is null ? null : (int?)command.StatusCode, command?.ErrorCode);
     }
 }

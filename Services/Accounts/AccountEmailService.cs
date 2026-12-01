@@ -15,7 +15,8 @@ public sealed class AccountEmailService(
     IOutboundEmailSender sender,
     PublicAppLinks links,
     IMemoryCache cache,
-    TimeProvider clock)
+    TimeProvider clock,
+    ILogger<AccountEmailService> logger)
 {
     private static readonly object resendGate = new();
 
@@ -69,6 +70,7 @@ public sealed class AccountEmailService(
             });
         if (url is null)
         {
+            logger.LogWarning("Account email was not sent: Stage=Configuration; InvalidSetting=Email:PublicOrigin.");
             return EmailSendResult.NotConfigured;
         }
 
@@ -110,6 +112,7 @@ public sealed class AccountEmailService(
             });
         if (url is null)
         {
+            logger.LogWarning("Account email was not sent: Stage=Configuration; InvalidSetting=Email:PublicOrigin.");
             return EmailSendResult.NotConfigured;
         }
 
