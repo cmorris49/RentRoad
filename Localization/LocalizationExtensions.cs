@@ -9,8 +9,7 @@ namespace RentRoad.Localization;
 public static class LocalizationExtensions
 {
     /// <summary>
-    /// Registers English resources, localized validation and request-culture options without storing
-    /// language preferences.
+    /// Registers English and French resources, localized validation and cookie-preferred request cultures.
     /// </summary>
     /// <param name="mvc">The MVC builder whose services and localization options are configured.</param>
     /// <returns>The MVC builder with the localization registrations added.</returns>
@@ -18,10 +17,18 @@ public static class LocalizationExtensions
     {
         mvc.Services.AddScoped<Microsoft.AspNetCore.Identity.IdentityErrorDescriber, LocalizedIdentityErrorDescriber>();
         mvc.Services.AddLocalization(options => options.ResourcesPath = "Resources");
-        mvc.Services.Configure<RequestLocalizationOptions>(options => options
-            .SetDefaultCulture("en")
-            .AddSupportedCultures("en")
-            .AddSupportedUICultures("en"));
+        mvc.Services.Configure<RequestLocalizationOptions>(options =>
+        {
+            options.SetDefaultCulture("en")
+                .AddSupportedCultures("en", "fr")
+                .AddSupportedUICultures("en", "fr");
+            options.RequestCultureProviders =
+            [
+                new CookieRequestCultureProvider(),
+                new QueryStringRequestCultureProvider(),
+                new AcceptLanguageHeaderRequestCultureProvider()
+            ];
+        });
 
         mvc.AddViewLocalization();
         mvc.AddDataAnnotationsLocalization(options => options.DataAnnotationLocalizerProvider =

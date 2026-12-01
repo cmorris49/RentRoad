@@ -102,7 +102,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
 
             var existing = await GetSummaryAsync(listingId, cancellationToken);
 
-            if (existing.State != ReviewSummaryState.NotGenerated)
+            if (!existing.CanGenerate)
             {
                 return existing;
             }
@@ -127,7 +127,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
                 var result = Describe(current, cache);
                 var now = clock.GetUtcNow().UtcDateTime;
 
-                if (result.State != ReviewSummaryState.NotGenerated)
+                if (!result.CanGenerate)
                 {
                     return new GenerationClaim(null, result);
                 }
@@ -142,27 +142,13 @@ public sealed class ReviewSummaryService : IReviewSummaryService
                     return new GenerationClaim(null, result with { State = ReviewSummaryState.Busy });
                 }
 
-                if ((options.CooldownSeconds > 0 && cache?.NextAttemptAtUtc > now)
-                    || (cache?.AttemptWindowStartedAtUtc > now.AddDays(-1)
-                        && cache.AttemptsInWindow >= options.MaxGenerationsPerDay))
-                {
-                    return new GenerationClaim(null, result with { State = ReviewSummaryState.RateLimited });
-                }
-
                 if (cache is null)
                 {
                     cache = new ListingReviewSummary { ListingId = listingId };
                     database.ListingReviewSummaries.Add(cache);
                 }
 
-                if (cache.AttemptWindowStartedAtUtc is null || cache.AttemptWindowStartedAtUtc <= now.AddDays(-1))
-                {
-                    cache.AttemptWindowStartedAtUtc = now;
-                    cache.AttemptsInWindow = 0;
-                }
-
-                cache.AttemptsInWindow++;
-                cache.NextAttemptAtUtc = options.CooldownSeconds == 0 ? null : now.AddSeconds(options.CooldownSeconds);
+                cache.NextAttemptAtUtc = null;
                 cache.GenerationId = generationId;
                 cache.GenerationExpiresAtUtc = now.AddSeconds(options.TimeoutSeconds + 60);
                 await database.SaveChangesAsync(cancellationToken);
@@ -186,7 +172,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
             {
                 var state = generated.State == ReviewSummaryState.Current ? ReviewSummaryState.InvalidResponse : generated.State;
                 logger.LogWarning("Review summary generation ended with {State}.", state);
-                return claim.Result with { State = state, CanGenerate = false };
+                return claim.Result with { State = state };
             }
 
             return await LockedAsync(listingId, async database =>
@@ -208,7 +194,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
                 if (cache?.GenerationId != generationId || cache.GenerationExpiresAtUtc <= clock.GetUtcNow().UtcDateTime
                     || current.Fingerprint != claim.Snapshot.Fingerprint || current.OwnerId != userId)
                 {
-                    return Describe(current, null) with { State = ReviewSummaryState.ReviewsChanged, CanGenerate = false };
+                    return Describe(current, null) with { State = ReviewSummaryState.ReviewsChanged };
                 }
 
                 cache.SummaryText = text;
@@ -312,7 +298,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
             State = state,
             Model = current ? cache!.Model : null,
             SummarizedReviewCount = current ? cache!.SummarizedReviewCount : 0,
-            CanGenerate = !current && enough && options.IsConfigured
+            CanGenerate = enough && options.IsConfigured
         };
     }
 
@@ -340,7 +326,7 @@ public sealed class ReviewSummaryService : IReviewSummaryService
     }, cancellationToken);
 
     /// <summary>
-    /// Releases only this request's claim, retaining the charged-attempt budget even on cancellation.
+    /// Releases only this request's claim so another explicit request can proceed after failure or cancellation.
     /// </summary>
     /// <param name="listingId">The claimed listing identifier.</param>
     /// <param name="generationId">The unique claim owner.</param>

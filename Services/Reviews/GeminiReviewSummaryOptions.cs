@@ -1,7 +1,7 @@
 namespace RentRoad.Services.Reviews;
 
 /// <summary>
-/// Configures explicitly selected Gemini models and bounded summary generation costs.
+/// Configures explicitly selected Gemini models, bounded input and output, timeouts and concurrency.
 /// </summary>
 public sealed class GeminiReviewSummaryOptions
 {
@@ -14,8 +14,6 @@ public sealed class GeminiReviewSummaryOptions
     public int MaxInputCharacters { get; set; } = 12000;
     public int MaxSummaryCharacters { get; set; } = 900;
     public int MaxOutputTokens { get; set; } = 1024;
-    public int CooldownSeconds { get; set; } = 300;
-    public int MaxGenerationsPerDay { get; set; } = 3;
     public int MaxConcurrentGenerations { get; set; } = 2;
 
     public bool IsConfigured => !string.IsNullOrWhiteSpace(ApiKey) && ApiKey.Length <= 512
@@ -29,7 +27,5 @@ public sealed class GeminiReviewSummaryOptions
         && MaxInputCharacters is >= 100 and <= 30000
         && MaxSummaryCharacters is >= 100 and <= 1000
         && MaxOutputTokens is >= 128 and <= 4096
-        && (CooldownSeconds == 0 || CooldownSeconds is >= 60 and <= 86400)
-        && MaxGenerationsPerDay is >= 1 and <= 30
         && MaxConcurrentGenerations is >= 1 and <= 4;
 }

@@ -87,14 +87,14 @@
                                 <div><dt>@Text["RentalRequest.Duration"]</dt><dd>@rental.DurationText</dd></div>
                                 <div><dt>@Text["RentalManagement.DailyPrice"]</dt><dd>@rental.DailyPrice.FormattedAmount</dd></div>
                                 <div><dt>@Text["RentalManagement.TotalPrice"]</dt><dd class="rental-record-total">@rental.TotalPrice.FormattedAmount</dd></div>
-                                <div><dt>@Text["RentalManagement.RequestedAt"]</dt><dd><time datetime="@rental.CreatedAtUtc.ToString("O", CultureInfo.InvariantCulture)">@rental.CreatedAtUtc.ToString("MMM d, yyyy · HH:mm", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
+                                <div><dt>@Text["RentalManagement.RequestedAt"]</dt><dd><time datetime="@rental.CreatedAtUtc.ToString("O", CultureInfo.InvariantCulture)">@rental.CreatedAtUtc.ToString("g", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
                                 @if (rental.DecisionAtUtc is { } decision)
                                 {
-                                    <div><dt>@Text["RentalManagement.DecidedAt"]</dt><dd><time datetime="@decision.ToString("O", CultureInfo.InvariantCulture)">@decision.ToString("MMM d, yyyy · HH:mm", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
+                                    <div><dt>@Text["RentalManagement.DecidedAt"]</dt><dd><time datetime="@decision.ToString("O", CultureInfo.InvariantCulture)">@decision.ToString("g", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
                                 }
                                 @if (rental.CompletedAtUtc is { } completed)
                                 {
-                                    <div><dt>@Text["RentalManagement.CompletedAt"]</dt><dd><time datetime="@completed.ToString("O", CultureInfo.InvariantCulture)">@completed.ToString("MMM d, yyyy · HH:mm", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
+                                    <div><dt>@Text["RentalManagement.CompletedAt"]</dt><dd><time datetime="@completed.ToString("O", CultureInfo.InvariantCulture)">@completed.ToString("g", CultureInfo.CurrentCulture) @Text["Messages.Utc"]</time></dd></div>
                                 }
                             </dl>
                             <div class="rental-record-actions">

@@ -86,8 +86,9 @@
                     ? text("Availability.LastDayBeforeFirst")
                     : "");
             const availability = window.RentRoadRentalDates?.validate(form);
-            page.querySelector("[data-estimate-first]").textContent = firstDay === null ? "—" : first.value;
-            page.querySelector("[data-estimate-last]").textContent = lastDay === null ? "—" : last.value;
+            const dateFormat = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "medium", timeZone: "UTC" });
+            page.querySelector("[data-estimate-first]").textContent = firstDay === null ? "—" : dateFormat.format(new Date(firstDay * 86400000));
+            page.querySelector("[data-estimate-last]").textContent = lastDay === null ? "—" : dateFormat.format(new Date(lastDay * 86400000));
             daysOutput.textContent = "—";
             totalOutput.textContent = "—";
 

@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
 using RentRoad.Services.Reviews;
 using RentRoad.ViewModels.Reviews;
 
@@ -151,7 +150,6 @@ public sealed class ReviewsController : Controller
     [Authorize]
     [HttpPost("summary/{listingId:int}/generate")]
     [ValidateAntiForgeryToken]
-    [EnableRateLimiting(ReviewSummaryServiceCollectionExtensions.GENERATION_POLICY)]
     public async Task<IActionResult> GenerateSummaryAsync(int listingId, CancellationToken cancellationToken = default)
     {
         var result = await reviewSummaryService.GenerateAsync(listingId, User, cancellationToken);

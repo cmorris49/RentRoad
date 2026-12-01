@@ -104,8 +104,8 @@
                 <p class="text-muted">@(string.IsNullOrWhiteSpace(listing.PickupArea) ? Text["Listing.NoPickupArea"].Value : listing.PickupArea)</p>
                 <dl class="rental-estimate-values">
                     <div><dt>@Text["Browse.DailyPrice"]</dt><dd>@listing.DailyPrice.FormattedAmount</dd></div>
-                    <div><dt>@Text["Availability.FirstDay"]</dt><dd data-estimate-first>@(Model.FirstDay?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "—")</dd></div>
-                    <div><dt>@Text["Availability.LastDay"]</dt><dd data-estimate-last>@(Model.LastDay?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "—")</dd></div>
+                    <div><dt>@Text["Availability.FirstDay"]</dt><dd data-estimate-first>@(Model.FirstDay.HasValue ? Text["Availability.SingleDate", Model.FirstDay.Value].Value : "—")</dd></div>
+                    <div><dt>@Text["Availability.LastDay"]</dt><dd data-estimate-last>@(Model.LastDay.HasValue ? Text["Availability.SingleDate", Model.LastDay.Value].Value : "—")</dd></div>
                     <div><dt>@Text["RentalRequest.Duration"]</dt><dd data-estimate-days>@(Model.DurationText ?? "—")</dd></div>
                     <div class="rental-estimate-total"><dt>@Text["RentalRequest.EstimatedTotal"]</dt><dd data-estimate-total>@(Model.EstimatedTotal?.FormattedAmount ?? "—")</dd></div>
                 </dl>

@@ -67,6 +67,7 @@ public class RegisterModel : PageModel
 
         [DataType(DataType.Password)]
         [Display(Name = nameof(SharedResource.RegisterConfirmPassword), ResourceType = typeof(SharedResource))]
+        [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
         [Compare(nameof(Password), ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.PasswordsDiffer))]
         public string ConfirmPassword { get; set; } = string.Empty;
     }

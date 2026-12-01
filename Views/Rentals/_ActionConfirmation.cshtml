@@ -1,7 +1,7 @@
 @using RentRoad.ViewModels.Rentals
 @model RentalManagementActionViewModel
 <details class="rental-action-confirmation">
-    <summary class="btn btn-outline-primary" aria-label="@Text["RentalManagement.ActionLabel", Text[$"RentalManagement.{Model.Action}"].Value, Model.RentalRequestId]">@Text[$"RentalManagement.{Model.Action}"]</summary>
+    <summary class="btn btn-outline-primary" aria-label="@Text["RentalManagement.ActionLabel", Text[$"RentalManagementUi.Review{Model.Action}"].Value, Model.RentalRequestId]">@Text[$"RentalManagementUi.Review{Model.Action}"]</summary>
     <div class="rental-action-review">
         <p>@Text[$"RentalManagementUi.{Model.Action}Confirmation"]</p>
         <form asp-controller="Rentals" asp-action="@Model.Action" asp-route-id="@Model.RentalRequestId" asp-route-pageNumber="@Model.PageNumber" asp-route-pageSize="@Model.PageSize" asp-route-focus="@(Model.FocusRental ? "true" : null)" method="post">

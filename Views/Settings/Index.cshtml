@@ -9,7 +9,7 @@
     <p class="text-muted">@Text["Settings.LanguageIntroduction"]</p>
     <dl class="settings-language">
         <dt>@Text["Settings.CurrentLanguage"]</dt>
-        <dd>@Text["Settings.English"]</dd>
+        <dd>@System.Globalization.CultureInfo.CurrentUICulture.NativeName</dd>
     </dl>
     <p class="form-text">@Text["Settings.MoreLanguages"]</p>
 }

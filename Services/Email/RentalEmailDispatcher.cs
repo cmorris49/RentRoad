@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Options;
 using RentRoad.Data;
 using RentRoad.Models;
@@ -16,7 +17,8 @@ public sealed class RentalEmailDispatcher(
     PublicAppLinks links,
     IOptions<OutboundEmailOptions> options,
     TimeProvider clock,
-    ILogger<RentalEmailDispatcher> logger)
+    ILogger<RentalEmailDispatcher> logger,
+    LinkGenerator routes)
 {
     public const int MAX_ATTEMPTS = 5;
 
@@ -99,6 +101,12 @@ public sealed class RentalEmailDispatcher(
             && !string.IsNullOrEmpty(intent.Recipient.Email);
         var state = RentalEmailState.Suppressed;
         var delivered = false;
+        if (!valid)
+        {
+            logger.LogWarning("Rental email {MessageId} was suppressed: Reason={Reason}.", id.Value,
+                !intent.Recipient.EmailConfirmed ? "RecipientEmailUnconfirmed"
+                : string.IsNullOrEmpty(intent.Recipient.Email) ? "RecipientEmailMissing" : "InvalidEventRelationships");
+        }
         if (valid)
         {
             try
@@ -114,7 +122,9 @@ public sealed class RentalEmailDispatcher(
                     : RentalStatus.Approved,
                     submitted,
                     message.RentalEventType);
-                var link = links.Build(RentalEventText.ActionPath(request.RentalRequestId, submitted));
+                var path = routes.GetPathByAction("Transactions", "Rentals",
+                    new { tab = submitted ? "incoming" : "renting", requestId = request.RentalRequestId });
+                var link = path is null ? null : links.Build(path + "#rental-" + request.RentalRequestId);
                 var result = link is null
                     ? EmailSendResult.NotConfigured
                     : await sender.SendAsync(
@@ -127,11 +137,21 @@ public sealed class RentalEmailDispatcher(
                         Text = SharedResource.Get("Common.BrandName") + "\n\n" + RentalEventText.Summary(eventData) + "\n" + SharedResource.Get(
                             "Availability.DateRange",
                             request.StartDate,
-                            request.EndDate.AddDays(-1)) + "\n\n" + SharedResource.Get("Email.ViewRental") + "\n" + link,
+                            request.EndDate.AddDays(-1)) + "\n\n" + SharedResource.Get("Email.RecipientSignInHint")
+                            + "\n" + SharedResource.Get("Email.ViewRental") + "\n" + link,
                         MessageId = $"rentroad-rental-{message.MessageId}@{links.Origin()!.DnsSafeHost}"
                     },
                     cancellationToken);
                 delivered = result == EmailSendResult.Delivered;
+                if (delivered)
+                {
+                    logger.LogInformation("Rental email {MessageId} was accepted by SMTP; recipient mailbox delivery is not verified.", id.Value);
+                }
+                else
+                {
+                    logger.LogWarning("Rental email {MessageId} was not accepted by SMTP: Result={Result}; LinkConfigured={LinkConfigured}.",
+                        id.Value, result, link is not null);
+                }
                 state = delivered
                     ? RentalEmailState.Sent
                     : intent.Attempts >= MAX_ATTEMPTS

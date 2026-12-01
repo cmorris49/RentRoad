@@ -21,13 +21,13 @@
         else if (Model.IsOwnedByViewer && summary is not null)
         {
             <p>@Text[$"AiReviewSummary.{summary.State}"]</p>
-            @if (summary.CanGenerate)
-            {
-                <form asp-controller="Reviews" asp-action="GenerateSummary" asp-route-listingId="@Model.ListingId" method="post">
-                    <p class="ai-review-summary-meta" id="ai-review-disclosure">@Text["AiReviewSummary.OwnerDisclosure"]</p>
-                    <button class="btn btn-outline-primary btn-sm" type="submit" aria-describedby="ai-review-disclosure">@Text["AiReviewSummary.Generate"]</button>
-                </form>
-            }
+        }
+        @if (Model.IsOwnedByViewer && summary?.CanGenerate == true)
+        {
+            <form asp-controller="Reviews" asp-action="GenerateSummary" asp-route-listingId="@Model.ListingId" method="post">
+                <p class="ai-review-summary-meta" id="ai-review-disclosure">@Text["AiReviewSummary.OwnerDisclosure"]</p>
+                <button class="btn btn-outline-primary btn-sm" type="submit" aria-describedby="ai-review-disclosure">@Text[summary.IsAiGenerated ? "AiReviewSummary.Regenerate" : "AiReviewSummary.Generate"]</button>
+            </form>
         }
     </section>
 }

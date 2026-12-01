@@ -1,0 +1,1015 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Application.PageTitle" xml:space="preserve"><value>{0} · RentRoad</value></data>
+  <data name="Browse.AllCategories" xml:space="preserve"><value>Toutes les catégories</value></data>
+  <data name="Browse.AnyCondition" xml:space="preserve"><value>Tous les états</value></data>
+  <data name="Browse.AnyPrice" xml:space="preserve"><value>Tous</value></data>
+  <data name="Browse.ApplyFilters" xml:space="preserve"><value>Appliquer les filtres</value></data>
+  <data name="Browse.Category" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="Browse.Condition" xml:space="preserve"><value>État de l’article</value></data>
+  <data name="Browse.DailyPrice" xml:space="preserve"><value>Prix par jour (CAD)</value></data>
+  <data name="Browse.Explore" xml:space="preserve"><value>Explorer les annonces</value></data>
+  <data name="Browse.Eyebrow" xml:space="preserve"><value>Le marché RentRoad</value></data>
+  <data name="Browse.FiltersHeading" xml:space="preserve"><value>Affiner votre recherche</value></data>
+  <data name="Browse.FirstPage" xml:space="preserve"><value>Revenir à la première page</value></data>
+  <data name="Browse.Heading" xml:space="preserve"><value>Trouvez votre prochaine location.</value></data>
+  <data name="Browse.Introduction" xml:space="preserve"><value>Tout pour vos projets, sans devoir acheter.</value></data>
+  <data name="Browse.InvalidHeading" xml:space="preserve"><value>Ces filtres de recherche ne sont pas valides.</value></data>
+  <data name="Browse.InvalidHint" xml:space="preserve"><value>Vérifiez les valeurs ci-dessous et réappliquez vos filtres, ou &lt;a href="{0}"&gt;réinitialisez la recherche&lt;/a&gt;.</value></data>
+  <data name="Browse.Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Browse.Minimum" xml:space="preserve"><value>Minimum</value></data>
+  <data name="Browse.NextPage" xml:space="preserve"><value>Page suivante</value></data>
+  <data name="Browse.NoResults" xml:space="preserve"><value>Aucune location à afficher pour le moment.</value></data>
+  <data name="Browse.NoResultsHelp" xml:space="preserve"><value>Essayez un autre mot-clé, une catégorie ou une fourchette de prix. De nouvelles annonces apparaîtront au fil des publications.</value></data>
+  <data name="Browse.PageEmptyEyebrow" xml:space="preserve"><value>Reprenons votre recherche</value></data>
+  <data name="Browse.PageEmptyHeading" xml:space="preserve"><value>Cette page ne contient aucune location.</value></data>
+  <data name="Browse.PageEmptyIntroduction" xml:space="preserve"><value>Votre recherche a des résultats, mais cette page dépasse leur nombre.</value></data>
+  <data name="Browse.PageLabel" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Browse.PageOf" xml:space="preserve"><value>Page {0:N0} sur {1:N0}</value></data>
+  <data name="Browse.PageSize" xml:space="preserve"><value>Résultats par page</value></data>
+  <data name="Browse.PageTitle" xml:space="preserve"><value>Parcourir les locations</value></data>
+  <data name="Browse.PaginationLabel" xml:space="preserve"><value>Pages de résultats des annonces</value></data>
+  <data name="Browse.PickupArea" xml:space="preserve"><value>Lieu de ramassage</value></data>
+  <data name="Browse.PickupPlaceholder" xml:space="preserve"><value>p. ex. Kitsilano, Vancouver</value></data>
+  <data name="Browse.PreviousPage" xml:space="preserve"><value>Page précédente</value></data>
+  <data name="Browse.PriceHelp" xml:space="preserve"><value>Par jour, avec au plus deux décimales.</value></data>
+  <data name="Browse.Refine" xml:space="preserve"><value>Affiner la recherche</value></data>
+  <data name="Browse.ResetFilters" xml:space="preserve"><value>Réinitialiser les filtres</value></data>
+  <data name="Browse.ResultCountMany" xml:space="preserve"><value>{0:N0} locations trouvées · Prix par jour en CAD</value></data>
+  <data name="Browse.ResultCountOne" xml:space="preserve"><value>{0:N0} location trouvée · Prix par jour en CAD</value></data>
+  <data name="Browse.ResultsFor" xml:space="preserve"><value>Résultats pour « {0} »</value></data>
+  <data name="Browse.SearchLabel" xml:space="preserve"><value>Rechercher des annonces de location</value></data>
+  <data name="Browse.SearchPlaceholder" xml:space="preserve"><value>Que recherchez-vous ?</value></data>
+  <data name="Browse.SearchPrompt" xml:space="preserve"><value>Rechercher des locations</value></data>
+  <data name="Browse.SortBy" xml:space="preserve"><value>Trier par</value></data>
+  <data name="Browse.SortNewest" xml:space="preserve"><value>Les plus récentes</value></data>
+  <data name="Browse.SortPriceAscending" xml:space="preserve"><value>Prix croissant</value></data>
+  <data name="Browse.SortPriceDescending" xml:space="preserve"><value>Prix décroissant</value></data>
+  <data name="Category.Cameras" xml:space="preserve"><value>Appareils photo</value></data>
+  <data name="Category.CampingGear" xml:space="preserve"><value>Matériel de camping</value></data>
+  <data name="Category.Electronics" xml:space="preserve"><value>Électronique</value></data>
+  <data name="Category.Other" xml:space="preserve"><value>Autres</value></data>
+  <data name="Category.SportsEquipment" xml:space="preserve"><value>Équipement sportif</value></data>
+  <data name="Category.Tools" xml:space="preserve"><value>Outils</value></data>
+  <data name="Category.Unspecified" xml:space="preserve"><value>Sans catégorie</value></data>
+  <data name="Common.BrandName" xml:space="preserve"><value>RentRoad</value></data>
+  <data name="Common.ComingSoon" xml:space="preserve"><value>Bientôt disponible</value></data>
+  <data name="Common.Reset" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Common.Update" xml:space="preserve"><value>Mettre à jour</value></data>
+  <data name="Condition.Fair" xml:space="preserve"><value>Acceptable</value></data>
+  <data name="Condition.Good" xml:space="preserve"><value>Bon</value></data>
+  <data name="Condition.LikeNew" xml:space="preserve"><value>Comme neuf</value></data>
+  <data name="Condition.New" xml:space="preserve"><value>Neuf</value></data>
+  <data name="Condition.Unspecified" xml:space="preserve"><value>État non précisé</value></data>
+  <data name="Currency.CadAmount" xml:space="preserve"><value>{0:N2} $ CA</value></data>
+  <data name="Footer.Location" xml:space="preserve"><value>Vancouver, C.-B. · Prix en CAD</value></data>
+  <data name="Footer.Tagline" xml:space="preserve"><value>Plus de possibilités. Moins d’objets à posséder.</value></data>
+  <data name="Gallery.Choose" xml:space="preserve"><value>Choisir une photo</value></data>
+  <data name="Gallery.Close" xml:space="preserve"><value>Fermer ✕</value></data>
+  <data name="Gallery.CloseLabel" xml:space="preserve"><value>Fermer la visionneuse de photos</value></data>
+  <data name="Gallery.Empty" xml:space="preserve"><value>Aucune photo disponible</value></data>
+  <data name="Gallery.Next" xml:space="preserve"><value>Photo suivante</value></data>
+  <data name="Gallery.OpenPhoto" xml:space="preserve"><value>Ouvrir la photo {0} en grand format</value></data>
+  <data name="Gallery.Photo" xml:space="preserve"><value>Photo de l’annonce</value></data>
+  <data name="Gallery.PhotoAlt" xml:space="preserve"><value>{0}, photo {1}</value></data>
+  <data name="Gallery.PhotoOf" xml:space="preserve"><value>Photo {0} sur {1}</value></data>
+  <data name="Gallery.PhotosLabel" xml:space="preserve"><value>{0} photos</value></data>
+  <data name="Gallery.Position" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Gallery.Previous" xml:space="preserve"><value>Photo précédente</value></data>
+  <data name="Gallery.Primary" xml:space="preserve"><value>Photo principale</value></data>
+  <data name="Gallery.Show" xml:space="preserve"><value>Afficher la photo {0} sur {1}</value></data>
+  <data name="Gallery.Unavailable" xml:space="preserve"><value>Photo indisponible</value></data>
+  <data name="Gallery.Viewer" xml:space="preserve"><value>Visionneuse des photos de l’annonce</value></data>
+  <data name="Home.ArtCaption" xml:space="preserve"><value>Des objets utiles. Partagés près de chez vous.</value></data>
+  <data name="Home.ArtLabel" xml:space="preserve"><value>Faites place à vos projets.</value></data>
+  <data name="Home.BigPlans" xml:space="preserve"><value>De grands projets.</value></data>
+  <data name="Home.BrowseRentals" xml:space="preserve"><value>Parcourir toutes les locations</value></data>
+  <data name="Home.CategoriesEyebrow" xml:space="preserve"><value>Découvrez de nouvelles possibilités</value></data>
+  <data name="Home.CategoriesHeading" xml:space="preserve"><value>Quels sont vos projets ?</value></data>
+  <data name="Home.CategoriesLabel" xml:space="preserve"><value>Parcourir les locations par catégorie</value></data>
+  <data name="Home.Eyebrow" xml:space="preserve"><value>Un peu plus près. Beaucoup plus de possibilités.</value></data>
+  <data name="Home.FindRentals" xml:space="preserve"><value>Trouver une location</value></data>
+  <data name="Home.Introduction" xml:space="preserve"><value>Pour vos projets, vos fins de semaine et le quotidien. Louez des outils, de l’équipement et des articles utiles auprès de vos voisins.</value></data>
+  <data name="Home.LessToOwn" xml:space="preserve"><value>Moins d’objets à posséder.</value></data>
+  <data name="Home.Location" xml:space="preserve"><value>D’abord à Vancouver, Colombie-Britannique · Prix en CAD</value></data>
+  <data name="Home.PageTitle" xml:space="preserve"><value>Louez plus. Possédez moins.</value></data>
+  <data name="Home.PopularListings" xml:space="preserve"><value>Annonces populaires</value></data>
+  <data name="Home.SearchLabel" xml:space="preserve"><value>Trouver une location</value></data>
+  <data name="Home.SearchPlaceholder" xml:space="preserve"><value>Essayez appareil photo, perceuse ou matériel de camping</value></data>
+  <data name="Home.SearchPrompt" xml:space="preserve"><value>Que souhaitez-vous louer ?</value></data>
+  <data name="Home.SharingEyebrow" xml:space="preserve"><value>Le partage donne une seconde vie aux objets</value></data>
+  <data name="Home.SharingHeading" xml:space="preserve"><value>Votre quartier a beaucoup à offrir.</value></data>
+  <data name="Home.SharingIntroduction" xml:space="preserve"><value>Trouvez un objet utile pour un moment, ou partagez ceux que vous possédez déjà. RentRoad réunit locataires et propriétaires, une annonce à la fois.</value></data>
+  <data name="Listing.BrowseAll" xml:space="preserve"><value>Parcourir toutes les annonces</value></data>
+  <data name="Listing.NextInSection" xml:space="preserve"><value>Annonces suivantes dans {0}</value></data>
+  <data name="Listing.NoPickupArea" xml:space="preserve"><value>Lieu de ramassage non précisé</value></data>
+  <data name="Listing.NonePublished" xml:space="preserve"><value>Aucune annonce publiée pour le moment. Revenez bientôt découvrir les locations près de chez vous.</value></data>
+  <data name="Listing.PerDay" xml:space="preserve"><value>/ jour</value></data>
+  <data name="Listing.PreviousInSection" xml:space="preserve"><value>Annonces précédentes dans {0}</value></data>
+  <data name="Listing.ScrollInstructions" xml:space="preserve"><value>Faites défiler pour explorer. Lorsque la rangée est sélectionnée, utilisez les flèches gauche et droite, ou Début et Fin pour atteindre ses extrémités. Les commandes des photos ne changent que les photos.</value></data>
+  <data name="Listing.SimilarListings" xml:space="preserve"><value>Annonces similaires</value></data>
+  <data name="ListingDetails.Reviews" xml:space="preserve"><value>Avis</value></data>
+  <data name="ListingDetails.ReviewSummary" xml:space="preserve"><value>{0:0.#} sur 5 selon {1} avis</value></data>
+  <data name="ListingDetails.NoReviews" xml:space="preserve"><value>Aucun avis pour le moment.</value></data>
+  <data name="ListingDetails.Reviewer" xml:space="preserve"><value>Avis de {0}</value></data>
+  <data name="ListingDetails.Rating" xml:space="preserve"><value>{0} sur 5</value></data>
+  <data name="Review.RatingLabel" xml:space="preserve"><value>Note</value></data>
+  <data name="Review.RatingPlaceholder" xml:space="preserve"><value>Choisir une note</value></data>
+  <data name="Review.RatingOption" xml:space="preserve"><value>{0} sur 5</value></data>
+  <data name="Review.CommentLabel" xml:space="preserve"><value>Commentaire (facultatif)</value></data>
+  <data name="Review.Submit" xml:space="preserve"><value>Envoyer l’avis</value></data>
+  <data name="Review.Submitted" xml:space="preserve"><value>Vous avez envoyé un avis de {0} étoiles.</value></data>
+  <data name="Review.SubmissionSucceeded" xml:space="preserve"><value>Votre avis a été envoyé.</value></data>
+  <data name="Review.UpdateSucceeded" xml:space="preserve"><value>Votre avis a été mis à jour.</value></data>
+  <data name="Review.DeleteSucceeded" xml:space="preserve"><value>Votre avis a été supprimé.</value></data>
+  <data name="Review.Edit" xml:space="preserve"><value>Modifier l’avis</value></data>
+  <data name="Review.Delete" xml:space="preserve"><value>Supprimer l’avis</value></data>
+  <data name="Listing.Untitled" xml:space="preserve"><value>Annonce de location</value></data>
+  <data name="Navigation.Account" xml:space="preserve"><value>Compte</value></data>
+  <data name="Navigation.BackToMyListings" xml:space="preserve"><value>Retour à mes annonces</value></data>
+  <data name="Navigation.BrandHome" xml:space="preserve"><value>Accueil RentRoad</value></data>
+  <data name="Navigation.BrowseListings" xml:space="preserve"><value>Parcourir les annonces</value></data>
+  <data name="Navigation.CreateListing" xml:space="preserve"><value>Créer une annonce</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>Accueil</value></data>
+  <data name="Navigation.LogIn" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Navigation.LogOut" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>Navigation principale</value></data>
+  <data name="Navigation.ManageAccount" xml:space="preserve"><value>Gérer le compte</value></data>
+  <data name="Navigation.MyListings" xml:space="preserve"><value>Mes annonces</value></data>
+  <data name="Navigation.Privacy" xml:space="preserve"><value>Confidentialité</value></data>
+  <data name="Navigation.Register" xml:space="preserve"><value>S’inscrire</value></data>
+  <data name="Navigation.Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Navigation.SkipToContent" xml:space="preserve"><value>Aller au contenu principal</value></data>
+  <data name="Navigation.Toggle" xml:space="preserve"><value>Afficher ou masquer la navigation</value></data>
+  <data name="Settings.Introduction" xml:space="preserve"><value>Les paramètres du compte seront disponibles dans une prochaine mise à jour.</value></data>
+  <data name="Settings.YourAccount" xml:space="preserve"><value>Votre compte</value></data>
+  <data name="Theme.DarkMode" xml:space="preserve"><value>Mode sombre</value></data>
+  <data name="Theme.Toggle" xml:space="preserve"><value>Activer ou désactiver le mode sombre</value></data>
+  <data name="Validation.FractionalCents" xml:space="preserve"><value>Saisissez un prix avec au plus deux décimales.</value></data>
+  <data name="Validation.InvalidCategory" xml:space="preserve"><value>Sélectionnez une catégorie valide.</value></data>
+  <data name="Validation.InvalidCondition" xml:space="preserve"><value>Sélectionnez un état valide.</value></data>
+  <data name="Validation.InvalidSort" xml:space="preserve"><value>Sélectionnez un ordre de tri valide.</value></data>
+  <data name="Validation.InvalidValue" xml:space="preserve"><value>La valeur « {0} » n’est pas valide pour {1}.</value></data>
+  <data name="Validation.ListingsUnavailable" xml:space="preserve"><value>Impossible de charger les annonces.</value></data>
+  <data name="Validation.MaximumPrice" xml:space="preserve"><value>Le prix quotidien maximal ne peut pas être négatif.</value></data>
+  <data name="Validation.MinimumPrice" xml:space="preserve"><value>Le prix quotidien minimal ne peut pas être négatif.</value></data>
+  <data name="Validation.NullValue" xml:space="preserve"><value>La valeur « {0} » n’est pas valide.</value></data>
+  <data name="Validation.NumberRequired" xml:space="preserve"><value>Le champ {0} doit être un nombre.</value></data>
+  <data name="Validation.PageNumber" xml:space="preserve"><value>Le numéro de page doit être au moins 1.</value></data>
+  <data name="Validation.PageRange" xml:space="preserve"><value>La page demandée dépasse la plage de pagination prise en charge.</value></data>
+  <data name="Validation.PageSize" xml:space="preserve"><value>Le nombre de résultats par page doit être compris entre 1 et {0}.</value></data>
+  <data name="Validation.PickupLength" xml:space="preserve"><value>Le lieu de ramassage ne peut pas dépasser {0} caractères.</value></data>
+  <data name="Validation.PriceRange" xml:space="preserve"><value>Le prix quotidien maximal doit être supérieur ou égal au minimum.</value></data>
+  <data name="Validation.PriceRangeSupported" xml:space="preserve"><value>Saisissez un prix dans la plage autorisée.</value></data>
+  <data name="Validation.SearchLength" xml:space="preserve"><value>La recherche ne peut pas dépasser {0} caractères.</value></data>
+  <data name="Validation.SearchTerms" xml:space="preserve"><value>La recherche accepte au plus {0} termes distincts.</value></data>
+  <data name="Browse.MinimumDailyPrice" xml:space="preserve"><value>Prix quotidien minimal</value></data>
+  <data name="Browse.MaximumDailyPrice" xml:space="preserve"><value>Prix quotidien maximal</value></data>
+  <data name="ListingDetails.OwnerFallback" xml:space="preserve"><value>Propriétaire de l’annonce</value></data>
+  <data name="ListingDetails.NoDescription" xml:space="preserve"><value>Aucune description fournie.</value></data>
+  <data name="ListingDetails.Condition" xml:space="preserve"><value>État</value></data>
+  <data name="ListingDetails.Owner" xml:space="preserve"><value>Partagé par</value></data>
+  <data name="ListingDetails.CadPriceHelp" xml:space="preserve"><value>Prix quotidien en dollars canadiens.</value></data>
+  <data name="ListingDetails.RequestToRent" xml:space="preserve"><value>Demander une location</value></data>
+  <data name="ListingDetails.RequestComingSoon" xml:space="preserve"><value>Les demandes de location seront disponibles dans une prochaine mise à jour. Vous pouvez consulter les photos et les disponibilités.</value></data>
+  <data name="ListingDetails.LogInToRequest" xml:space="preserve"><value>Connectez-vous pour demander une location</value></data>
+  <data name="ListingDetails.AnonymousRequestHelp" xml:space="preserve"><value>Les demandes de location seront bientôt disponibles. Vous pouvez vous connecter et revenir à cette annonce.</value></data>
+  <data name="ListingDetails.Eyebrow" xml:space="preserve"><value>Voir de plus près</value></data>
+  <data name="ListingDetails.Description" xml:space="preserve"><value>À propos de cet article</value></data>
+  <data name="Availability.PlanAhead" xml:space="preserve"><value>Planifier</value></data>
+  <data name="Availability.Heading" xml:space="preserve"><value>Disponibilités</value></data>
+  <data name="Availability.PublicHelp" xml:space="preserve"><value>Les périodes indiquées s’appliquent, sauf les dates bloquées ci-dessous. Les disponibilités sont revérifiées à l’envoi et à l’approbation de la demande.</value></data>
+  <data name="Availability.DisplayInclusiveHelp" xml:space="preserve"><value>Le premier et le dernier jour affichés sont inclus.</value></data>
+  <data name="Availability.ListedWindows" xml:space="preserve"><value>Périodes de disponibilité</value></data>
+  <data name="Availability.NoListedWindows" xml:space="preserve"><value>Aucune période de disponibilité indiquée.</value></data>
+  <data name="Availability.BlockedUnavailableDates" xml:space="preserve"><value>Dates bloquées ou indisponibles</value></data>
+  <data name="Availability.NoListedBlocks" xml:space="preserve"><value>Aucune date bloquée indiquée.</value></data>
+  <data name="Common.Breadcrumb" xml:space="preserve"><value>Fil d’Ariane</value></data>
+  <data name="ListingImages.Photos" xml:space="preserve"><value>Photos de l’annonce</value></data>
+  <data name="MyListings.Untitled" xml:space="preserve"><value>Annonce sans titre</value></data>
+  <data name="ListingImages.NoPhotoYet" xml:space="preserve"><value>Pas encore de photo</value></data>
+  <data name="MyListings.NoPrice" xml:space="preserve"><value>Prix non défini</value></data>
+  <data name="MyListings.NoPickupArea" xml:space="preserve"><value>Lieu de ramassage non défini</value></data>
+  <data name="MyListings.EditListing" xml:space="preserve"><value>Modifier l’annonce</value></data>
+  <data name="MyListings.ViewArchived" xml:space="preserve"><value>Voir l’annonce archivée</value></data>
+  <data name="ListingImages.Manage" xml:space="preserve"><value>Gérer les images</value></data>
+  <data name="ListingImages.View" xml:space="preserve"><value>Voir les images</value></data>
+  <data name="Availability.Manage" xml:space="preserve"><value>Gérer les disponibilités</value></data>
+  <data name="Availability.View" xml:space="preserve"><value>Voir les disponibilités</value></data>
+  <data name="MyListings.Eyebrow" xml:space="preserve"><value>Votre espace RentRoad</value></data>
+  <data name="MyListings.Introduction" xml:space="preserve"><value>Actualisez vos articles, terminez un brouillon ou consultez l’historique de vos annonces.</value></data>
+  <data name="MyListings.CreateListing" xml:space="preserve"><value>Créer une annonce</value></data>
+  <data name="MyListings.EmptyEyebrow" xml:space="preserve"><value>Commencez avec un objet que vous possédez déjà</value></data>
+  <data name="MyListings.EmptyState" xml:space="preserve"><value>Votre première annonce commence ici.</value></data>
+  <data name="MyListings.EmptyHelp" xml:space="preserve"><value>Un outil utile, un appareil photo ou du matériel pour une escapade. Enregistrez un brouillon et complétez-le plus tard.</value></data>
+  <data name="MyListings.CreateFirst" xml:space="preserve"><value>Créer votre première annonce</value></data>
+  <data name="MyListings.YourListings" xml:space="preserve"><value>Vos annonces</value></data>
+  <data name="MyListings.IncludeDrafts" xml:space="preserve"><value>Les brouillons et articles archivés sont inclus.</value></data>
+  <data name="MyListings.ReviewListing" xml:space="preserve"><value>Vérifier l’annonce</value></data>
+  <data name="MyListings.ViewPublic" xml:space="preserve"><value>Voir l’annonce publique</value></data>
+  <data name="Common.CountInParentheses" xml:space="preserve"><value>({0:N0})</value></data>
+  <data name="ListingEditor.CreatePageTitle" xml:space="preserve"><value>Créer une annonce</value></data>
+  <data name="ListingEditor.Title" xml:space="preserve"><value>Titre de l’annonce</value></data>
+  <data name="ListingEditor.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="ListingEditor.ChooseLater" xml:space="preserve"><value>Choisir plus tard</value></data>
+  <data name="ListingEditor.PickupHelp" xml:space="preserve"><value>Indiquez un quartier ou un secteur plutôt qu’une adresse complète.</value></data>
+  <data name="ListingEditor.TitlePlaceholder" xml:space="preserve"><value>p. ex. Perceuse sans fil avec coffret</value></data>
+  <data name="ListingEditor.DescriptionPlaceholder" xml:space="preserve"><value>Décrivez votre article, ce qui est inclus et les renseignements utiles au locataire.</value></data>
+  <data name="ListingEditor.PickupPlaceholder" xml:space="preserve"><value>p. ex. Mount Pleasant, Vancouver</value></data>
+  <data name="Common.ActionFailed" xml:space="preserve"><value>Impossible de terminer cette action.</value></data>
+  <data name="ListingEditor.ValidationHelp" xml:space="preserve"><value>Vos renseignements sont conservés. Consultez les messages ci-dessous et réessayez.</value></data>
+  <data name="MyListings.Archive" xml:space="preserve"><value>Archiver l’annonce</value></data>
+  <data name="MyListings.ArchivePrompt" xml:space="preserve"><value>Archiver cette annonce ?</value></data>
+  <data name="MyListings.ConfirmArchive" xml:space="preserve"><value>Confirmer l’archivage</value></data>
+  <data name="MyListings.CancelArchive" xml:space="preserve"><value>Refermez « Archiver l’annonce » ci-dessus pour ne rien changer.</value></data>
+  <data name="MyListings.ArchiveConsequences" xml:space="preserve"><value>L’annonce ne sera plus publique et passera en lecture seule. L’historique des locations et les renseignements seront conservés.</value></data>
+  <data name="ListingEditor.HistoryHeading" xml:space="preserve"><value>Historique de vos annonces</value></data>
+  <data name="ListingEditor.CreateHeading" xml:space="preserve"><value>Partagez un objet utile.</value></data>
+  <data name="ListingEditor.EditHeading" xml:space="preserve"><value>Modifiez votre annonce.</value></data>
+  <data name="ListingEditor.ArchivedHelp" xml:space="preserve"><value>Cette annonce est archivée et privée. Vous pouvez la modifier et la republier après vérification.</value></data>
+  <data name="ListingEditor.PublishedHelp" xml:space="preserve"><value>Cette annonce est publique. Les modifications des renseignements, photos ou dates sont immédiatement visibles.</value></data>
+  <data name="ListingEditor.PrivateHelp" xml:space="preserve"><value>Votre annonce reste privée jusqu’à la vérification et la confirmation de sa publication.</value></data>
+  <data name="Availability.BlockedDates" xml:space="preserve"><value>Dates bloquées</value></data>
+  <data name="Availability.AvailableToRent" xml:space="preserve"><value>Disponible à la location</value></data>
+  <data name="Availability.AddBlock" xml:space="preserve"><value>Ajouter des dates bloquées</value></data>
+  <data name="Availability.AddWindow" xml:space="preserve"><value>Ajouter une période</value></data>
+  <data name="ListingEditor.ReviewChanges" xml:space="preserve"><value>Vérifier les modifications</value></data>
+  <data name="ListingEditor.UploadListing" xml:space="preserve"><value>Publier l’annonce</value></data>
+  <data name="Common.SaveChanges" xml:space="preserve"><value>Enregistrer les modifications</value></data>
+  <data name="ListingEditor.SaveDraft" xml:space="preserve"><value>Enregistrer le brouillon</value></data>
+  <data name="Navigation.BackToMyListingsArrow" xml:space="preserve"><value>← Mes annonces</value></data>
+  <data name="ListingEditor.Eyebrow" xml:space="preserve"><value>Faites place à de nouvelles possibilités</value></data>
+  <data name="ListingEditor.CheckDetails" xml:space="preserve"><value>Vérifiez ces renseignements</value></data>
+  <data name="ListingEditor.EnableJavaScript" xml:space="preserve"><value>Activez JavaScript pour utiliser l’éditeur intégré, les aperçus et les outils de photos et de dates.</value></data>
+  <data name="ListingEditor.ItemDetailsStep" xml:space="preserve"><value>1. Renseignements sur l’article</value></data>
+  <data name="ListingEditor.CadPerDay" xml:space="preserve"><value>CAD par jour</value></data>
+  <data name="ListingEditor.ItemDetails" xml:space="preserve"><value>Renseignements sur l’article</value></data>
+  <data name="ListingEditor.PhotosStep" xml:space="preserve"><value>2. Photos</value></data>
+  <data name="ListingImages.DragHelp" xml:space="preserve"><value>Faites glisser les photos pour les réorganiser.</value></data>
+  <data name="ListingImages.DropPrompt" xml:space="preserve"><value>Déposez des photos ici ou choisissez des fichiers</value></data>
+  <data name="ListingImages.LoadingSizeLimit" xml:space="preserve"><value>JPEG, PNG ou WebP. Chargement de la taille maximale configurée…</value></data>
+  <data name="ListingImages.SelectedDescription" xml:space="preserve"><value>Description des photos sélectionnées</value></data>
+  <data name="Common.Optional" xml:space="preserve"><value>(facultatif)</value></data>
+  <data name="ListingImages.UploadSelected" xml:space="preserve"><value>Téléverser les photos sélectionnées</value></data>
+  <data name="ListingImages.PublicationHelp" xml:space="preserve"><value>Aucune photo téléversée. Au moins une photo est nécessaire pour publier.</value></data>
+  <data name="ListingEditor.AvailabilityStep" xml:space="preserve"><value>3. Disponibilités</value></data>
+  <data name="Availability.InclusiveDaysHelp" xml:space="preserve"><value>Le premier et le dernier jour sont inclus.</value></data>
+  <data name="Availability.FirstDay" xml:space="preserve"><value>Premier jour</value></data>
+  <data name="Availability.LastDay" xml:space="preserve"><value>Dernier jour</value></data>
+  <data name="Availability.Reason" xml:space="preserve"><value>Motif</value></data>
+  <data name="Availability.OptionalPrivate" xml:space="preserve"><value>(facultatif, privé)</value></data>
+  <data name="ListingEditor.PreviewAndFinish" xml:space="preserve"><value>4. Aperçu et publication</value></data>
+  <data name="ListingEditor.BrowseCardPreview" xml:space="preserve"><value>Aperçu de la carte d’annonce</value></data>
+  <data name="ListingEditor.DetailsPreview" xml:space="preserve"><value>Aperçu des détails de l’annonce</value></data>
+  <data name="ListingImages.Primary" xml:space="preserve"><value>Photo de couverture</value></data>
+  <data name="ListingImages.MakePrimary" xml:space="preserve"><value>Définir la photo de couverture</value></data>
+  <data name="ListingImages.RemovePhoto" xml:space="preserve"><value>Retirer la photo</value></data>
+  <data name="ListingImages.RemovePhotoPrompt" xml:space="preserve"><value>Retirer cette photo de l’annonce et du stockage ?</value></data>
+  <data name="Common.ConfirmRemoval" xml:space="preserve"><value>Confirmer le retrait</value></data>
+  <data name="Availability.EditDates" xml:space="preserve"><value>Modifier les dates</value></data>
+  <data name="Availability.ReasonOptionalPrivate" xml:space="preserve"><value>Motif (facultatif, privé)</value></data>
+  <data name="Availability.SaveDates" xml:space="preserve"><value>Enregistrer les dates</value></data>
+  <data name="Availability.RemovePeriod" xml:space="preserve"><value>Retirer la période</value></data>
+  <data name="Availability.RemovePeriodHelp" xml:space="preserve"><value>Retirer cette période ? Les exigences de location et de publication restent applicables.</value></data>
+  <data name="ListingImages.DescriptionPlaceholder" xml:space="preserve"><value>p. ex. Appareil photo avec objectif et coffret</value></data>
+  <data name="ListingImages.SelectedStatuses" xml:space="preserve"><value>État des photos sélectionnées</value></data>
+  <data name="ListingImages.MovePhotoUp" xml:space="preserve"><value>Monter la photo</value></data>
+  <data name="ListingImages.MovePhotoDown" xml:space="preserve"><value>Descendre la photo</value></data>
+  <data name="ListingEditor.PreviewHeading" xml:space="preserve"><value>Aperçu de l’annonce</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="ListingEditor.PreviewContext" xml:space="preserve"><value>Aperçu privé · valeurs actuelles du formulaire</value></data>
+  <data name="ListingEditor.PublicationRequirements" xml:space="preserve"><value>À compléter avant la publication</value></data>
+  <data name="ListingEditor.ConfirmPublish" xml:space="preserve"><value>Confirmer et publier</value></data>
+  <data name="ListingEditor.KeepEditing" xml:space="preserve"><value>Continuer la modification</value></data>
+  <data name="ListingEditor.KeepEditingArrow" xml:space="preserve"><value>← Continuer la modification</value></data>
+  <data name="ListingEditor.ReviewHeading" xml:space="preserve"><value>Vérifier votre annonce</value></data>
+  <data name="ListingEditor.ConfirmHelp" xml:space="preserve"><value>Rien n’est publié sans votre confirmation.</value></data>
+  <data name="ListingEditor.CategoryCondition" xml:space="preserve"><value>Catégorie et état</value></data>
+  <data name="ListingEditor.ListingFallback" xml:space="preserve"><value>Annonce</value></data>
+  <data name="ListingImages.PageTitle" xml:space="preserve"><value>Gérer les images de l’annonce</value></data>
+  <data name="ListingImages.AddImage" xml:space="preserve"><value>Ajouter une image</value></data>
+  <data name="ListingImages.FirstPhoto" xml:space="preserve"><value>Ajoutez la première photo de votre annonce.</value></data>
+  <data name="ListingImages.NoImages" xml:space="preserve"><value>Aucune image pour cette annonce</value></data>
+  <data name="ListingImages.FirstPhotoHelp" xml:space="preserve"><value>Choisissez et téléversez une photo pour commencer. Elle deviendra l’image principale.</value></data>
+  <data name="ListingImages.ArchivedEmpty" xml:space="preserve"><value>Aucune image n’est associée à cette annonce archivée.</value></data>
+  <data name="Common.MoveUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="Common.MoveDown" xml:space="preserve"><value>Descendre</value></data>
+  <data name="ListingEditor.BackToEdit" xml:space="preserve"><value>← Retour à la modification de l’annonce</value></data>
+  <data name="ListingEditor.OpenEditor" xml:space="preserve"><value>Ouvrir l’éditeur d’annonce</value></data>
+  <data name="ListingImages.Heading" xml:space="preserve"><value>Images de l’annonce</value></data>
+  <data name="ListingImages.IncompleteHeading" xml:space="preserve"><value>L’opération sur l’image n’a pas été entièrement terminée.</value></data>
+  <data name="ListingImages.DeletionCleanupPending" xml:space="preserve"><value>L’image a été retirée de l’annonce, mais son fichier n’a pas pu être entièrement supprimé du stockage. Le nettoyage est en attente.</value></data>
+  <data name="ListingImages.DoNotRepeatDeletion" xml:space="preserve"><value>Ne répétez pas cette suppression. Le fichier restant doit faire l’objet d’une vérification.</value></data>
+  <data name="ListingImages.UploadCleanupPending" xml:space="preserve"><value>Le nettoyage du stockage est en attente après un échec. Un fichier peut subsister sans image associée à l’annonce. Ne le téléversez pas à nouveau avant vérification.</value></data>
+  <data name="ListingImages.ReconciliationRequired" xml:space="preserve"><value>Cette opération nécessite une vérification. Son résultat final est incertain. Actualisez les images et contactez le soutien avant de réessayer.</value></data>
+  <data name="ListingImages.ActionFailed" xml:space="preserve"><value>Impossible d’effectuer cette action sur l’image.</value></data>
+  <data name="ListingImages.FailureHelp" xml:space="preserve"><value>Consultez les messages ci-dessous. Si le téléversement a échoué, sélectionnez à nouveau le fichier avant de réessayer.</value></data>
+  <data name="ListingImages.ArchivedHelp" xml:space="preserve"><value>Cette annonce est archivée. Vous pouvez consulter ses images, mais pas les modifier.</value></data>
+  <data name="ListingImages.ChooseImage" xml:space="preserve"><value>Choisir une image</value></data>
+  <data name="ListingImages.Description" xml:space="preserve"><value>Description de l’image</value></data>
+  <data name="ListingImages.DescriptionHelp" xml:space="preserve"><value>Décrivez la photo pour les lecteurs d’écran.</value></data>
+  <data name="ListingImages.UploadImage" xml:space="preserve"><value>Téléverser l’image</value></data>
+  <data name="ListingImages.YourImages" xml:space="preserve"><value>Vos images</value></data>
+  <data name="ListingImages.SavedOrderHelp" xml:space="preserve"><value>Ordre enregistré · téléversement multiple et glisser-déposer dans l’éditeur</value></data>
+  <data name="ListingImages.RequiredImageHelp" xml:space="preserve"><value>Les annonces publiées ou indisponibles doivent conserver au moins une image stockée. Ajoutez-en une autre avant de retirer celle-ci.</value></data>
+  <data name="ListingImages.PrimaryImage" xml:space="preserve"><value>Image principale</value></data>
+  <data name="ListingImages.SetPrimary" xml:space="preserve"><value>Définir comme principale</value></data>
+  <data name="ListingImages.DeleteImage" xml:space="preserve"><value>Supprimer l’image</value></data>
+  <data name="Common.ConfirmDelete" xml:space="preserve"><value>Confirmer la suppression</value></data>
+  <data name="MyListings.ManagementLabel" xml:space="preserve"><value>Gestion de l’annonce</value></data>
+  <data name="ListingImages.SelectedUploadPreview" xml:space="preserve"><value>Aperçu du fichier sélectionné</value></data>
+  <data name="ListingImages.AltPlaceholder" xml:space="preserve"><value>p. ex. Perceuse et accessoires dans un coffret</value></data>
+  <data name="ListingImages.SizeHelp" xml:space="preserve"><value>JPEG, PNG ou WebP · au plus {0}.</value></data>
+  <data name="ListingImages.ImageNumber" xml:space="preserve"><value>Image {0}</value></data>
+  <data name="ListingImages.ImageReference" xml:space="preserve"><value> : image {0}</value></data>
+  <data name="ListingImages.OrderLabel" xml:space="preserve"><value>Ordre d’affichage de l’image {0}</value></data>
+  <data name="ListingImages.DeletePrompt" xml:space="preserve"><value>Supprimer l’image {0} ? Une photo restante deviendra principale si nécessaire.</value></data>
+  <data name="ListingImages.SizeKiB" xml:space="preserve"><value>{0:0.#} Kio</value></data>
+  <data name="Availability.PageTitle" xml:space="preserve"><value>Gérer les disponibilités de l’annonce</value></data>
+  <data name="Availability.EmptyWindowsHelp" xml:space="preserve"><value>Ajoutez les dates auxquelles votre article peut être loué. Vous pouvez compléter votre brouillon avant de le publier.</value></data>
+  <data name="Availability.ArchivedEmpty" xml:space="preserve"><value>Aucune période de disponibilité n’est enregistrée pour cette annonce archivée.</value></data>
+  <data name="Availability.Eyebrow" xml:space="preserve"><value>Prenez le temps de partager</value></data>
+  <data name="Availability.ListingHeading" xml:space="preserve"><value>Disponibilités de l’annonce</value></data>
+  <data name="Availability.ChangeFailed" xml:space="preserve"><value>La modification des disponibilités n’a pas été enregistrée.</value></data>
+  <data name="Availability.FailureHelp" xml:space="preserve"><value>Consultez les messages ci-dessous avant de réessayer.</value></data>
+  <data name="Availability.ArchivedHelp" xml:space="preserve"><value>Cette annonce est archivée. Ses disponibilités et notes privées sont en lecture seule.</value></data>
+  <data name="Availability.ManagementHelp" xml:space="preserve"><value>Le premier et le dernier jour sont inclus. Les blocages indiquent les exceptions ; les réservations existantes restent protégées.</value></data>
+  <data name="Availability.AddWindowHeading" xml:space="preserve"><value>Ajouter une période</value></data>
+  <data name="Availability.NoWindows" xml:space="preserve"><value>Aucune période de disponibilité</value></data>
+  <data name="Availability.AvailableDates" xml:space="preserve"><value>Dates disponibles</value></data>
+  <data name="Availability.EditWindow" xml:space="preserve"><value>Modifier la période</value></data>
+  <data name="Availability.UnavailableDates" xml:space="preserve"><value>Dates indisponibles</value></data>
+  <data name="Availability.BlockHelp" xml:space="preserve"><value>Bloquez les dates où vous ne pouvez pas partager votre article. Les motifs ne sont visibles que par vous.</value></data>
+  <data name="Availability.NoBlocks" xml:space="preserve"><value>Aucune date bloquée</value></data>
+  <data name="Availability.NoBlocksHelp" xml:space="preserve"><value>Aucune exception n’est enregistrée pour cette annonce. Les réservations sont protégées séparément et n’ont pas à être ajoutées comme blocages.</value></data>
+  <data name="Availability.PrivateReason" xml:space="preserve"><value>Motif privé :</value></data>
+  <data name="Availability.EditBlock" xml:space="preserve"><value>Modifier le blocage</value></data>
+  <data name="Availability.DatesInclusiveHelp" xml:space="preserve"><value>Les deux dates sont incluses.</value></data>
+  <data name="Availability.ReasonHelp" xml:space="preserve"><value>Cette note est visible uniquement par vous. Au plus 250 caractères.</value></data>
+  <data name="Availability.BlockDates" xml:space="preserve"><value>Bloquer les dates</value></data>
+  <data name="Availability.BlockFormReference" xml:space="preserve"><value> : période indisponible {0}</value></data>
+  <data name="Availability.WindowFormReference" xml:space="preserve"><value> : période de disponibilité {0}</value></data>
+  <data name="Availability.RemoveBlock" xml:space="preserve"><value>Retirer la restriction enregistrée</value></data>
+  <data name="Availability.RemoveWindow" xml:space="preserve"><value>Retirer la période</value></data>
+  <data name="Availability.RemoveBlockHelp" xml:space="preserve"><value>Ces dates deviendront disponibles si elles sont proposées et ne sont pas réservées.</value></data>
+  <data name="Availability.RemoveWindowHelp" xml:space="preserve"><value>Retirer cette période de disponibilité ? Les locations approuvées ou actives doivent rester couvertes, et les annonces publiées ou indisponibles doivent conserver des disponibilités valides.</value></data>
+  <data name="Availability.BlockRecordReference" xml:space="preserve"><value>Restriction enregistrée {0}</value></data>
+  <data name="Availability.WindowRecordReference" xml:space="preserve"><value> : période {0}</value></data>
+  <data name="Availability.CancelRemoveBlock" xml:space="preserve"><value>Conserver la restriction</value></data>
+  <data name="Availability.CancelRemoveWindow" xml:space="preserve"><value>Refermez « Retirer la période » pour annuler.</value></data>
+  <data name="ListingStatus.Draft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="ListingStatus.Published" xml:space="preserve"><value>Publiée</value></data>
+  <data name="ListingStatus.Unavailable" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="ListingStatus.Archived" xml:space="preserve"><value>Archivée</value></data>
+  <data name="ListingStatus.Unknown" xml:space="preserve"><value>État indisponible</value></data>
+  <data name="Availability.SingleDate" xml:space="preserve"><value>{0:d MMM yyyy}</value></data>
+  <data name="Availability.DateRange" xml:space="preserve"><value>{0:d MMM yyyy} – {1:d MMM yyyy}</value></data>
+  <data name="Availability.FirstDayRequired" xml:space="preserve"><value>Choisissez un premier jour.</value></data>
+  <data name="Availability.LastDayRequired" xml:space="preserve"><value>Choisissez un dernier jour.</value></data>
+  <data name="Availability.FirstDayMinimum" xml:space="preserve"><value>Le premier jour doit être le 2 janvier 0001 ou une date ultérieure.</value></data>
+  <data name="Availability.LastDayBeforeFirst" xml:space="preserve"><value>Le dernier jour doit être égal ou postérieur au premier.</value></data>
+  <data name="Availability.LastDayMaximum" xml:space="preserve"><value>Le dernier jour doit être le 30 décembre 9999 ou une date antérieure.</value></data>
+  <data name="ListingImages.FileRequired" xml:space="preserve"><value>Choisissez une image à téléverser.</value></data>
+  <data name="ListingImages.OrderRequired" xml:space="preserve"><value>Indiquez l’ordre des images de l’annonce.</value></data>
+  <data name="ListingImages.SizeMiB" xml:space="preserve"><value>{0:0.##} Mio</value></data>
+  <data name="ListingImages.SizeBytes" xml:space="preserve"><value>{0:N0} octets</value></data>
+  <data name="ListingEditor.PriceRange" xml:space="preserve"><value>Saisissez un prix quotidien dans la plage autorisée.</value></data>
+  <data name="ListingEditor.PricePrecision" xml:space="preserve"><value>Saisissez un prix quotidien avec au plus deux décimales.</value></data>
+  <data name="Currency.CadLabel" xml:space="preserve"><value>$ CA</value></data>
+  <data name="Common.ItemReference" xml:space="preserve"><value> : {0}</value></data>
+  <data name="ListingFeedback.YourDraftHasBeenSavedYouCanKeepEditing" xml:space="preserve"><value>Votre brouillon a été enregistré. Vous pouvez continuer à le modifier avant de publier.</value></data>
+  <data name="ListingFeedback.YourListingChangesHaveBeenSaved" xml:space="preserve"><value>Les modifications de l’annonce ont été enregistrées.</value></data>
+  <data name="ListingFeedback.YourListingHasBeenArchivedItsHistoryIsPreserved" xml:space="preserve"><value>Votre annonce a été archivée. Son historique est conservé.</value></data>
+  <data name="ListingFeedback.TheListingOperationCouldNotBeCompleted" xml:space="preserve"><value>Impossible de terminer l’opération sur l’annonce.</value></data>
+  <data name="ListingFeedback.TheListingCouldNotBeLoaded" xml:space="preserve"><value>Impossible de charger l’annonce.</value></data>
+  <data name="EditorFeedback.YourListingIsPublishedAndVisibleInBrowseListings" xml:space="preserve"><value>Votre annonce est publiée et visible dans les annonces publiques.</value></data>
+  <data name="EditorFeedback.EnterAValidValue" xml:space="preserve"><value>Saisissez une valeur valide.</value></data>
+  <data name="AvailabilityFeedback.YourAvailabilityWindowWasAdded" xml:space="preserve"><value>La période de disponibilité a été ajoutée.</value></data>
+  <data name="AvailabilityFeedback.YourAvailabilityWindowWasUpdated" xml:space="preserve"><value>La période de disponibilité a été modifiée.</value></data>
+  <data name="AvailabilityFeedback.YourAvailabilityWindowWasRemoved" xml:space="preserve"><value>La période de disponibilité a été retirée.</value></data>
+  <data name="AvailabilityFeedback.YourAvailabilityWindowsWereReplaced" xml:space="preserve"><value>Les périodes de disponibilité ont été remplacées.</value></data>
+  <data name="AvailabilityFeedback.YourUnavailableDatesWereAdded" xml:space="preserve"><value>Les dates indisponibles ont été ajoutées.</value></data>
+  <data name="AvailabilityFeedback.YourUnavailableDatesWereUpdated" xml:space="preserve"><value>Les dates indisponibles ont été modifiées.</value></data>
+  <data name="AvailabilityFeedback.YourUnavailableDatesWereRemoved" xml:space="preserve"><value>Les dates indisponibles ont été retirées.</value></data>
+  <data name="AvailabilityFeedback.AvailabilityCouldNotBeUpdated" xml:space="preserve"><value>Impossible de mettre à jour les disponibilités.</value></data>
+  <data name="AvailabilityFeedback.AvailabilityCouldNotBeLoaded" xml:space="preserve"><value>Impossible de charger les disponibilités.</value></data>
+  <data name="ImageFeedback.TheImageIsTemporarilyUnavailable" xml:space="preserve"><value>L’image est temporairement indisponible.</value></data>
+  <data name="ImageFeedback.ListingImagesCouldNotBeLoaded" xml:space="preserve"><value>Impossible de charger les images de l’annonce.</value></data>
+  <data name="ImageFeedback.YourImageWasUploadedAndAddedToTheListing" xml:space="preserve"><value>Votre image a été téléversée et ajoutée à l’annonce.</value></data>
+  <data name="ImageFeedback.TheImageWasRemovedFromYourListingAndStorage" xml:space="preserve"><value>L’image a été retirée de l’annonce et du stockage.</value></data>
+  <data name="ImageFeedback.YourPrimaryImageHasBeenUpdated" xml:space="preserve"><value>Votre image principale a été mise à jour.</value></data>
+  <data name="ImageFeedback.YourImageDisplayOrderHasBeenSaved" xml:space="preserve"><value>L’ordre d’affichage des images a été enregistré.</value></data>
+  <data name="ImageFeedback.TheImageOperationDidNotFullyCompleteAndImage" xml:space="preserve"><value>L’opération sur l’image est incomplète et ses métadonnées n’ont pas pu être actualisées.</value></data>
+  <data name="ImageFeedback.TheImageOperationDidNotFullyCompleteAndListing" xml:space="preserve"><value>L’opération sur l’image est incomplète et les renseignements de l’annonce n’ont pas pu être actualisés.</value></data>
+  <data name="ListingValidation.SignInToManageYourListings" xml:space="preserve"><value>Connectez-vous pour gérer vos annonces.</value></data>
+  <data name="ListingValidation.YourAccountCouldNotBeFound" xml:space="preserve"><value>Votre compte est introuvable.</value></data>
+  <data name="ListingValidation.ListingDetailsAreRequired" xml:space="preserve"><value>Les renseignements de l’annonce sont requis.</value></data>
+  <data name="ListingValidation.TheListingIsNotAvailableToThisAccount" xml:space="preserve"><value>Cette annonce n’est pas accessible à ce compte.</value></data>
+  <data name="ListingValidation.ListingIDMustBePositive" xml:space="preserve"><value>L’identifiant de l’annonce doit être positif.</value></data>
+  <data name="ListingValidation.TheListingCouldNotBeFound" xml:space="preserve"><value>L’annonce est introuvable.</value></data>
+  <data name="ListingValidation.EnterAnItemTitleBeforePublishing" xml:space="preserve"><value>Saisissez un titre avant de publier.</value></data>
+  <data name="ListingValidation.EnterAnItemDescriptionBeforePublishing" xml:space="preserve"><value>Saisissez une description avant de publier.</value></data>
+  <data name="ListingValidation.SelectAnItemCategoryBeforePublishing" xml:space="preserve"><value>Choisissez une catégorie avant de publier.</value></data>
+  <data name="ListingValidation.SelectTheItemSConditionBeforePublishing" xml:space="preserve"><value>Choisissez l’état de l’article avant de publier.</value></data>
+  <data name="ListingValidation.EnterADailyPriceGreaterThanCA0Before" xml:space="preserve"><value>Saisissez un prix quotidien supérieur à 0 $ CA avant de publier.</value></data>
+  <data name="ListingValidation.EnterAPickupAreaBeforePublishing" xml:space="preserve"><value>Indiquez un lieu de ramassage avant de publier.</value></data>
+  <data name="ListingValidation.AddAtLeastOneStoredListingImageBeforePublishing" xml:space="preserve"><value>Ajoutez au moins une image stockée avant de publier.</value></data>
+  <data name="ListingValidation.AddAtLeastOneAvailabilityWindowBeforePublishing" xml:space="preserve"><value>Ajoutez au moins une période de disponibilité avant de publier.</value></data>
+  <data name="ListingValidation.DailyPriceCannotBeNegative" xml:space="preserve"><value>Le prix quotidien ne peut pas être négatif.</value></data>
+  <data name="ListingValidation.LatitudeMustBeBetween90And90" xml:space="preserve"><value>La latitude doit être comprise entre -90 et 90.</value></data>
+  <data name="ListingValidation.LongitudeMustBeBetween180And180" xml:space="preserve"><value>La longitude doit être comprise entre -180 et 180.</value></data>
+  <data name="ListingValidation.ChooseAvailabilityDatesWithTheStartBeforeTheEnd" xml:space="preserve"><value>Choisissez une période dont le début précède la fin.</value></data>
+  <data name="ListingValidation.AnAvailabilityWindowWithTheseDatesAlreadyExists" xml:space="preserve"><value>Une période de disponibilité avec ces dates existe déjà.</value></data>
+  <data name="ListingValidation.ArchivedListingsCannotBeEditedOrPublished" xml:space="preserve"><value>Les annonces archivées ne peuvent pas être modifiées ni publiées.</value></data>
+  <data name="ListingValidation.OnlyTheListingOwnerCanPerformThisAction" xml:space="preserve"><value>Seul le propriétaire de l’annonce peut effectuer cette action.</value></data>
+  <data name="ListingValidation.SaveOrDiscardPendingListingChangesAndCompleteThe" xml:space="preserve"><value>Enregistrez ou abandonnez les modifications et terminez la transaction en cours avant de modifier l’annonce.</value></data>
+  <data name="AvailabilityFeedback.SupplyTheReplacementWindowsOrAnEmptyCollectionTo" xml:space="preserve"><value>Fournissez les périodes de remplacement, ou une collection vide pour les effacer.</value></data>
+  <data name="AvailabilityFeedback.WindowIDMustBePositive" xml:space="preserve"><value>L’identifiant de la période doit être positif.</value></data>
+  <data name="AvailabilityFeedback.AvailabilityDatesAreRequired" xml:space="preserve"><value>Les dates de disponibilité sont requises.</value></data>
+  <data name="AvailabilityFeedback.TheAvailabilityWindowCouldNotBeFoundForThis" xml:space="preserve"><value>Cette période de disponibilité est introuvable pour l’annonce.</value></data>
+  <data name="AvailabilityFeedback.BlockIDMustBePositive" xml:space="preserve"><value>L’identifiant du blocage doit être positif.</value></data>
+  <data name="AvailabilityFeedback.UnavailableDatesAreRequired" xml:space="preserve"><value>Les dates indisponibles sont requises.</value></data>
+  <data name="AvailabilityFeedback.TheAvailabilityBlockCouldNotBeFoundForThis" xml:space="preserve"><value>Ce blocage est introuvable pour l’annonce.</value></data>
+  <data name="AvailabilityFeedback.ChooseUnavailableDatesWithTheStartBeforeTheEnd" xml:space="preserve"><value>Choisissez des dates indisponibles dont le début précède la fin.</value></data>
+  <data name="AvailabilityFeedback.AnAvailabilityBlockWithTheseDatesAlreadyExists" xml:space="preserve"><value>Un blocage avec ces dates existe déjà.</value></data>
+  <data name="AvailabilityFeedback.ThisChangeWouldInvalidateAnApprovedOrActiveRental" xml:space="preserve"><value>Cette modification invaliderait une réservation approuvée ou active.</value></data>
+  <data name="EditorFeedback.SignInToManageAListing" xml:space="preserve"><value>Connectez-vous pour gérer une annonce.</value></data>
+  <data name="EditorFeedback.ReviewTheListingAgainBeforeConfirmingPublication" xml:space="preserve"><value>Vérifiez à nouveau l’annonce avant de confirmer sa publication.</value></data>
+  <data name="EditorFeedback.TheListingPhotosOrDatesChangedReviewThemAgain" xml:space="preserve"><value>L’annonce, les photos ou les dates ont changé. Vérifiez-les à nouveau avant de publier.</value></data>
+  <data name="EditorFeedback.TheDraftSaveOutcomeIsUncertainCheckMyListings" xml:space="preserve"><value>L’enregistrement du brouillon est incertain. Consultez Mes annonces avant d’en créer une autre ; cet éditeur ne créera pas de doublon.</value></data>
+  <data name="EditorFeedback.TheSaveCouldNotBeConfirmedCheckTheSaved" xml:space="preserve"><value>L’enregistrement n’a pas pu être confirmé. Vérifiez l’annonce enregistrée avant de réessayer.</value></data>
+  <data name="EditorFeedback.ThisEditorSessionExpiredOrIsUnavailableKeepYour" xml:space="preserve"><value>Cette session d’édition a expiré ou est indisponible. Conservez vos valeurs et consultez Mes annonces avant d’ouvrir un nouvel éditeur.</value></data>
+  <data name="ImageFeedback.ArchivedListingsCannotBeEdited" xml:space="preserve"><value>Les annonces archivées ne peuvent pas être modifiées.</value></data>
+  <data name="ImageFeedback.AnImageStreamAndContentTypeAreRequired" xml:space="preserve"><value>Un flux d’image et un type de contenu sont requis.</value></data>
+  <data name="ImageFeedback.ChooseANonemptyJPEGPNGOrWebPImageWithin" xml:space="preserve"><value>Choisissez une image JPEG, PNG ou WebP non vide respectant la taille maximale configurée.</value></data>
+  <data name="ImageFeedback.TheImageCouldNotBeUploadedCheckStorageConfiguration" xml:space="preserve"><value>Impossible de téléverser l’image. Vérifiez la configuration du stockage ou réessayez.</value></data>
+  <data name="ImageFeedback.StorageReturnedInvalidImageMetadata" xml:space="preserve"><value>Le stockage a renvoyé des métadonnées d’image invalides.</value></data>
+  <data name="ImageFeedback.ThisStorageImageIsAlreadyAssociatedWithAListing" xml:space="preserve"><value>Cette image stockée est déjà associée à une annonce.</value></data>
+  <data name="ImageFeedback.ImageMetadataSavingWasCancelled" xml:space="preserve"><value>L’enregistrement des métadonnées a été annulé.</value></data>
+  <data name="ImageFeedback.TheImageBelongsToADifferentConfiguredStorageContainer" xml:space="preserve"><value>L’image appartient à un autre conteneur de stockage configuré.</value></data>
+  <data name="ImageFeedback.ImageRemovalCouldNotBeVerifiedRefreshTheListing" xml:space="preserve"><value>Le retrait de l’image n’a pas pu être vérifié. Actualisez l’annonce avant de réessayer ; le stockage est resté intact.</value></data>
+  <data name="ImageFeedback.SupplyEveryCurrentImageIDForThisListingExactly" xml:space="preserve"><value>Fournissez chaque identifiant d’image de cette annonce exactement une fois. Actualisez les images si elles ont changé.</value></data>
+  <data name="ImageFeedback.ListingImagesCouldNotBeLoadedTryAgainLater" xml:space="preserve"><value>Impossible de charger les images de l’annonce. Réessayez plus tard.</value></data>
+  <data name="ImageFeedback.ListingAndImageIDsMustBePositive" xml:space="preserve"><value>Les identifiants de l’annonce et de l’image doivent être positifs.</value></data>
+  <data name="ImageFeedback.TheImageSStorageConfigurationIsUnavailable" xml:space="preserve"><value>La configuration de stockage de l’image est indisponible.</value></data>
+  <data name="ImageFeedback.TheImageCouldNotBeFound" xml:space="preserve"><value>L’image est introuvable.</value></data>
+  <data name="ImageFeedback.TheImageCouldNotBeRetrievedFromStorage" xml:space="preserve"><value>Impossible de récupérer l’image dans le stockage.</value></data>
+  <data name="ImageFeedback.TheImageCouldNotBeLoadedTryAgainLater" xml:space="preserve"><value>Impossible de charger l’image. Réessayez plus tard.</value></data>
+  <data name="ImageFeedback.TheImageCouldNotBeFoundForThisListing" xml:space="preserve"><value>L’image est introuvable pour cette annonce.</value></data>
+  <data name="ImageFeedback.SignInToViewThisImage" xml:space="preserve"><value>Connectez-vous pour voir cette image.</value></data>
+  <data name="ImageFeedback.OnlyTheListingOwnerCanViewThisImage" xml:space="preserve"><value>Seul le propriétaire de l’annonce peut voir cette image.</value></data>
+  <data name="ImageFeedback.ImageMetadataCouldNotBeSavedRefreshTheListing" xml:space="preserve"><value>Impossible d’enregistrer les métadonnées de l’image. Actualisez l’annonce avant de réessayer.</value></data>
+  <data name="ImageFeedback.TheListingCouldNotBeLoadedTryAgainLater" xml:space="preserve"><value>Impossible de charger l’annonce. Réessayez plus tard.</value></data>
+  <data name="ImageFeedback.TheUploadSDatabaseOutcomeCouldNotBeVerified" xml:space="preserve"><value>Le résultat du téléversement dans la base de données n’a pas pu être vérifié. Le stockage est resté intact pour permettre une vérification.</value></data>
+  <data name="ImageFeedback.ImageMetadataWasNotSavedButBlobCleanupIs" xml:space="preserve"><value>Les métadonnées n’ont pas été enregistrées, mais le nettoyage du stockage est en attente. L’échec a été enregistré pour vérification.</value></data>
+  <data name="ImageFeedback.ImageDeletionWasInterruptedStorageWasLeftUntouched" xml:space="preserve"><value>La suppression de l’image a été interrompue ; le stockage est resté intact.</value></data>
+  <data name="ImageFeedback.ImageMetadataWasRemovedButBlobCleanupIsPending" xml:space="preserve"><value>Les métadonnées ont été retirées, mais le nettoyage du stockage est en attente. L’échec a été enregistré pour vérification.</value></data>
+  <data name="ImageFeedback.ImageFilenamesAndAlternativeTextMustNotContainControl" xml:space="preserve"><value>Les noms de fichiers et les descriptions d’image ne doivent pas contenir de caractères de contrôle.</value></data>
+  <data name="ImageFeedback.ImageIDMustBePositive" xml:space="preserve"><value>L’identifiant de l’image doit être positif.</value></data>
+  <data name="Availability.InvalidWindowDates" xml:space="preserve"><value>Le dernier jour de disponibilité doit être égal ou postérieur au premier.</value></data>
+  <data name="Availability.InvalidBlockDates" xml:space="preserve"><value>Le dernier jour d’indisponibilité doit être égal ou postérieur au premier.</value></data>
+  <data name="StorageFeedback.TheImageBlobOrConfiguredContainerCouldNotBe" xml:space="preserve"><value>Le fichier image ou le conteneur configuré est introuvable.</value></data>
+  <data name="StorageFeedback.ImageStorageAccessWasDeniedCheckTheServerS" xml:space="preserve"><value>L’accès au stockage des images a été refusé. Vérifiez la configuration et les autorisations du serveur.</value></data>
+  <data name="StorageFeedback.TheImageStorageOperationConflictsWithTheBlobS" xml:space="preserve"><value>L’opération de stockage est incompatible avec l’état actuel du fichier.</value></data>
+  <data name="StorageFeedback.ImageStorageIsTemporarilyUnavailableTryAgainLater" xml:space="preserve"><value>Le stockage des images est temporairement indisponible. Réessayez plus tard.</value></data>
+  <data name="StorageFeedback.ImageStorageCouldNotBeReachedTryAgainLater" xml:space="preserve"><value>Impossible de joindre le stockage des images. Réessayez plus tard.</value></data>
+  <data name="ListingEditor.SignInAgainBeforeSavingYourEnteredDetailsAre" xml:space="preserve"><value>Reconnectez-vous avant d’enregistrer. Les renseignements saisis sont conservés.</value></data>
+  <data name="ListingEditor.TheOperationCouldNotBeConfirmedReviewTheSaved" xml:space="preserve"><value>L’opération n’a pas pu être confirmée. Vérifiez les photos et les dates enregistrées avant de réessayer.</value></data>
+  <data name="ListingEditor.ThePhotoMetadataWasRemovedButStorageCleanupIs" xml:space="preserve"><value>Les métadonnées de la photo ont été retirées, mais le nettoyage du stockage est en attente. Ne répétez pas le retrait.</value></data>
+  <data name="ListingEditor.ThisActionDidNotFullyCompleteReviewCleanupOr" xml:space="preserve"><value>Cette action est incomplète. Vérifiez le nettoyage ou le résultat de l’opération avant de la répéter.</value></data>
+  <data name="ListingEditor.YourDraftIsPrivateUntilYouReviewAndConfirm" xml:space="preserve"><value>Votre brouillon est privé jusqu’à la vérification et la confirmation de la publication.</value></data>
+  <data name="ListingEditor.ItemDetailsWereSavedTheFollowingPhotoOrDate" xml:space="preserve"><value>Les renseignements ont été enregistrés. L’action suivante sur les photos ou les dates est incomplète.</value></data>
+  <data name="ListingEditor.NoAvailabilityWindowsYet" xml:space="preserve"><value>Aucune période de disponibilité pour le moment.</value></data>
+  <data name="ListingEditor.NoBlockedDates" xml:space="preserve"><value>Aucune date bloquée.</value></data>
+  <data name="ListingEditor.PhotoChangesSaved" xml:space="preserve"><value>Les modifications des photos ont été enregistrées.</value></data>
+  <data name="ListingEditor.AvailabilitySaved" xml:space="preserve"><value>Les disponibilités ont été enregistrées.</value></data>
+  <data name="ListingEditor.PhotoOrderSavedPrimaryPhotoUnchanged" xml:space="preserve"><value>L’ordre des photos a été enregistré. La photo principale n’a pas changé.</value></data>
+  <data name="ListingEditor.ChooseAtLeastOneValidPhotoToUpload" xml:space="preserve"><value>Choisissez au moins une photo valide à téléverser.</value></data>
+  <data name="ListingEditor.NotSelected" xml:space="preserve"><value>Non sélectionné</value></data>
+  <data name="ListingEditor.NoDescriptionYet" xml:space="preserve"><value>Pas encore de description.</value></data>
+  <data name="ListingEditor.NoneAdded" xml:space="preserve"><value>Aucun ajout</value></data>
+  <data name="ListingEditor.CheckTheseSavedPhotosAndProposedDetailsNothingIs" xml:space="preserve"><value>Vérifiez les photos enregistrées et les renseignements proposés. Rien n’est publié sans votre confirmation.</value></data>
+  <data name="ListingEditor.YourEditsChangedWhilePreparingReviewChooseUploadListing" xml:space="preserve"><value>Vos modifications ont changé pendant la préparation de l’aperçu. Choisissez à nouveau Publier l’annonce pour vérifier les dernières valeurs.</value></data>
+  <data name="ListingEditor.YourListingIsPublished" xml:space="preserve"><value>Votre annonce est publiée.</value></data>
+  <data name="ListingEditor.ChangesSavedToYourPublishedListing" xml:space="preserve"><value>Les modifications de votre annonce publique ont été enregistrées.</value></data>
+  <data name="ListingEditor.DraftSavedOnlyYouCanSeeItUntilPublication" xml:space="preserve"><value>Le brouillon est enregistré. Vous seul pouvez le voir avant sa publication.</value></data>
+  <data name="ListingImages.LocalPreviewOnlyChooseUploadImageToSaveIt" xml:space="preserve"><value>Aperçu local uniquement. Choisissez Téléverser l’image pour l’enregistrer.</value></data>
+  <data name="ListingImages.UploadingYourImagePleaseWait" xml:space="preserve"><value>Téléversement en cours. Veuillez patienter.</value></data>
+  <data name="ListingImages.Uploading" xml:space="preserve"><value>Téléversement…</value></data>
+  <data name="UploadQueue.Ready" xml:space="preserve"><value>Prêt</value></data>
+  <data name="UploadQueue.Invalid" xml:space="preserve"><value>Invalide</value></data>
+  <data name="UploadQueue.Uploading" xml:space="preserve"><value>Téléversement en cours</value></data>
+  <data name="UploadQueue.Uploaded" xml:space="preserve"><value>Téléversé</value></data>
+  <data name="UploadQueue.Rejected" xml:space="preserve"><value>Refusé</value></data>
+  <data name="UploadQueue.CheckSavedPhotos" xml:space="preserve"><value>Vérifier les photos enregistrées</value></data>
+  <data name="UploadQueue.LocalPreviewServerValidationPending" xml:space="preserve"><value>Aperçu local · validation du serveur en attente</value></data>
+  <data name="UploadQueue.SavedToThisListing" xml:space="preserve"><value>Enregistré dans cette annonce.</value></data>
+  <data name="UploadQueue.UploadOutcomeCouldNotBeConfirmed" xml:space="preserve"><value>Le résultat du téléversement n’a pas pu être confirmé.</value></data>
+  <data name="UploadQueue.LocalPreview" xml:space="preserve"><value>Aperçu local de {0}</value></data>
+  <data name="UploadQueue.FileStatus" xml:space="preserve"><value>{0} Kio · {1}</value></data>
+  <data name="UploadQueue.Progress" xml:space="preserve"><value>Progression du téléversement de {0}</value></data>
+  <data name="UploadQueue.Dismiss" xml:space="preserve"><value>Masquer</value></data>
+  <data name="UploadQueue.DismissFile" xml:space="preserve"><value>Masquer {0}</value></data>
+  <data name="UploadQueue.RemoveFile" xml:space="preserve"><value>Retirer {0}</value></data>
+  <data name="UploadQueue.Summary" xml:space="preserve"><value>{0} téléversé(s) · {1} prêt(s) · {2} à vérifier</value></data>
+  <data name="UploadQueue.InvalidFile" xml:space="preserve"><value>Choisissez une image JPEG, PNG ou WebP non vide d’au plus {0} Mio.</value></data>
+  <data name="UploadQueue.Duplicates" xml:space="preserve"><value>{0} · {1} sélection(s) en double ignorée(s)</value></data>
+  <data name="UploadQueue.CleanupPending" xml:space="preserve"><value>{0} Le nettoyage du stockage est en attente.</value></data>
+  <data name="UploadQueue.CheckBeforeRetry" xml:space="preserve"><value>{0} Aucune nouvelle tentative automatique. Vérifiez les photos enregistrées et le nettoyage avant de sélectionner à nouveau ce fichier.</value></data>
+  <data name="Common.Remove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="ListingEditor.PhotoAlt" xml:space="preserve"><value>Photo de l’annonce {0}</value></data>
+  <data name="ListingEditor.PhotoNumber" xml:space="preserve"><value>Photo {0}</value></data>
+  <data name="ListingEditor.MoveEarlier" xml:space="preserve"><value>Avancer la photo {0}</value></data>
+  <data name="ListingEditor.MoveLater" xml:space="preserve"><value>Reculer la photo {0}</value></data>
+  <data name="ListingEditor.NewerEdits" xml:space="preserve"><value>{0} Des modifications plus récentes restent à enregistrer.</value></data>
+  <data name="ListingEditor.PublicLink" xml:space="preserve"><value> Voir l’annonce publiée</value></data>
+  <data name="ListingEditor.UploadSummary" xml:space="preserve"><value>{0} photo(s) téléversée(s). {1} refusée(s). Vérifiez l’état de chaque fichier ci-dessous.</value></data>
+  <data name="ListingEditor.UploadSummaryUncertain" xml:space="preserve"><value>{0} photo(s) téléversée(s). {1} refusée(s). Un résultat reste à vérifier. Consultez les états des fichiers avant de continuer.</value></data>
+  <data name="ListingEditor.UploadLimit" xml:space="preserve"><value>JPEG, PNG ou WebP · au plus {0} Mio par photo.</value></data>
+  <data name="ListingEditor.PhotoSavedDraft" xml:space="preserve"><value>Les photos ont été enregistrées. Votre brouillon reste privé.</value></data>
+  <data name="ListingEditor.AvailabilitySavedNewer" xml:space="preserve"><value>Les disponibilités ont été enregistrées. Des modifications de dates plus récentes restent à enregistrer.</value></data>
+  <data name="ListingEditor.AvailabilitySavedDraft" xml:space="preserve"><value>Les disponibilités ont été enregistrées. Votre brouillon reste privé.</value></data>
+  <data name="ListingEditor.ReviewContextPending" xml:space="preserve"><value>Vérifiez les photos enregistrées et les renseignements proposés. Rien n’est publié sans confirmation. Les photos locales sélectionnées ne sont pas incluses tant qu’elles ne sont pas téléversées.</value></data>
+  <data name="ListingEditor.PreviewContextPending" xml:space="preserve"><value>Aperçu privé · valeurs actuelles du formulaire · photos sélectionnées non encore téléversées</value></data>
+  <data name="ListingImages.PreviewUnavailable" xml:space="preserve"><value>Aucun aperçu n’est disponible pour ce fichier. Le serveur validera toute image envoyée.</value></data>
+  <data name="Identity.DisplayName" xml:space="preserve"><value>Nom affiché</value></data>
+  <data name="Identity.Email" xml:space="preserve"><value>Courriel</value></data>
+  <data name="Identity.Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Identity.ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Le champ {0} est obligatoire.</value></data>
+  <data name="Validation.MaximumLength" xml:space="preserve"><value>Le champ {0} doit contenir au plus {1} caractères.</value></data>
+  <data name="Identity.PasswordLength" xml:space="preserve"><value>Le champ {0} doit contenir entre {2} et {1} caractères.</value></data>
+  <data name="Identity.EmailAddressInvalid" xml:space="preserve"><value>Le champ {0} ne contient pas une adresse courriel valide.</value></data>
+  <data name="Identity.PasswordsDiffer" xml:space="preserve"><value>Le mot de passe et sa confirmation ne correspondent pas.</value></data>
+  <data name="Identity.CreateAccount" xml:space="preserve"><value>Créer un compte.</value></data>
+  <data name="Identity.ExternalHeading" xml:space="preserve"><value>Utiliser un autre service pour s’inscrire.</value></data>
+  <data name="Identity.ExternalTitle" xml:space="preserve"><value>S’inscrire avec votre compte {0}</value></data>
+  <data name="Identity.EmailPlaceholder" xml:space="preserve"><value>nom@exemple.com</value></data>
+  <data name="Privacy.Title" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="Privacy.Placeholder" xml:space="preserve"><value>Utilisez cette page pour décrire la politique de confidentialité du site.</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>Erreur</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>Erreur.</value></data>
+  <data name="Error.Description" xml:space="preserve"><value>Une erreur s’est produite pendant le traitement de votre demande.</value></data>
+  <data name="Error.RequestId" xml:space="preserve"><value>Identifiant de la demande :</value></data>
+  <data name="Error.DevelopmentHeading" xml:space="preserve"><value>Mode développement</value></data>
+  <data name="Error.DevelopmentDetails" xml:space="preserve"><value>L’environnement &lt;strong&gt;Development&lt;/strong&gt; affiche des renseignements plus détaillés sur l’erreur.</value></data>
+  <data name="Error.DevelopmentWarning" xml:space="preserve"><value>&lt;strong&gt;L’environnement Development ne doit pas être activé sur les applications déployées.&lt;/strong&gt; Il peut exposer des renseignements sensibles des exceptions. Pour le débogage local, définissez &lt;strong&gt;ASPNETCORE_ENVIRONMENT&lt;/strong&gt; sur &lt;strong&gt;Development&lt;/strong&gt; et redémarrez l’application.</value></data>
+  <data name="Validation.InvalidField" xml:space="preserve"><value>Le champ {0} n’est pas valide.</value></data>
+  <data name="Validation.FieldTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="Validation.FieldPickupArea" xml:space="preserve"><value>Lieu de ramassage</value></data>
+  <data name="Validation.FieldOriginalFileName" xml:space="preserve"><value>Nom du fichier d’origine</value></data>
+  <data name="Validation.FieldAltText" xml:space="preserve"><value>Description de l’image</value></data>
+  <data name="Validation.FieldOwnerId" xml:space="preserve"><value>Identifiant du propriétaire</value></data>
+  <data name="Validation.FieldContainerName" xml:space="preserve"><value>Nom du conteneur</value></data>
+  <data name="Validation.FieldBlobName" xml:space="preserve"><value>Nom du fichier stocké</value></data>
+  <data name="Validation.FieldContentType" xml:space="preserve"><value>Type de contenu</value></data>
+  <data name="Identity.DefaultError" xml:space="preserve"><value>Une erreur inconnue s’est produite.</value></data>
+  <data name="Identity.ConcurrencyFailure" xml:space="preserve"><value>Échec de concurrence : l’objet a été modifié.</value></data>
+  <data name="Identity.PasswordMismatch" xml:space="preserve"><value>Mot de passe incorrect.</value></data>
+  <data name="Identity.InvalidToken" xml:space="preserve"><value>Jeton invalide.</value></data>
+  <data name="Identity.RecoveryCodeRedemptionFailed" xml:space="preserve"><value>Impossible d’utiliser le code de récupération.</value></data>
+  <data name="Identity.LoginAlreadyAssociated" xml:space="preserve"><value>Un utilisateur possède déjà cet identifiant de connexion.</value></data>
+  <data name="Identity.InvalidUserName" xml:space="preserve"><value>Le nom d’utilisateur « {0} » n’est pas valide ; seules les lettres et les chiffres sont autorisés.</value></data>
+  <data name="Identity.InvalidEmail" xml:space="preserve"><value>L’adresse courriel « {0} » n’est pas valide.</value></data>
+  <data name="Identity.DuplicateUserName" xml:space="preserve"><value>Le nom d’utilisateur « {0} » est déjà utilisé.</value></data>
+  <data name="Identity.DuplicateEmail" xml:space="preserve"><value>L’adresse courriel « {0} » est déjà utilisée.</value></data>
+  <data name="Identity.InvalidRoleName" xml:space="preserve"><value>Le nom de rôle « {0} » n’est pas valide.</value></data>
+  <data name="Identity.DuplicateRoleName" xml:space="preserve"><value>Le nom de rôle « {0} » est déjà utilisé.</value></data>
+  <data name="Identity.UserAlreadyHasPassword" xml:space="preserve"><value>Cet utilisateur possède déjà un mot de passe.</value></data>
+  <data name="Identity.UserLockoutNotEnabled" xml:space="preserve"><value>Le verrouillage n’est pas activé pour cet utilisateur.</value></data>
+  <data name="Identity.UserAlreadyInRole" xml:space="preserve"><value>L’utilisateur possède déjà le rôle « {0} ».</value></data>
+  <data name="Identity.UserNotInRole" xml:space="preserve"><value>L’utilisateur ne possède pas le rôle « {0} ».</value></data>
+  <data name="Identity.PasswordTooShort" xml:space="preserve"><value>Le mot de passe doit contenir au moins {0} caractères.</value></data>
+  <data name="Identity.PasswordRequiresUniqueChars" xml:space="preserve"><value>Le mot de passe doit contenir au moins {0} caractères différents.</value></data>
+  <data name="Identity.PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Le mot de passe doit contenir au moins un caractère non alphanumérique.</value></data>
+  <data name="Identity.PasswordRequiresDigit" xml:space="preserve"><value>Le mot de passe doit contenir au moins un chiffre (« 0 » à « 9 »).</value></data>
+  <data name="Identity.PasswordRequiresLower" xml:space="preserve"><value>Le mot de passe doit contenir au moins une lettre minuscule (« a » à « z »).</value></data>
+  <data name="Identity.PasswordRequiresUpper" xml:space="preserve"><value>Le mot de passe doit contenir au moins une lettre majuscule (« A » à « Z »).</value></data>
+  <data name="ImageFeedback.ImageRequired" xml:space="preserve"><value>Une annonce publiée ou indisponible doit conserver au moins une image stockée.</value></data>
+  <data name="AvailabilityFeedback.WindowRequired" xml:space="preserve"><value>Une annonce publiée ou indisponible doit conserver au moins une période de disponibilité.</value></data>
+  <data name="Validation.MissingBindRequired" xml:space="preserve"><value>Aucune valeur n’a été fournie pour le paramètre ou la propriété « {0} ».</value></data>
+  <data name="Validation.MissingKeyOrValue" xml:space="preserve"><value>Une valeur est requise.</value></data>
+  <data name="Validation.MissingBody" xml:space="preserve"><value>Le corps de la demande ne peut pas être vide.</value></data>
+  <data name="Validation.NonPropertyAttemptInvalid" xml:space="preserve"><value>La valeur « {0} » n’est pas valide.</value></data>
+  <data name="Validation.UnknownValueInvalid" xml:space="preserve"><value>La valeur fournie n’est pas valide pour {0}.</value></data>
+  <data name="Validation.NonPropertyUnknownInvalid" xml:space="preserve"><value>La valeur fournie n’est pas valide.</value></data>
+  <data name="Validation.NonPropertyNumber" xml:space="preserve"><value>Le champ doit être un nombre.</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>Une ou plusieurs erreurs de validation se sont produites.</value></data>
+  <data name="RentalRequest.SignInRequired" xml:space="preserve"><value>Connectez-vous pour demander une location.</value></data>
+  <data name="RentalRequest.DetailsRequired" xml:space="preserve"><value>Les renseignements de la demande de location sont requis.</value></data>
+  <data name="RentalRequest.InvalidListingId" xml:space="preserve"><value>Choisissez une annonce valide à louer.</value></data>
+  <data name="RentalRequest.StartRequired" xml:space="preserve"><value>Choisissez le premier jour de location.</value></data>
+  <data name="RentalRequest.EndRequired" xml:space="preserve"><value>Indiquez la date de fin exclusive de la location.</value></data>
+  <data name="RentalRequest.FutureStartRequired" xml:space="preserve"><value>Choisissez un premier jour futur.</value></data>
+  <data name="RentalRequest.PositiveDurationRequired" xml:space="preserve"><value>La fin de location doit être postérieure au début, avec au moins un jour de location.</value></data>
+  <data name="RentalRequest.TransactionInProgress" xml:space="preserve"><value>Terminez la transaction en cours avant d’envoyer une demande de location.</value></data>
+  <data name="RentalRequest.AccountNotFound" xml:space="preserve"><value>Votre compte de locataire est introuvable.</value></data>
+  <data name="RentalRequest.ListingNotFound" xml:space="preserve"><value>L’annonce demandée est introuvable.</value></data>
+  <data name="RentalRequest.ListingNotPublished" xml:space="preserve"><value>Cette annonce n’accepte pas de demandes de location pour le moment.</value></data>
+  <data name="RentalRequest.SelfRentalForbidden" xml:space="preserve"><value>Vous ne pouvez pas louer votre propre article.</value></data>
+  <data name="RentalRequest.InvalidPrice" xml:space="preserve"><value>Cette annonce ne possède pas de prix quotidien valide.</value></data>
+  <data name="RentalRequest.PriceOverflow" xml:space="preserve"><value>Le prix total est trop élevé. Choisissez une période plus courte.</value></data>
+  <data name="RentalRequest.OutsideAvailability" xml:space="preserve"><value>Choisissez des dates dans une seule période continue de disponibilité.</value></data>
+  <data name="RentalRequest.BlockedDates" xml:space="preserve"><value>Ces dates sont indisponibles. Choisissez-en d’autres.</value></data>
+  <data name="RentalRequest.ReservedDates" xml:space="preserve"><value>Ces dates sont déjà réservées. Choisissez-en d’autres.</value></data>
+  <data name="RentalRequest.PersistenceUnconfirmed" xml:space="preserve"><value>La demande de location n’a pas pu être confirmée. Réessayez avec la même annonce, les mêmes dates et les mêmes heures pour vérifier son enregistrement.</value></data>
+  <data name="RentalRequest.SignInToManage" xml:space="preserve"><value>Connectez-vous pour gérer les demandes de location.</value></data>
+  <data name="RentalRequest.InvalidRequestId" xml:space="preserve"><value>Choisissez une demande de location valide.</value></data>
+  <data name="RentalRequest.RequestUnavailable" xml:space="preserve"><value>La demande de location est introuvable ou inaccessible à ce compte.</value></data>
+  <data name="RentalRequest.InvalidTransition" xml:space="preserve"><value>Cette demande ne peut pas passer à l’état demandé.</value></data>
+  <data name="RentalRequest.CancellationTooLate" xml:space="preserve"><value>Une location approuvée ne peut être annulée qu’avant son premier jour.</value></data>
+  <data name="RentalRequest.ApprovalTooLate" xml:space="preserve"><value>Cette demande ne peut pas être approuvée : son premier jour est passé.</value></data>
+  <data name="RentalRequest.ConcurrentChange" xml:space="preserve"><value>La demande a changé pendant cette opération. Actualisez-la avant de réessayer.</value></data>
+  <data name="RentalRequest.DecisionUnconfirmed" xml:space="preserve"><value>Le changement d’état n’a pas pu être confirmé. Actualisez la demande pour vérifier l’état enregistré avant de réessayer.</value></data>
+  <data name="RentalRequest.ActivationTooEarly" xml:space="preserve"><value>Une location ne peut commencer qu’à partir de son premier jour prévu.</value></data>
+  <data name="RentalRequest.CompletionTooEarly" xml:space="preserve"><value>Une location ne peut être terminée qu’une fois sa période prévue écoulée.</value></data>
+  <data name="RentalRequest.CreateHeading" xml:space="preserve"><value>Demander une location</value></data>
+  <data name="RentalRequest.PickupTime" xml:space="preserve"><value>Heure de ramassage (facultative)</value></data>
+  <data name="RentalRequest.ReturnTime" xml:space="preserve"><value>Heure de retour (facultative)</value></data>
+  <data name="RentalRequest.Duration" xml:space="preserve"><value>Durée de la location</value></data>
+  <data name="RentalRequest.EstimatedTotal" xml:space="preserve"><value>Total estimé (CAD)</value></data>
+  <data name="RentalRequest.DurationOne" xml:space="preserve"><value>{0} jour de location</value></data>
+  <data name="RentalRequest.DurationMany" xml:space="preserve"><value>{0} jours de location</value></data>
+  <data name="RentalRequest.Submitted" xml:space="preserve"><value>Votre demande attend l’approbation du propriétaire. Les dates ne sont pas réservées avant l’approbation.</value></data>
+  <data name="RentalRequest.AlreadyPending" xml:space="preserve"><value>Vous avez déjà une demande en attente pour ces dates et heures. Les dates ne sont pas réservées avant l’approbation.</value></data>
+  <data name="RentalRequest.FormUnavailable" xml:space="preserve"><value>Impossible de charger le formulaire de location. Réessayez plus tard.</value></data>
+  <data name="RentalManagement.Mine" xml:space="preserve"><value>Mes locations</value></data>
+  <data name="RentalManagement.Incoming" xml:space="preserve"><value>Demandes reçues</value></data>
+  <data name="RentalManagement.MineEmpty" xml:space="preserve"><value>Vous n’avez pas encore effectué de location.</value></data>
+  <data name="RentalManagement.IncomingEmpty" xml:space="preserve"><value>Aucune demande de location pour le moment.</value></data>
+  <data name="RentalManagement.InvalidPagination" xml:space="preserve"><value>Choisissez un numéro de page d’au moins 1 et une taille de page entre 1 et 100 dans la plage autorisée de l’historique.</value></data>
+  <data name="RentalManagement.ReadUnavailable" xml:space="preserve"><value>Impossible de charger l’historique des locations. Réessayez plus tard.</value></data>
+  <data name="RentalManagement.PaginationLabel" xml:space="preserve"><value>Pages de l’historique des locations</value></data>
+  <data name="RentalManagement.TotalPrice" xml:space="preserve"><value>Total convenu (CAD)</value></data>
+  <data name="RentalManagement.DailyPrice" xml:space="preserve"><value>Prix quotidien convenu (CAD)</value></data>
+  <data name="RentalManagement.RequestedAt" xml:space="preserve"><value>Date de demande</value></data>
+  <data name="RentalManagement.DecidedAt" xml:space="preserve"><value>Décision du propriétaire</value></data>
+  <data name="RentalManagement.CompletedAt" xml:space="preserve"><value>Date de fin</value></data>
+  <data name="RentalManagement.Renter" xml:space="preserve"><value>Locataire</value></data>
+  <data name="RentalManagement.Approve" xml:space="preserve"><value>Approuver la demande</value></data>
+  <data name="RentalManagement.Decline" xml:space="preserve"><value>Refuser la demande</value></data>
+  <data name="RentalManagement.Cancel" xml:space="preserve"><value>Annuler la demande</value></data>
+  <data name="RentalManagement.Activate" xml:space="preserve"><value>Commencer la location</value></data>
+  <data name="RentalManagement.Complete" xml:space="preserve"><value>Terminer la location</value></data>
+  <data name="RentalManagement.ActionLabel" xml:space="preserve"><value>{0} pour la demande de location {1}</value></data>
+  <data name="RentalManagement.ApproveSucceeded" xml:space="preserve"><value>La demande a été approuvée. Ses dates sont maintenant réservées.</value></data>
+  <data name="RentalManagement.ApproveRepeated" xml:space="preserve"><value>Cette demande est déjà approuvée. Aucun changement supplémentaire n’a été effectué.</value></data>
+  <data name="RentalManagement.DeclineSucceeded" xml:space="preserve"><value>La demande a été refusée. Les autres demandes restent inchangées.</value></data>
+  <data name="RentalManagement.DeclineRepeated" xml:space="preserve"><value>Cette demande est déjà refusée. Aucun changement supplémentaire n’a été effectué.</value></data>
+  <data name="RentalManagement.CancelSucceeded" xml:space="preserve"><value>La demande a été annulée. Ses dates ne sont plus réservées.</value></data>
+  <data name="RentalManagement.CancelRepeated" xml:space="preserve"><value>Cette demande est déjà annulée. Aucun changement supplémentaire n’a été effectué.</value></data>
+  <data name="RentalManagement.ActivateSucceeded" xml:space="preserve"><value>La location est maintenant en cours. Les dates et les prix convenus restent inchangés.</value></data>
+  <data name="RentalManagement.ActivateRepeated" xml:space="preserve"><value>Cette location est déjà en cours. Aucun changement supplémentaire n’a été effectué.</value></data>
+  <data name="RentalManagement.CompleteSucceeded" xml:space="preserve"><value>La location est terminée. Les conditions convenues sont conservées.</value></data>
+  <data name="RentalManagement.CompleteRepeated" xml:space="preserve"><value>Cette location est déjà terminée. Aucun changement supplémentaire n’a été effectué.</value></data>
+  <data name="RentalStatus.Pending" xml:space="preserve"><value>En attente</value></data>
+  <data name="RentalStatus.Approved" xml:space="preserve"><value>Approuvée</value></data>
+  <data name="RentalStatus.Declined" xml:space="preserve"><value>Refusée</value></data>
+  <data name="RentalStatus.Active" xml:space="preserve"><value>En cours</value></data>
+  <data name="RentalStatus.Completed" xml:space="preserve"><value>Terminée</value></data>
+  <data name="RentalStatus.Cancelled" xml:space="preserve"><value>Annulée</value></data>
+  <data name="RentalRequestUi.Introduction" xml:space="preserve"><value>Choisissez vos dates et envoyez une demande au propriétaire.</value></data>
+  <data name="RentalRequestUi.DateHeading" xml:space="preserve"><value>Choisissez vos dates de location</value></data>
+  <data name="RentalRequestUi.UtcHelp" xml:space="preserve"><value>Le premier jour doit être après aujourd’hui en UTC. Le dernier jour est inclus ; choisissez la même date pour une location d’un jour.</value></data>
+  <data name="RentalRequestUi.PendingHelp" xml:space="preserve"><value>Votre location est confirmée lorsque le propriétaire approuve votre demande.</value></data>
+  <data name="RentalRequestUi.LoginHelp" xml:space="preserve"><value>Connectez-vous pour choisir vos dates et envoyer une demande au propriétaire.</value></data>
+  <data name="RentalRequestUi.OwnListing" xml:space="preserve"><value>Cette annonce vous appartient. Vous ne pouvez pas louer votre propre article.</value></data>
+  <data name="RentalRequestUi.Submit" xml:space="preserve"><value>Envoyer la demande de location</value></data>
+  <data name="RentalRequestUi.Submitting" xml:space="preserve"><value>Envoi de la demande…</value></data>
+  <data name="RentalRequestUi.SummaryHeading" xml:space="preserve"><value>Estimation de votre location</value></data>
+  <data name="RentalRequestUi.EstimateHelp" xml:space="preserve"><value>Cette estimation utilise le prix quotidien actuel. Le serveur enregistre le prix convenu lors de l’envoi de la demande.</value></data>
+  <data name="RentalRequestUi.ChooseDates" xml:space="preserve"><value>Choisissez des dates pour voir l’estimation.</value></data>
+  <data name="RentalRequestUi.BackToItem" xml:space="preserve"><value>Retour à l’article</value></data>
+  <data name="RentalRequestUi.OptionalTimes" xml:space="preserve"><value>Heures facultatives de ramassage et de retour</value></data>
+  <data name="RentalRequestUi.TimeHelp" xml:space="preserve"><value>Les heures facultatives ne changent pas le prix quotidien.</value></data>
+  <data name="RentalRequestUi.DateInvalid" xml:space="preserve"><value>Choisissez un premier et un dernier jour valides.</value></data>
+  <data name="RentalRequestUi.JavaScriptHelp" xml:space="preserve"><value>Choisissez des dates dans les périodes disponibles ci-dessus. Les disponibilités sont vérifiées lors de l’envoi.</value></data>
+  <data name="RentalRequestUi.EstimateAnnouncement" xml:space="preserve"><value>{0}. Total estimé : {1}.</value></data>
+  <data name="RentalManagementUi.MineIntroduction" xml:space="preserve"><value>Suivez vos demandes, consultez les conditions convenues et annulez les demandes admissibles avant le début de la location.</value></data>
+  <data name="RentalManagementUi.IncomingIntroduction" xml:space="preserve"><value>Vérifiez les demandes pour vos articles et confirmez chaque étape d’une location approuvée.</value></data>
+  <data name="RentalManagementUi.NavigationLabel" xml:space="preserve"><value>Gestion des locations</value></data>
+  <data name="RentalManagementUi.PendingDescription" xml:space="preserve"><value>En attente de l’approbation du propriétaire. Ces dates ne sont pas réservées.</value></data>
+  <data name="RentalManagementUi.ApprovedDescription" xml:space="preserve"><value>Le propriétaire a approuvé cette location et réservé ses dates.</value></data>
+  <data name="RentalManagementUi.ActiveDescription" xml:space="preserve"><value>Cette location est en cours.</value></data>
+  <data name="RentalManagementUi.CompletedDescription" xml:space="preserve"><value>Cette location est terminée.</value></data>
+  <data name="RentalManagementUi.DeclinedDescription" xml:space="preserve"><value>Le propriétaire a refusé cette demande.</value></data>
+  <data name="RentalManagementUi.CancelledDescription" xml:space="preserve"><value>Cette demande a été annulée et ne réserve plus de dates.</value></data>
+  <data name="RentalManagementUi.UtcHelp" xml:space="preserve"><value>Les heures de demande, de décision et de fin sont affichées en UTC. Le premier et le dernier jour sont inclus.</value></data>
+  <data name="RentalManagementUi.ActionHelp" xml:space="preserve"><value>Ouvrez une action pour la vérifier avant de confirmer. Le serveur revérifie l’admissibilité et les disponibilités.</value></data>
+  <data name="RentalManagementUi.ApproveConfirmation" xml:space="preserve"><value>Approuver cette demande ? Les dates seront réservées. Les autres demandes en attente ne seront pas automatiquement refusées.</value></data>
+  <data name="RentalManagementUi.DeclineConfirmation" xml:space="preserve"><value>Refuser cette demande ? Elle restera dans l’historique avec ses conditions convenues.</value></data>
+  <data name="RentalManagementUi.CancelConfirmation" xml:space="preserve"><value>Annuler cette demande ? Elle ne réservera plus de dates. Cette action est irréversible.</value></data>
+  <data name="RentalManagementUi.ActivateConfirmation" xml:space="preserve"><value>Confirmer que cette location a commencé ? Les dates et les prix convenus restent inchangés.</value></data>
+  <data name="RentalManagementUi.CompleteConfirmation" xml:space="preserve"><value>Confirmer que la période de location est terminée ? L’historique et les conditions convenues seront conservés.</value></data>
+  <data name="RentalManagementUi.ConfirmApprove" xml:space="preserve"><value>Confirmer l’approbation</value></data>
+  <data name="RentalManagementUi.ConfirmDecline" xml:space="preserve"><value>Confirmer le refus</value></data>
+  <data name="RentalManagementUi.ConfirmCancel" xml:space="preserve"><value>Confirmer l’annulation</value></data>
+  <data name="RentalManagementUi.ConfirmActivate" xml:space="preserve"><value>Confirmer le début</value></data>
+  <data name="RentalManagementUi.ConfirmComplete" xml:space="preserve"><value>Confirmer la fin</value></data>
+  <data name="RentalManagementUi.CloseConfirmation" xml:space="preserve"><value>Refermez cette action ci-dessus pour ne pas modifier la demande.</value></data>
+  <data name="RentalManagementUi.ViewListing" xml:space="preserve"><value>Voir l’annonce</value></data>
+  <data name="RentalManagementUi.EmptyPage" xml:space="preserve"><value>Aucune demande sur cette page. Revenez à la première page pour voir votre historique.</value></data>
+  <data name="RentalManagementUi.FirstPage" xml:space="preserve"><value>Première page</value></data>
+  <data name="RentalManagementUi.NoPages" xml:space="preserve"><value>Aucune page d’historique pour le moment.</value></data>
+  <data name="RentalManagementUi.PageIndicator" xml:space="preserve"><value>Page {0} sur {1}</value></data>
+  <data name="RentalManagementUi.OutsidePageIndicator" xml:space="preserve"><value>La page {0} dépasse vos {1} pages d’historique.</value></data>
+  <data name="RentalManagementUi.RestartHistory" xml:space="preserve"><value>Recharger l’historique des locations</value></data>
+  <data name="RentalManagementUi.ViewOwnedListing" xml:space="preserve"><value>Voir votre annonce</value></data>
+  <data name="RentalManagementUi.HistoricalListingUnavailable" xml:space="preserve"><value>Cette annonce n’est plus publique. L’historique de vos locations est conservé.</value></data>
+  <data name="Messages.SignInRequired" xml:space="preserve"><value>Connectez-vous pour utiliser la messagerie.</value></data>
+  <data name="Messages.InvalidContent" xml:space="preserve"><value>Saisissez un message qui ne contient pas uniquement des espaces.</value></data>
+  <data name="Messages.ContentTooLong" xml:space="preserve"><value>Votre message ne doit pas dépasser {0:N0} caractères.</value></data>
+  <data name="Messages.InvalidClientMessageId" xml:space="preserve"><value>Fournissez un identifiant d’envoi valide et conservez-le pour réessayer ce message.</value></data>
+  <data name="Messages.DuplicateTokenConflict" xml:space="preserve"><value>Cet identifiant d’envoi a déjà servi pour un texte différent. Utilisez un nouvel identifiant pour un nouveau message.</value></data>
+  <data name="Messages.InvalidHistoryPagination" xml:space="preserve"><value>Choisissez une limite de messages entre 1 et {0}, avec au plus un curseur d’historique valide.</value></data>
+  <data name="Messages.InvalidCursor" xml:space="preserve"><value>Choisissez un message observé de cette conversation comme limite d’historique ou de lecture.</value></data>
+  <data name="Messages.TransactionInProgress" xml:space="preserve"><value>Terminez la transaction en cours avant de modifier une conversation.</value></data>
+  <data name="Messages.ReadUnavailable" xml:space="preserve"><value>Impossible de charger la messagerie. Réessayez.</value></data>
+  <data name="Messages.PersistenceUnconfirmed" xml:space="preserve"><value>La modification du message n’a pas pu être confirmée. Réessayez avec les mêmes données.</value></data>
+  <data name="Messages.ConcurrentChange" xml:space="preserve"><value>Impossible de terminer une modification simultanée de la messagerie. Réessayez avec les mêmes données.</value></data>
+  <data name="Conversations.NotAvailable" xml:space="preserve"><value>Cette conversation n’est pas accessible à votre compte.</value></data>
+  <data name="Conversations.ListingNotAvailable" xml:space="preserve"><value>Démarrez une conversation depuis une annonce publiée et disponible.</value></data>
+  <data name="Conversations.SelfConversationForbidden" xml:space="preserve"><value>Vous ne pouvez pas démarrer une conversation sur votre propre annonce.</value></data>
+  <data name="Conversations.InvalidPagination" xml:space="preserve"><value>Choisissez une page de conversations valide avec entre 1 et {0} résultats par page.</value></data>
+  <data name="Messages.SubscriptionLimit" xml:space="preserve"><value>Gardez au plus {0} abonnements à des conversations ouverts sur cette connexion.</value></data>
+  <data name="Conversations.InboxTitle" xml:space="preserve"><value>Vos messages</value></data>
+  <data name="Conversations.ConversationTitle" xml:space="preserve"><value>Conversation</value></data>
+  <data name="Messages.InvalidAntiforgeryToken" xml:space="preserve"><value>Votre demande de messagerie n’a pas pu être vérifiée. Rechargez la page et réessayez.</value></data>
+  <data name="Messages.UnsupportedContentType" xml:space="preserve"><value>Utilisez le type de contenu prévu pour ce point d’accès de messagerie.</value></data>
+  <data name="Conversations.EmptyHeading" xml:space="preserve"><value>Une conversation commence ici</value></data>
+  <data name="Conversations.EmptyHelp" xml:space="preserve"><value>Vos conversations apparaîtront ici lorsque vous commencerez à échanger.</value></data>
+  <data name="Conversations.NoMessages" xml:space="preserve"><value>Aucun message pour le moment. Dites bonjour pour commencer.</value></data>
+  <data name="Conversations.OtherListings" xml:space="preserve"><value>Retour aux messages</value></data>
+  <data name="Conversations.ListingContext" xml:space="preserve"><value>À propos de cette annonce</value></data>
+  <data name="Conversations.PrivateListing" xml:space="preserve"><value>Cette annonce n’est plus publique. Votre conversation reste accessible.</value></data>
+  <data name="Conversations.UnreadCount" xml:space="preserve"><value>{0} messages non lus</value></data>
+  <data name="Conversations.PageSummary" xml:space="preserve"><value>Page de conversations {0} sur {1}</value></data>
+  <data name="Conversations.Refresh" xml:space="preserve"><value>Actualiser les conversations</value></data>
+  <data name="Messages.ComposeLabel" xml:space="preserve"><value>Votre message</value></data>
+  <data name="Messages.Send" xml:space="preserve"><value>Envoyer</value></data>
+  <data name="Messages.Sending" xml:space="preserve"><value>Envoi…</value></data>
+  <data name="Messages.Sent" xml:space="preserve"><value>Message enregistré.</value></data>
+  <data name="Messages.CharacterHelp" xml:space="preserve"><value>Au plus {0} caractères. Les sauts de ligne sont conservés.</value></data>
+  <data name="Messages.CharacterCount" xml:space="preserve"><value>{0} caractères sur {1}</value></data>
+  <data name="Messages.LoadOlder" xml:space="preserve"><value>Charger les messages précédents</value></data>
+  <data name="Messages.LoadingHistory" xml:space="preserve"><value>Chargement des messages…</value></data>
+  <data name="Messages.NoOlder" xml:space="preserve"><value>Vous avez atteint le début de cette conversation.</value></data>
+  <data name="Messages.HistoryFailed" xml:space="preserve"><value>Impossible d’actualiser les messages. Réessayez pour récupérer les messages manqués.</value></data>
+  <data name="Messages.RetryHistory" xml:space="preserve"><value>Actualiser les messages</value></data>
+  <data name="Messages.Connecting" xml:space="preserve"><value>Connexion aux mises à jour en direct…</value></data>
+  <data name="Messages.Connected" xml:space="preserve"><value>Mises à jour en direct connectées.</value></data>
+  <data name="Messages.Reconnecting" xml:space="preserve"><value>Reconnexion aux mises à jour en direct. Vous pouvez toujours envoyer des messages.</value></data>
+  <data name="Messages.Disconnected" xml:space="preserve"><value>Les mises à jour en direct sont indisponibles. Vous pouvez toujours envoyer et actualiser les messages.</value></data>
+  <data name="Messages.Reconnected" xml:space="preserve"><value>Les mises à jour en direct sont rétablies. Recherche de messages manqués.</value></data>
+  <data name="Messages.RetryConnection" xml:space="preserve"><value>Reconnecter les mises à jour en direct</value></data>
+  <data name="Messages.Uncertain" xml:space="preserve"><value>L’enregistrement n’a pas pu être confirmé. Réessayez exactement ce message avec le même identifiant d’envoi.</value></data>
+  <data name="Messages.RetrySend" xml:space="preserve"><value>Réessayer l’envoi</value></data>
+  <data name="Messages.PendingHelp" xml:space="preserve"><value>Ce message reste dans cet onglet jusqu’à confirmation de l’enregistrement. Réessayez avant de rédiger un autre message.</value></data>
+  <data name="Messages.ConflictHelp" xml:space="preserve"><value>L’identifiant d’envoi est en conflit avec le contenu enregistré. Actualisez les messages avant d’en rédiger un nouveau.</value></data>
+  <data name="Messages.NewSubmission" xml:space="preserve"><value>Rédiger un nouveau message</value></data>
+  <data name="Messages.NewSubmissionConfirm" xml:space="preserve"><value>L’envoi précédent est peut-être déjà enregistré. Avez-vous vérifié l’historique actualisé avant de commencer un autre message ?</value></data>
+  <data name="Messages.SessionExpired" xml:space="preserve"><value>Votre session est indisponible. Gardez cet onglet ouvert pour conserver votre brouillon, reconnectez-vous dans un autre onglet, puis réessayez.</value></data>
+  <data name="Messages.JavaScriptRequired" xml:space="preserve"><value>Activez JavaScript pour envoyer des messages et recevoir les mises à jour en direct. Les messages existants restent lisibles.</value></data>
+  <data name="Messages.HistoryLabel" xml:space="preserve"><value>Historique des messages</value></data>
+  <data name="Messages.You" xml:space="preserve"><value>Vous</value></data>
+  <data name="Messages.Read" xml:space="preserve"><value>Lu</value></data>
+  <data name="Messages.Saved" xml:space="preserve"><value>Enregistré</value></data>
+  <data name="Messages.UnreadIncoming" xml:space="preserve"><value>Message reçu non lu</value></data>
+  <data name="Messages.Latest" xml:space="preserve"><value>Aller au dernier message</value></data>
+  <data name="Messages.NewMessages" xml:space="preserve"><value>De nouveaux messages sont disponibles ci-dessous.</value></data>
+  <data name="Messages.ReadFailed" xml:space="preserve"><value>Votre accusé de lecture n’a pas pu être confirmé. Une nouvelle tentative aura lieu lorsque cette conversation sera active.</value></data>
+  <data name="Messages.UnreadFailed" xml:space="preserve"><value>Impossible d’actualiser les compteurs de messages non lus.</value></data>
+  <data name="Messages.SavedWithoutLive" xml:space="preserve"><value>Le message est enregistré. La diffusion en direct est temporairement indisponible ; les destinataires peuvent le lire dans leur historique.</value></data>
+  <data name="Messages.CryptoUnavailable" xml:space="preserve"><value>Les identifiants d’envoi sécurisés sont indisponibles. Ouvrez RentRoad en HTTPS et réessayez.</value></data>
+  <data name="Messages.Utc" xml:space="preserve"><value>UTC</value></data>
+  <data name="Conversations.MessageOwner" xml:space="preserve"><value>Contacter le propriétaire</value></data>
+  <data name="Conversations.MessageRenter" xml:space="preserve"><value>Contacter le locataire</value></data>
+  <data name="Conversations.LoginToMessage" xml:space="preserve"><value>Connectez-vous pour contacter le propriétaire</value></data>
+  <data name="Conversations.OwnerInitiationHelp" xml:space="preserve"><value>Aucune conversation pour le moment. Le locataire peut en démarrer une pendant que l’annonce est publiée.</value></data>
+  <data name="Conversations.HistoricalStartUnavailable" xml:space="preserve"><value>Cette annonce n’est plus publique et aucune conversation n’existe pour cette location.</value></data>
+  <data name="Conversations.Navigation" xml:space="preserve"><value>Messages</value></data>
+  <data name="Conversations.UnreadUnavailable" xml:space="preserve"><value>Le nombre de messages non lus est temporairement indisponible.</value></data>
+  <data name="Conversations.UnreadCountOne" xml:space="preserve"><value>{0} message non lu</value></data>
+  <data name="Conversations.BackToConversation" xml:space="preserve"><value>Retour à la conversation</value></data>
+  <data name="Conversations.ChooseConversation" xml:space="preserve"><value>Choisissez une conversation pour voir vos messages.</value></data>
+  <data name="Conversations.CurrentSelection" xml:space="preserve"><value>Sélection : {0} · {1}</value></data>
+  <data name="Messages.Switching" xml:space="preserve"><value>Ouverture de la conversation…</value></data>
+  <data name="Messages.WaitForSend" xml:space="preserve"><value>Attendez la fin de cet envoi avant de changer de conversation.</value></data>
+  <data name="Settings.Navigation" xml:space="preserve"><value>Sections des paramètres</value></data>
+  <data name="Settings.AccountManagement" xml:space="preserve"><value>Gestion du compte</value></data>
+  <data name="Settings.Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="Settings.ExternalLogins" xml:space="preserve"><value>Connexions externes</value></data>
+  <data name="Settings.TwoFactor" xml:space="preserve"><value>Authentification à deux facteurs</value></data>
+  <data name="Settings.PersonalData" xml:space="preserve"><value>Données personnelles</value></data>
+  <data name="Settings.Accessibility" xml:space="preserve"><value>Accessibilité</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Thème</value></data>
+  <data name="Settings.Back" xml:space="preserve"><value>Retour aux paramètres</value></data>
+  <data name="Settings.LanguageIntroduction" xml:space="preserve"><value>La langue de l’interface RentRoad.</value></data>
+  <data name="Settings.CurrentLanguage" xml:space="preserve"><value>Langue actuelle</value></data>
+  <data name="Settings.English" xml:space="preserve"><value>Anglais</value></data>
+  <data name="Settings.MoreLanguages" xml:space="preserve"><value>Choisissez l’anglais ou le français avec le sélecteur de langue.</value></data>
+  <data name="Settings.ThemeIntroduction" xml:space="preserve"><value>Choisissez une apparence agréable ou suivez le thème de votre appareil.</value></data>
+  <data name="Settings.System" xml:space="preserve"><value>Système</value></data>
+  <data name="Settings.Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Settings.Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Settings.ThemeStorage" xml:space="preserve"><value>Votre préférence de thème est enregistrée dans ce navigateur lorsque le stockage est disponible.</value></data>
+  <data name="Settings.ThemeSelected" xml:space="preserve"><value>Thème appliqué : {0}.</value></data>
+  <data name="Settings.ThemeJavaScript" xml:space="preserve"><value>Activez JavaScript pour changer le thème.</value></data>
+  <data name="Messages.KeyboardHelp" xml:space="preserve"><value>Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne.</value></data>
+  <data name="NotFound.Title" xml:space="preserve"><value>Page introuvable</value></data>
+  <data name="NotFound.Description" xml:space="preserve"><value>Cette page a peut-être été déplacée ou supprimée. Reprenons la route.</value></data>
+  <data name="NotFound.GoHome" xml:space="preserve"><value>Aller à l’accueil</value></data>
+  <data name="Browse.MobileHeading" xml:space="preserve"><value>Rechercher des locations</value></data>
+  <data name="Brand.Rent" xml:space="preserve"><value>Rent</value></data>
+  <data name="Brand.Road" xml:space="preserve"><value>Road</value></data>
+  <data name="Brand.Tagline" xml:space="preserve"><value>De grands projets. Moins d’objets à posséder.</value></data>
+  <data name="Home.Showcase.Description" xml:space="preserve"><value>Découvrir les locations du marché</value></data>
+  <data name="Home.Showcase.Pause" xml:space="preserve"><value>Mettre le diaporama des annonces en pause</value></data>
+  <data name="Home.Showcase.Play" xml:space="preserve"><value>Lancer le diaporama des annonces</value></data>
+  <data name="Home.Showcase.Previous" xml:space="preserve"><value>Annonce précédente</value></data>
+  <data name="Home.Showcase.Next" xml:space="preserve"><value>Annonce suivante</value></data>
+  <data name="ListingDeletion.Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="ListingDeletion.Prompt" xml:space="preserve"><value>Supprimer définitivement « {0} » ? Cette action est irréversible.</value></data>
+  <data name="ListingDeletion.Confirm" xml:space="preserve"><value>Supprimer définitivement</value></data>
+  <data name="ListingDeletion.ConfirmRequired" xml:space="preserve"><value>Confirmez la suppression de l’annonce avant de continuer.</value></data>
+  <data name="ListingDeletion.Succeeded" xml:space="preserve"><value>Votre annonce a été supprimée définitivement.</value></data>
+  <data name="ListingDeletion.HistoryProtected" xml:space="preserve"><value>Cette annonce possède un historique de locations, de conversations ou d’activité. Conservez-la archivée pour préserver ces données.</value></data>
+  <data name="ListingDeletion.RemovePhotos" xml:space="preserve"><value>Pour supprimer cette annonce, archivez-la si elle est publiée, puis retirez ses photos dans l’éditeur.</value></data>
+  <data name="ListingDeletion.Unavailable" xml:space="preserve"><value>Impossible de terminer la suppression. Actualisez vos annonces et vérifiez l’absence de nouveaux éléments d’historique ou de photos avant de réessayer.</value></data>
+  <data name="Review.Leave" xml:space="preserve"><value>Laisser un avis</value></data>
+  <data name="Review.ChooseRental" xml:space="preserve"><value>Location à évaluer</value></data>
+  <data name="Review.RentalChoice" xml:space="preserve"><value>Location n° {0} : {1} – {2}</value></data>
+  <data name="Review.DeletePrompt" xml:space="preserve"><value>Supprimer votre avis ? Vous pourrez en envoyer un nouveau pour cette location terminée.</value></data>
+  <data name="Review.ConfirmDelete" xml:space="preserve"><value>Confirmer la suppression de l’avis</value></data>
+  <data name="Review.Unavailable" xml:space="preserve"><value>Impossible d’enregistrer votre avis. La note et le commentaire sont conservés. Réessayez.</value></data>
+  <data name="Review.InvalidInput" xml:space="preserve"><value>Vérifiez ce champ et réessayez.</value></data>
+  <data name="Review.InvalidListingId" xml:space="preserve"><value>Choisissez une annonce valide.</value></data>
+  <data name="Review.InvalidRating" xml:space="preserve"><value>Choisissez une note de 1 à 5 étoiles.</value></data>
+  <data name="Review.CommentTooLong" xml:space="preserve"><value>Le commentaire ne doit pas dépasser 2 000 caractères.</value></data>
+  <data name="Review.InvalidRentalRequestId" xml:space="preserve"><value>Choisissez une location terminée valide.</value></data>
+  <data name="Review.DetailsRequired" xml:space="preserve"><value>Saisissez les renseignements de votre avis.</value></data>
+  <data name="Review.NotYourRental" xml:space="preserve"><value>Vous pouvez uniquement évaluer vos propres locations terminées pour cette annonce.</value></data>
+  <data name="Review.RentalMustBeCompleted" xml:space="preserve"><value>Cette location doit être terminée et avoir l’avis approprié pour effectuer cette action.</value></data>
+  <data name="Review.AlreadyExists" xml:space="preserve"><value>Vous avez déjà évalué cette location. Utilisez Modifier l’avis pour la mettre à jour.</value></data>
+  <data name="Review.RentalRequestNotFound" xml:space="preserve"><value>Cette location est introuvable.</value></data>
+  <data name="Review.SignInRequired" xml:space="preserve"><value>Connectez-vous pour évaluer votre location terminée.</value></data>
+  <data name="Review.PersistenceFailed" xml:space="preserve"><value>Impossible d’enregistrer votre avis. Réessayez.</value></data>
+  <data name="ListingDetails.ReviewSummarySingle" xml:space="preserve"><value>{0:0.#} sur 5 selon 1 avis</value></data>
+  <data name="Identity.ExternalNotConfigured" xml:space="preserve"><value>Les services d’authentification externes ne sont pas encore configurés</value></data>
+  <data name="Identity.LoginHeading" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Identity.LocalLogin" xml:space="preserve"><value>Utilisez votre compte RentRoad.</value></data>
+  <data name="Identity.RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
+  <data name="Identity.ForgotPassword" xml:space="preserve"><value>Mot de passe oublié ?</value></data>
+  <data name="Identity.RegisterLink" xml:space="preserve"><value>Créer un compte</value></data>
+  <data name="Identity.ResendConfirmation" xml:space="preserve"><value>Renvoyer le courriel de confirmation</value></data>
+  <data name="Identity.OtherLogin" xml:space="preserve"><value>Utiliser un autre service pour se connecter.</value></data>
+  <data name="Identity.LoginButton" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="MyListings.Publish" xml:space="preserve"><value>Publier</value></data>
+  <data name="Review.RatingOptionSingle" xml:space="preserve"><value>1 étoile</value></data>
+  <data name="RentalEvent.Heading" xml:space="preserve"><value>Système · Demande de location</value></data>
+  <data name="RentalEvent.OwnerSummary" xml:space="preserve"><value>Une demande de location pour {0} a été envoyée avec l’état En attente.</value></data>
+  <data name="RentalEvent.RenterPending" xml:space="preserve"><value>Votre demande de location pour {0} a été reçue et attend la réponse du propriétaire.</value></data>
+  <data name="RentalEvent.RenterReceived" xml:space="preserve"><value>Votre demande de location pour {0} a été reçue.</value></data>
+  <data name="RentalEvent.CurrentStatus" xml:space="preserve"><value>État actuel de la demande</value></data>
+  <data name="RentalEvent.RequestedTotal" xml:space="preserve"><value>Total demandé (CAD)</value></data>
+  <data name="RentalEvent.ReviewRequest" xml:space="preserve"><value>Vérifier la demande</value></data>
+  <data name="RentalEvent.ViewMyRental" xml:space="preserve"><value>Voir ma location</value></data>
+  <data name="RentalEvent.NotFound" xml:space="preserve"><value>Cette demande de location est introuvable.</value></data>
+  <data name="RentalEvent.AlreadySubmitted" xml:space="preserve"><value>Cette demande a déjà été envoyée. Consultez Mes locations pour voir son état actuel.</value></data>
+  <data name="RentalEvent.RetryMismatch" xml:space="preserve"><value>Cet envoi a déjà servi pour d’autres conditions de location. Ouvrez un nouveau formulaire pour faire une autre demande.</value></data>
+  <data name="RentalEvent.AutomaticSender" xml:space="preserve"><value>RentRoad · Message automatique</value></data>
+  <data name="RentalEvent.OwnerApproved" xml:space="preserve"><value>La demande de location pour {0} a été approuvée.</value></data>
+  <data name="RentalEvent.RenterApproved" xml:space="preserve"><value>Votre demande de location pour {0} a été approuvée !</value></data>
+  <data name="RentalEvent.ApprovedTotal" xml:space="preserve"><value>Total approuvé (CAD)</value></data>
+  <data name="RentalEvent.ApprovalPreview" xml:space="preserve"><value>Demande de location approuvée</value></data>
+  <data name="AiReviewSummary.Heading" xml:space="preserve"><value>Résumé des avis par IA</value></data>
+  <data name="AiReviewSummary.Generated" xml:space="preserve"><value>Généré par IA à partir de {0} avis. Consultez les avis d’origine ; l’IA peut se tromper.</value></data>
+  <data name="AiReviewSummary.Originals" xml:space="preserve"><value>Lire les avis d’origine</value></data>
+  <data name="AiReviewSummary.Generate" xml:space="preserve"><value>Générer un résumé</value></data>
+  <data name="AiReviewSummary.OwnerDisclosure" xml:space="preserve"><value>La génération transmet une sélection limitée de notes et commentaires publics à Google Gemini. Évitez les renseignements personnels dans les avis.</value></data>
+  <data name="AiReviewSummary.Current" xml:space="preserve"><value>Le résumé des avis par IA est prêt. Vous pouvez demander un nouveau résumé.</value></data>
+  <data name="AiReviewSummary.NotGenerated" xml:space="preserve"><value>Aucun résumé IA actuel n’est disponible. Vous pouvez en générer un à partir des avis écrits.</value></data>
+  <data name="AiReviewSummary.InsufficientReviews" xml:space="preserve"><value>Il n’y a pas encore assez d’avis écrits pertinents pour un résumé IA.</value></data>
+  <data name="AiReviewSummary.NotConfigured" xml:space="preserve"><value>Les résumés IA ne sont pas encore disponibles. Les avis d’origine restent ci-dessous.</value></data>
+  <data name="AiReviewSummary.Busy" xml:space="preserve"><value>Un résumé est déjà en cours de génération ou le service est occupé. Réessayez dans un instant.</value></data>
+  <data name="AiReviewSummary.RateLimited" xml:space="preserve"><value>Le fournisseur d’IA limite temporairement les demandes. Réessayez plus tard.</value></data>
+  <data name="AiReviewSummary.Unavailable" xml:space="preserve"><value>Le résumé IA est temporairement indisponible. Les avis d’origine restent ci-dessous.</value></data>
+  <data name="AiReviewSummary.InvalidResponse" xml:space="preserve"><value>Le résumé généré n’a pas pu être validé. Les avis d’origine restent ci-dessous.</value></data>
+  <data name="AiReviewSummary.ReviewsChanged" xml:space="preserve"><value>Les avis ont changé pendant la génération. Le résultat a été ignoré. Vous pouvez réessayer.</value></data>
+  <data name="AiReviewSummary.PrivacyHeading" xml:space="preserve"><value>Résumés des avis par IA</value></data>
+  <data name="AiReviewSummary.PrivacyDisclosure" xml:space="preserve"><value>Lorsqu’un propriétaire autorisé demande un résumé IA, RentRoad transmet une sélection limitée de notes et commentaires publics à Google Gemini. Les identifiants de compte, profils des auteurs et messages privés de location sont exclus. Les coordonnées courantes sont filtrées, mais les avis peuvent encore contenir des renseignements personnels. Évitez d’en inclure. Les résumés sont identifiés comme générés par IA et peuvent contenir des erreurs ; les avis d’origine restent accessibles.</value></data>
+  <data name="RentalTransactions.Title" xml:space="preserve"><value>Transactions de location</value></data>
+  <data name="RentalTransactions.TabNavigation" xml:space="preserve"><value>Vues des transactions de location</value></data>
+  <data name="RentalTransactions.RentingSubheading" xml:space="preserve"><value>Articles que vous louez à d’autres</value></data>
+  <data name="RentalTransactions.IncomingSubheading" xml:space="preserve"><value>Articles que d’autres vous louent</value></data>
+  <data name="RentalRequestUi.NoFutureDates" xml:space="preserve"><value>Aucune date future n’est disponible.</value></data>
+  <data name="RentalRequestUi.ChooseFirstDay" xml:space="preserve"><value>Choisir le premier jour</value></data>
+  <data name="RentalRequestUi.ChooseLastDay" xml:space="preserve"><value>Choisir le dernier jour</value></data>
+  <data name="RentalRequestUi.PreviousMonth" xml:space="preserve"><value>Mois disponible précédent</value></data>
+  <data name="RentalRequestUi.NextMonth" xml:space="preserve"><value>Mois disponible suivant</value></data>
+  <data name="RentalRequestUi.Month" xml:space="preserve"><value>Mois</value></data>
+  <data name="RentalRequestUi.Year" xml:space="preserve"><value>Année</value></data>
+  <data name="RentalRequestUi.DayUnavailable" xml:space="preserve"><value>Choisissez un premier jour disponible.</value></data>
+  <data name="RentalRequestUi.RangeUnavailable" xml:space="preserve"><value>Choisissez un dernier jour dans la même période continue de disponibilité.</value></data>
+  <data name="RentalRequestUi.OwnerDatesHelp" xml:space="preserve"><value>Ajoutez les périodes où votre article est disponible à la location.</value></data>
+  <data name="ListingEditor.SavedRestrictions" xml:space="preserve"><value>Restrictions de dates enregistrées</value></data>
+  <data name="ListingEditor.SavedRestrictionsHelp" xml:space="preserve"><value>Ces exceptions limitent encore vos dates disponibles. Retirez une exception pour proposer à nouveau ces dates ; les réservations existantes restent protégées.</value></data>
+  <data name="ListingImages.PhotoLimit" xml:space="preserve"><value>Vous pouvez ajouter au plus {0} photos. Retirez-en une avant d’en ajouter d’autres.</value></data>
+  <data name="ListingEditor.AddPhotoSlot" xml:space="preserve"><value>Ajouter une photo en position {0}</value></data>
+  <data name="ListingEditor.PhotoProcessing" xml:space="preserve"><value>Ajout de la photo…</value></data>
+  <data name="ListingEditor.PhotoStaged" xml:space="preserve"><value>Cette photo sera ajoutée lorsque vous enregistrerez le brouillon.</value></data>
+  <data name="ListingEditor.PhotoFailed" xml:space="preserve"><value>Impossible d’ajouter cette photo. Réessayez ou retirez-la.</value></data>
+  <data name="ListingEditor.RetryPhoto" xml:space="preserve"><value>Réessayer la photo</value></data>
+  <data name="ListingEditor.PhotoRemoving" xml:space="preserve"><value>Retrait de la photo après la fin de son ajout…</value></data>
+  <data name="ListingEditor.PhotoUncertain" xml:space="preserve"><value>Impossible de confirmer une photo. Vérifiez les photos enregistrées avant de continuer.</value></data>
+  <data name="ListingEditor.CheckPhotos" xml:space="preserve"><value>Vérifier les photos enregistrées</value></data>
+  <data name="ListingEditor.UseSavedPhotos" xml:space="preserve"><value>Conserver les photos enregistrées et abandonner cette sélection locale</value></data>
+  <data name="ListingEditor.ResolvePhotos" xml:space="preserve"><value>Terminez l’ajout ou le retrait des photos en attente avant de publier.</value></data>
+  <data name="ListingEditor.PhotosAdded" xml:space="preserve"><value>Photos enregistrées.</value></data>
+  <data name="ListingEditor.PhotoDuplicate" xml:space="preserve"><value>Cette photo est déjà ajoutée ou en cours d’ajout.</value></data>
+  <data name="ListingEditor.PhotoCleanupPending" xml:space="preserve"><value>Impossible d’ajouter cette photo et le nettoyage du stockage est en attente. Vérifiez les photos enregistrées avant de continuer.</value></data>
+  <data name="ListingEditor.AddAnotherRange" xml:space="preserve"><value>Ajouter une autre période</value></data>
+  <data name="ListingEditor.RangeRequired" xml:space="preserve"><value>Saisissez au moins une période complète.</value></data>
+  <data name="ListingEditor.RangeInvalid" xml:space="preserve"><value>Choisissez un premier et un dernier jour valides.</value></data>
+  <data name="ListingEditor.RangesOverlap" xml:space="preserve"><value>Choisissez des périodes qui ne se chevauchent pas.</value></data>
+  <data name="ListingEditor.RangeChanged" xml:space="preserve"><value>Une période enregistrée a changé. Rechargez l’annonce et réessayez.</value></data>
+  <data name="ListingEditor.RangeNumber" xml:space="preserve"><value>Période {0}</value></data>
+  <data name="ListingEditor.RangeWaiting" xml:space="preserve"><value>En attente de dates</value></data>
+  <data name="ListingEditor.RangeEditing" xml:space="preserve"><value>Modification de la période {0}</value></data>
+  <data name="Account.Username" xml:space="preserve"><value>Nom d’utilisateur</value></data>
+  <data name="Account.UsernameRules" xml:space="preserve"><value>Utilisez de 3 à 30 lettres, chiffres, points, tirets bas ou traits d’union.</value></data>
+  <data name="Account.ChangeUsername" xml:space="preserve"><value>Modifier le nom d’utilisateur</value></data>
+  <data name="Account.UsernameSaved" xml:space="preserve"><value>Votre nom d’utilisateur a été mis à jour.</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>Modifier le courriel</value></data>
+  <data name="Account.ChangePassword" xml:space="preserve"><value>Modifier le mot de passe</value></data>
+  <data name="Account.CurrentPassword" xml:space="preserve"><value>Mot de passe actuel</value></data>
+  <data name="Account.NewPassword" xml:space="preserve"><value>Nouveau mot de passe</value></data>
+  <data name="Account.PasswordSaved" xml:space="preserve"><value>Votre mot de passe a été modifié.</value></data>
+  <data name="Account.SendVerification" xml:space="preserve"><value>Envoyer un courriel de vérification</value></data>
+  <data name="Account.ChangeEmailSent" xml:space="preserve"><value>Consultez votre nouvelle adresse pour confirmer le changement. L’adresse actuelle reste utilisée jusqu’à la confirmation.</value></data>
+  <data name="Account.ConfirmEmail" xml:space="preserve"><value>Confirmez votre courriel</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>Votre courriel est confirmé. Vous pouvez maintenant vous connecter.</value></data>
+  <data name="Account.EmailChanged" xml:space="preserve"><value>Votre adresse courriel a changé. Utilisez la nouvelle lors de votre prochaine connexion.</value></data>
+  <data name="Account.TokenInvalid" xml:space="preserve"><value>Ce lien de vérification est invalide, expiré ou déjà utilisé. Demandez un nouveau lien.</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>Vérifiez votre courriel et votre mot de passe ; confirmez votre adresse si vous venez de vous inscrire.</value></data>
+  <data name="Account.DetailsUnavailable" xml:space="preserve"><value>Impossible de créer un compte avec ces renseignements. Essayez de vous connecter ou utilisez d’autres renseignements.</value></data>
+  <data name="Account.EmailUnavailable" xml:space="preserve"><value>Cette adresse courriel ne peut pas être utilisée. Choisissez-en une autre.</value></data>
+  <data name="Account.UpdateFailed" xml:space="preserve"><value>Impossible de mettre à jour votre compte. Vérifiez vos renseignements et réessayez.</value></data>
+  <data name="Account.PasswordlessHelp" xml:space="preserve"><value>Ce compte n’a pas de mot de passe local. Utilisez la récupération de mot de passe avec votre courriel vérifié pour en définir un.</value></data>
+  <data name="Account.TryLater" xml:space="preserve"><value>Trop de demandes. Réessayez plus tard.</value></data>
+  <data name="Account.CheckInbox" xml:space="preserve"><value>Consultez votre boîte de réception pour confirmer votre adresse avant de vous connecter.</value></data>
+  <data name="Account.EmailNotConfigured" xml:space="preserve"><value>L’envoi de courriels n’est pas configuré. Définissez les paramètres SMTP Email et PublicOrigin dans User Secrets ou les variables d’environnement, puis renvoyez le courriel.</value></data>
+  <data name="Account.EmailSendFailed" xml:space="preserve"><value>Le courriel n’a pas pu être envoyé. Réessayez de l’envoyer plus tard.</value></data>
+  <data name="Account.EmailRequestReceived" xml:space="preserve"><value>Si cette adresse doit être vérifiée, vous recevrez un courriel. Consultez votre boîte de réception et les courriels indésirables.</value></data>
+  <data name="Email.ConfirmSubject" xml:space="preserve"><value>Confirmez votre courriel pour RentRoad</value></data>
+  <data name="Email.ConfirmBody" xml:space="preserve"><value>Bienvenue sur RentRoad. Confirmez votre adresse avec le lien ci-dessous.</value></data>
+  <data name="Email.ChangeSubject" xml:space="preserve"><value>Confirmez votre nouveau courriel RentRoad</value></data>
+  <data name="Email.ChangeBody" xml:space="preserve"><value>Confirmez cette nouvelle adresse pour votre compte RentRoad avec le lien ci-dessous. Ignorez ce courriel si vous n’avez pas demandé le changement.</value></data>
+  <data name="Email.ResetSubject" xml:space="preserve"><value>Réinitialisez votre mot de passe RentRoad</value></data>
+  <data name="Email.ResetBody" xml:space="preserve"><value>Utilisez le lien ou le code ci-dessous pour réinitialiser votre mot de passe RentRoad. Ignorez ce courriel si vous n’en avez pas fait la demande.</value></data>
+  <data name="Email.RequestSubject" xml:space="preserve"><value>Nouvelle demande de location sur RentRoad</value></data>
+  <data name="Email.ApprovedSubject" xml:space="preserve"><value>Votre demande de location a été approuvée</value></data>
+  <data name="Email.ViewRental" xml:space="preserve"><value>Voir la location sur RentRoad.</value></data>
+  <data name="ListingEditor.ReviewDatesPreview" xml:space="preserve"><value>Vérifiez l’annonce pour prévisualiser les périodes mises à jour.</value></data>
+  <data name="Account.NewEmail" xml:space="preserve"><value>Nouveau courriel</value></data>
+  <data name="Home.RecommendedListings" xml:space="preserve"><value>Annonces recommandées</value></data>
+  <data name="Recommendations.PrivacyHeading" xml:space="preserve"><value>Recommandations personnalisées</value></data>
+  <data name="Recommendations.PrivacyDisclosure" xml:space="preserve"><value>Lorsque la personnalisation est activée, les recherches par catégorie et les consultations d’annonces publiques d’autres personnes aident à classer les annonces recommandées. Nous conservons votre identifiant de compte, la catégorie, le type d’action et l’heure, sans texte de recherche brut, URL ni contenu privé. Les signaux sont limités à un par catégorie et type par jour UTC, à 120 par compte, et sont utilisés pendant au plus 60 jours. Les signaux expirés sont supprimés par lots horaires et l’activité est supprimée avec le compte. Les visiteurs anonymes ne sont pas suivis. Vous pouvez réinitialiser votre historique dans les paramètres.</value></data>
+  <data name="Recommendations.Heading" xml:space="preserve"><value>Recommandations</value></data>
+  <data name="Recommendations.Reset" xml:space="preserve"><value>Réinitialiser les recommandations</value></data>
+  <data name="Recommendations.ResetHelp" xml:space="preserve"><value>Effacez votre activité par catégorie pour revenir aux recommandations générales. Vos prochaines consultations pourront à nouveau les personnaliser.</value></data>
+  <data name="Recommendations.ResetDone" xml:space="preserve"><value>Votre historique de recommandations a été effacé.</value></data>
+  <data name="Recommendations.ResetFailed" xml:space="preserve"><value>Impossible d’effacer votre historique de recommandations. Réessayez plus tard.</value></data>
+  <data name="Recommendations.TryLater" xml:space="preserve"><value>Veuillez patienter un instant avant de réinitialiser les recommandations.</value></data>
+  <data name="Email.RecipientSignInHint" xml:space="preserve"><value>Connectez-vous avec le compte ayant reçu ce courriel pour voir la location.</value></data>
+  <data name="AiReviewSummary.Regenerate" xml:space="preserve"><value>Générer un nouveau résumé</value></data>
+  <data name="RentalManagementUi.ReviewApprove" xml:space="preserve"><value>Vérifier l’approbation</value></data>
+  <data name="RentalManagementUi.ReviewDecline" xml:space="preserve"><value>Vérifier le refus</value></data>
+  <data name="RentalManagementUi.ReviewCancel" xml:space="preserve"><value>Vérifier l’annulation</value></data>
+  <data name="RentalManagementUi.ReviewActivate" xml:space="preserve"><value>Vérifier le début de location</value></data>
+  <data name="RentalManagementUi.ReviewComplete" xml:space="preserve"><value>Vérifier la fin de location</value></data>
+  <data name="Language.Label" xml:space="preserve"><value>Langue de l’interface</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.French" xml:space="preserve"><value>Français</value></data>
+  <data name="Language.Apply" xml:space="preserve"><value>Appliquer la langue</value></data>
+  <data name="Identity.ResetPassword" xml:space="preserve"><value>Réinitialisez votre mot de passe</value></data>
+  <data name="Account.ResetPassword" xml:space="preserve"><value>Réinitialiser le mot de passe</value></data>
+  <data name="Account.PasswordResetDone" xml:space="preserve"><value>Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter.</value></data>
+  <data name="Account.SendResetLink" xml:space="preserve"><value>Envoyer le lien de réinitialisation</value></data>
+</root>

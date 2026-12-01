@@ -1581,7 +1581,7 @@
   <data name="Settings.LanguageIntroduction" xml:space="preserve"><value>The language used for RentRoad’s interface.</value></data>
   <data name="Settings.CurrentLanguage" xml:space="preserve"><value>Current language</value></data>
   <data name="Settings.English" xml:space="preserve"><value>English</value></data>
-  <data name="Settings.MoreLanguages" xml:space="preserve"><value>RentRoad currently supports English only. Additional languages are not yet available.</value></data>
+  <data name="Settings.MoreLanguages" xml:space="preserve"><value>Choose English or French using the language selector.</value></data>
   <data name="Settings.ThemeIntroduction" xml:space="preserve"><value>Choose a comfortable appearance, or follow your device’s theme.</value></data>
   <data name="Settings.System" xml:space="preserve"><value>System</value></data>
   <data name="Settings.Light" xml:space="preserve"><value>Light</value></data>
@@ -1673,7 +1673,7 @@
     <value>Generation sends limited public ratings and comments to Google Gemini. Avoid personal details in reviews.</value>
   </data>
   <data name="AiReviewSummary.Current" xml:space="preserve">
-    <value>The current AI review summary is ready. Unchanged reviews reuse the saved result.</value>
+    <value>The AI review summary is ready. You can request a new summary.</value>
   </data>
   <data name="AiReviewSummary.NotGenerated" xml:space="preserve">
     <value>No current AI summary is available. You can generate one from the written reviews.</value>
@@ -1688,7 +1688,7 @@
     <value>A summary is already being generated, or generation is busy. Please check again shortly.</value>
   </data>
   <data name="AiReviewSummary.RateLimited" xml:space="preserve">
-    <value>The generation limit has been reached. Please try again later.</value>
+    <value>The AI provider is temporarily limiting requests. Please try again later.</value>
   </data>
   <data name="AiReviewSummary.Unavailable" xml:space="preserve">
     <value>The AI summary is temporarily unavailable. Original reviews remain below.</value>
@@ -1796,4 +1796,23 @@
   <data name="Recommendations.ResetDone" xml:space="preserve"><value>Your recommendation history has been cleared.</value></data>
   <data name="Recommendations.ResetFailed" xml:space="preserve"><value>Your recommendation history could not be cleared. Please try again later.</value></data>
   <data name="Recommendations.TryLater" xml:space="preserve"><value>Please wait a moment before resetting recommendations again.</value></data>
+  <data name="Email.RecipientSignInHint" xml:space="preserve">
+    <value>Sign in with the account that received this email to view the rental.</value>
+  </data>
+  <data name="AiReviewSummary.Regenerate" xml:space="preserve">
+    <value>Regenerate summary</value>
+  </data>
+  <data name="RentalManagementUi.ReviewApprove" xml:space="preserve"><value>Review approval</value></data>
+  <data name="RentalManagementUi.ReviewDecline" xml:space="preserve"><value>Review decline</value></data>
+  <data name="RentalManagementUi.ReviewCancel" xml:space="preserve"><value>Review cancellation</value></data>
+  <data name="RentalManagementUi.ReviewActivate" xml:space="preserve"><value>Review rental start</value></data>
+  <data name="RentalManagementUi.ReviewComplete" xml:space="preserve"><value>Review completion</value></data>
+  <data name="Language.Label" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.French" xml:space="preserve"><value>Français</value></data>
+  <data name="Language.Apply" xml:space="preserve"><value>Apply language</value></data>
+  <data name="Identity.ResetPassword" xml:space="preserve"><value>Reset your password</value></data>
+  <data name="Account.ResetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Account.PasswordResetDone" xml:space="preserve"><value>Your password has been reset. You can now sign in.</value></data>
+  <data name="Account.SendResetLink" xml:space="preserve"><value>Send reset link</value></data>
 </root>

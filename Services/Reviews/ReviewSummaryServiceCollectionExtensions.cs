@@ -1,16 +1,10 @@
-using System.Security.Claims;
-using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.RateLimiting;
-
 namespace RentRoad.Services.Reviews;
 
 /// <summary>
-/// Registers the configurable review-only provider, cache coordinator and owner POST rate policy.
+/// Registers the configurable review-only provider and concurrency-safe cache coordinator.
 /// </summary>
 public static class ReviewSummaryServiceCollectionExtensions
 {
-    public const string GENERATION_POLICY = "review-summary-generation";
-
     /// <summary>
     /// Adds generation dependencies without requiring a key or making a provider request at startup.
     /// </summary>
@@ -27,19 +21,6 @@ public static class ReviewSummaryServiceCollectionExtensions
             client.Timeout = Timeout.InfiniteTimeSpan;
         }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
             .RemoveAllLoggers();
-        services.AddRateLimiter(limiter =>
-        {
-            limiter.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-            limiter.AddPolicy(GENERATION_POLICY, httpContext => RateLimitPartition.GetFixedWindowLimiter(
-                httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "anonymous",
-                _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = 3,
-                    Window = TimeSpan.FromMinutes(1),
-                    QueueLimit = 0,
-                    AutoReplenishment = true
-                }));
-        });
         return services;
     }
 }

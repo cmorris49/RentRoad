@@ -39,6 +39,8 @@ public sealed class ChangePasswordModel(
         public string NewPassword { get; set; } = string.Empty;
 
         [DataType(DataType.Password), Compare(nameof(NewPassword), ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.PasswordsDiffer))]
+        [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        [Display(Name = nameof(SharedResource.RegisterConfirmPassword), ResourceType = typeof(SharedResource))]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 
