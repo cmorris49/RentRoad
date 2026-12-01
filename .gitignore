@@ -7,8 +7,8 @@
 .env
 
 Development/
-# Local tests
-Tests/
+# Keep test documentation local; test source and project files belong in Git.
+/Tests/**/*.[mM][dD]
 Services/Storage/README.md
 Services/Listings/ListingImages.md
 JAVASCRIPT_CLEANUP_GUIDELINES.md

@@ -1,0 +1,46 @@
+"use strict";
+load("Tests/Frontend/ImageTestDom.js");
+runImageSource("Tests/Frontend/LocalizedResourceFixture.js");
+runImageSource("wwwroot/js/listing-date-ranges.js");
+let checks=0;
+function check(value,message){if(!value)throw new Error(message);checks++;}
+const root=new ImageTestNode();
+const first=new ImageTestNode("input"),last=new ImageTestNode("input"),list=new ImageTestNode(),add=new ImageTestNode("button");
+first.dataset.rangeFirst="";last.dataset.rangeLast="";list.dataset.editorPeriods="windows";add.dataset.rangeAdd="";
+first.value="";last.value="";
+for(const field of [first,last])field.setCustomValidity=function(message){this.error=message;};
+const error1=new ImageTestNode(),error2=new ImageTestNode();error1.dataset.rangeFirstError="";error2.dataset.rangeLastError="";
+root.append(first,last,list,add,error1,error2);document.body.append(root);document.documentElement={lang:"en"};
+const dates=window.RentRoadListingDates.connect(root,{changed:()=>{}});
+function input(a,b){first.value=a;last.value=b;first.emit("input");}
+function action(key,action){const button=new ImageTestNode("button");button.dataset.rangeAction=action;button.dataset.rangeTarget=String(key);list.append(button);list.emit("click",{target:button});}
+dates.hydrate([]);
+check(list.hidden&&!dates.isDirty(),"New editor starts with only empty main fields");
+check(!dates.validate(true),"Saving requires one complete range");
+input("2027-01-01","2027-01-05");
+check(dates.validate()&&list.hidden,"First valid range is included without another click");
+add.emit("click");
+check(!list.hidden&&dates.snapshot().ranges.length===2&&first.value==="","Adding another preserves the first and selects an empty second range");
+check(!dates.validate(),"Incomplete additional range cannot be saved");
+input("2027-01-10","2027-01-15");
+check(dates.validate(),"Second valid range is automatically included");
+let ranges=dates.snapshot().ranges;
+action(ranges[0].key,"edit");
+check(first.value==="2027-01-01"&&last.value==="2027-01-05","Edit loads the selected range without overwriting it");
+input("2027-01-02","2027-01-06");
+check(dates.snapshot().ranges[1].first==="2027-01-10","Editing one range preserves another");
+input("2027-01-10","2027-01-12");
+check(!dates.validate(),"Overlaps and duplicate dates are rejected");
+input("2027-01-02","2027-01-06");
+const captured=dates.snapshot();
+dates.accept([{id:10,startDate:"2027-01-02",lastDay:"2027-01-06"},{id:11,startDate:"2027-01-10",lastDay:"2027-01-15"}],captured);
+check(!dates.isDirty()&&dates.snapshot().ranges[0].id===10,"Acknowledgement retains stable saved identities");
+action(captured.ranges[0].key,"remove");
+check(list.hidden&&first.value==="2027-01-10"&&dates.snapshot().ranges[0].id===11,"Removing the active range safely returns to a single range");
+action(dates.snapshot().ranges[0].key,"remove");
+check(first.value===""&&last.value===""&&!dates.validate(),"Removing the last local range leaves empty fields and blocks save");
+dates.hydrate([{id:42,startDate:"2027-02-01",lastDay:"2027-02-03"}]);
+check(first.value==="2027-02-01"&&dates.validate(),"Hydration retains existing saved dates");
+const pending=dates.snapshot();input("2027-02-02","2027-02-04");dates.accept([{id:42,startDate:"2027-02-01",lastDay:"2027-02-03"}],pending);
+check(first.value==="2027-02-02"&&dates.isDirty(),"A response cannot erase newer dates typed while saving");
+print(checks+" listing date range checks passed.");

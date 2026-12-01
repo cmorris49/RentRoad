@@ -12,9 +12,11 @@
     <Compile Remove="Tests/**/*.cs" />
     <Content Remove="Tests/**" />
     <None Remove="Tests/**" />
+    <EmbeddedResource Remove="Tests/**" />
     <Compile Remove="Development/**/*.cs" />
     <Content Remove="Development/**" />
     <None Remove="Development/**" />
+    <EmbeddedResource Remove="Development/**" />
   </ItemGroup>
 
   <ItemGroup>
